@@ -4,531 +4,633 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PathFinder Kerala – Your Future Starts Here</title>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Chettan+2:wght@400;600;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Chettan+2:wght@600;800&family=Poppins:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
-  :root {
-    --green: #0d6b3e;
-    --gold: #f5a623;
-    --light-green: #19a65a;
-    --cream: #fdf6ec;
-    --deep: #072a19;
-    --white: #fff;
-    --card-bg: rgba(255,255,255,0.93);
-    --shadow: 0 8px 40px rgba(13,107,62,0.13);
-  }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: 'Poppins', sans-serif;
-    background: var(--cream);
-    color: var(--deep);
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
+:root{--green:#0d6b3e;--gold:#f5a623;--lg:#19a65a;--cream:#fdf6ec;--deep:#072a19;--mut:#4a6a57;--sh:0 8px 40px rgba(13,107,62,.13)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins','Noto Sans Malayalam',sans-serif;background:var(--cream);color:var(--deep);min-height:100vh}
+h1,h2,h3,.logo{font-family:'Baloo Chettan 2',cursive}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;background:rgba(7,42,25,.97)}
+.logo{color:var(--gold);font-size:1.3rem;font-weight:800;cursor:pointer;white-space:nowrap}
+.links{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.links a{color:#ffffffd0;font-size:.85rem;font-weight:500;padding:6px 11px;border-radius:20px;cursor:pointer;text-decoration:none}
+.links a:hover,.links a.on{color:var(--deep);background:var(--gold)}
+.page{display:none;padding:64px 0 0;min-height:100vh}.page.on{display:block}
+.wrap{max-width:1000px;margin:0 auto;padding:44px 5vw}
+.hero{background:radial-gradient(ellipse at 70% 40%,#f5a62322,transparent 60%),linear-gradient(160deg,#072a19,#0d6b3e 60%,#19a65a);color:#fff;text-align:center;padding:90px 5vw 70px}
+.badge{display:inline-block;border:1.5px solid var(--gold);color:var(--gold);font-size:.75rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:6px 20px;border-radius:50px;margin-bottom:22px}
+.hero h1{font-size:clamp(2.3rem,6.5vw,4.4rem);line-height:1.1;margin-bottom:18px}.hero h1 span{color:var(--gold)}
+.hero p{max-width:600px;margin:0 auto 32px;color:#fffc;line-height:1.7}
+.btn{background:var(--gold);color:var(--deep);font:700 .95rem Poppins,'Noto Sans Malayalam',sans-serif;padding:12px 30px;border-radius:50px;border:0;cursor:pointer;transition:.15s}
+.btn:hover{transform:translateY(-2px)}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.g{background:var(--green);color:#fff}.btn.o{background:transparent;border:2px solid #fff6;color:#fff}.btn.s{padding:7px 16px;font-size:.8rem}.btn.r{background:#c0392b;color:#fff}
+.strip{background:var(--green);display:flex;justify-content:center;gap:clamp(24px,6vw,70px);flex-wrap:wrap;padding:24px 5vw;color:#fff;text-align:center}
+.strip b{display:block;font:800 1.8rem 'Baloo Chettan 2';color:var(--gold)}.strip small{opacity:.8}
+.tag{font-size:.74rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--lg)}
+h2{font-size:clamp(1.7rem,4vw,2.5rem);margin:6px 0 10px}.sub{color:var(--mut);line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-top:30px}
+.card{background:#fff;border-radius:20px;padding:26px;box-shadow:var(--sh);border:1px solid #0d6b3e14}
+.pc{cursor:pointer;border-top:5px solid var(--lg);transition:.2s}.pc:hover{transform:translateY(-6px)}
+.pc .ic{font-size:2rem}.pc h3{margin:8px 0 6px}.pc p{font-size:.87rem;color:var(--mut);line-height:1.6}
+.pill{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 12px;border-radius:20px;background:#e6f5ee;color:var(--green);margin-bottom:6px}
+.dark{background:linear-gradient(135deg,#072a19,#0d6b3e);color:#fff}.dark .sub{color:#ffffffb3}.dark .tag{color:var(--gold)}
+.step b{display:flex;width:52px;height:52px;border-radius:50%;border:2px solid var(--gold);color:var(--gold);align-items:center;justify-content:center;font:800 1.3rem 'Baloo Chettan 2';margin:0 auto 10px}
+.step{text-align:center}.step p{font-size:.85rem;opacity:.75}
+footer{background:#051a10;color:#fff8;text-align:center;padding:30px 5vw;font-size:.82rem}
+/* forms */
+label{display:block;font-size:.8rem;font-weight:600;margin:12px 0 4px;color:var(--mut)}
+input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid #cfe3d7;border-radius:10px;font:400 .9rem Poppins,'Noto Sans Malayalam',sans-serif;background:#fff;color:var(--deep)}
+textarea{min-height:130px;font-family:monospace;font-size:.8rem}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--lg);border-color:var(--lg)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.hint{font-size:.78rem;color:#6b8a78;margin-top:6px;line-height:1.5}
+/* test */
+.bar{height:10px;background:#dcebe2;border-radius:10px;overflow:hidden;margin:10px 0 18px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--gold));transition:width .4s}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid #d7e9de;border-radius:14px;padding:14px 16px;margin-top:10px;font:500 .93rem Poppins,'Noto Sans Malayalam',sans-serif;cursor:pointer;color:var(--deep)}
+.opt:hover{border-color:var(--lg)}.opt.sel{background:#e6f5ee;border-color:var(--green)}
+.opt span{flex:none;width:30px;height:30px;border-radius:50%;background:#e6f5ee;color:var(--green);display:flex;align-items:center;justify-content:center;font-weight:700}
+.opt.sel span{background:var(--green);color:#fff}
+.nv{display:flex;justify-content:space-between;margin-top:22px}
+.sr{margin-top:12px}.sr .t{display:flex;justify-content:space-between;font-weight:600;font-size:.9rem}.sr .b{height:12px;background:#e4efe8;border-radius:8px;margin-top:5px;overflow:hidden}.sr .b i{display:block;height:100%;width:0;transition:width 1s}
+.chip{display:inline-block;background:#e6f5ee;color:var(--green);padding:5px 12px;border-radius:18px;font-size:.8rem;font-weight:600;margin:3px}
+.win{background:linear-gradient(135deg,#072a19,#0d6b3e);color:#fff;border-radius:22px;padding:30px;text-align:center}.win h2{color:var(--gold);margin:4px 0}
+.ai{background:#fff8e8;border-left:5px solid var(--gold);border-radius:14px;padding:18px 20px;line-height:1.75;font-size:.92rem;margin-top:18px;white-space:pre-line}
+/* search + admin */
+.fl{background:#fff;border-radius:18px;padding:20px;box-shadow:var(--sh)}
+.res{background:#fff;border-radius:16px;padding:18px 20px;margin-top:14px;border-left:5px solid var(--lg);box-shadow:0 3px 16px #0d6b3e12}
+.res h3{font-size:1.1rem}.res small{color:var(--mut);display:block;margin-top:3px;line-height:1.6}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}.tabs button{border:0;background:#e6f5ee;color:var(--green);font:600 .83rem Poppins,'Noto Sans Malayalam',sans-serif;padding:8px 16px;border-radius:20px;cursor:pointer}.tabs button.on{background:var(--green);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:.82rem;background:#fff;border-radius:12px;overflow:hidden}th,td{padding:8px 10px;border-bottom:1px solid #e4efe8;text-align:left;vertical-align:top}th{background:#e6f5ee}
+.sc{overflow-x:auto}.msg{font-size:.85rem;font-weight:600;margin-top:10px;color:var(--green)}.hid{display:none!important}
+.lang{display:inline-flex;border:1.5px solid var(--gold);border-radius:20px;overflow:hidden;margin-left:6px}.lang button{background:none;border:0;color:#fff;padding:4px 11px;font:600 .78rem Poppins,'Noto Sans Malayalam',sans-serif;cursor:pointer}.lang button.on{background:var(--gold);color:var(--deep)}
+.plus{width:46px;height:46px;border-radius:50%;border:0;background:var(--gold);color:var(--deep);font:700 1.7rem/1 Poppins,sans-serif;cursor:pointer;box-shadow:0 3px 12px #f5a62366;margin-top:10px}.plus:hover{transform:scale(1.08)}.grow{background:#f3faf6;border-radius:12px;padding:6px 12px 12px;margin-top:10px}
+@media(max-width:700px){.links a{padding:5px 8px;font-size:.74rem}.logo{font-size:1rem}nav{height:auto;padding:8px 3vw;gap:6px;flex-wrap:wrap}.page{padding-top:92px}}
 
-  /* ===== NAV ===== */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 5vw;
-    height: 70px;
-    background: rgba(7,42,25,0.97);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 2px 24px rgba(0,0,0,0.18);
-  }
-  .nav-logo {
-    display: flex; align-items: center; gap: 12px; text-decoration: none;
-  }
-  .nav-logo .leaf { font-size: 2rem; }
-  .nav-logo span {
-    font-family: 'Baloo Chettan 2', cursive;
-    font-size: 1.4rem; font-weight: 800;
-    color: var(--gold); letter-spacing: 1px;
-  }
-  .nav-links { display: flex; gap: 32px; list-style: none; }
-  .nav-links a {
-    color: rgba(255,255,255,0.82); text-decoration: none;
-    font-size: 0.93rem; font-weight: 500;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--gold); }
-
-  /* ===== HERO ===== */
-  .hero {
-    min-height: 100vh;
-    background:
-      radial-gradient(ellipse at 70% 40%, rgba(245,166,35,0.13) 0%, transparent 60%),
-      radial-gradient(ellipse at 20% 80%, rgba(25,166,90,0.15) 0%, transparent 55%),
-      linear-gradient(160deg, #072a19 0%, #0d6b3e 55%, #19a65a 100%);
-    display: flex; align-items: center; justify-content: center;
-    flex-direction: column; text-align: center;
-    padding: 120px 5vw 80px;
-    position: relative; overflow: hidden;
-  }
-  .hero::before {
-    content: '';
-    position: absolute; inset: 0;
-    background-image:
-      radial-gradient(circle, rgba(245,166,35,0.18) 1px, transparent 1px);
-    background-size: 44px 44px;
-    animation: dotPulse 6s ease-in-out infinite alternate;
-    pointer-events: none;
-  }
-  @keyframes dotPulse {
-    0% { opacity: 0.4; transform: scale(1); }
-    100% { opacity: 0.9; transform: scale(1.04); }
-  }
-  .hero-badge {
-    display: inline-block;
-    background: rgba(245,166,35,0.18);
-    border: 1.5px solid var(--gold);
-    color: var(--gold);
-    font-size: 0.78rem; font-weight: 600;
-    letter-spacing: 3px; text-transform: uppercase;
-    padding: 6px 22px; border-radius: 50px;
-    margin-bottom: 28px;
-    animation: fadeUp 0.8s ease both;
-  }
-  .hero h1 {
-    font-family: 'Baloo Chettan 2', cursive;
-    font-size: clamp(2.6rem, 7vw, 5.2rem);
-    font-weight: 800;
-    color: #fff;
-    line-height: 1.08;
-    margin-bottom: 22px;
-    animation: fadeUp 0.9s 0.1s ease both;
-  }
-  .hero h1 span { color: var(--gold); }
-  .hero p {
-    font-size: clamp(1rem, 2.5vw, 1.25rem);
-    color: rgba(255,255,255,0.8);
-    max-width: 600px;
-    margin: 0 auto 42px;
-    line-height: 1.7;
-    animation: fadeUp 1s 0.2s ease both;
-  }
-  .hero-cta {
-    display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
-    animation: fadeUp 1s 0.35s ease both;
-  }
-  .btn-gold {
-    background: var(--gold); color: var(--deep);
-    font-weight: 700; font-size: 1rem;
-    padding: 14px 36px; border-radius: 50px;
-    text-decoration: none; border: none; cursor: pointer;
-    box-shadow: 0 4px 24px rgba(245,166,35,0.4);
-    transition: transform 0.18s, box-shadow 0.18s;
-    font-family: 'Poppins', sans-serif;
-  }
-  .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(245,166,35,0.55); }
-  .btn-outline {
-    background: transparent; color: #fff;
-    font-weight: 600; font-size: 1rem;
-    padding: 13px 36px; border-radius: 50px;
-    text-decoration: none; border: 2px solid rgba(255,255,255,0.45);
-    cursor: pointer; transition: border-color 0.2s, background 0.2s;
-    font-family: 'Poppins', sans-serif;
-  }
-  .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
-
-  .hero-scroll {
-    margin-top: 60px;
-    color: rgba(255,255,255,0.45); font-size: 0.82rem; letter-spacing: 2px;
-    display: flex; flex-direction: column; align-items: center; gap: 8px;
-    animation: fadeUp 1.2s 0.5s both;
-  }
-  .hero-scroll .arrow {
-    width: 28px; height: 28px;
-    border-right: 2px solid rgba(255,255,255,0.3);
-    border-bottom: 2px solid rgba(255,255,255,0.3);
-    transform: rotate(45deg);
-    animation: bounce 1.4s infinite;
-  }
-  @keyframes bounce {
-    0%, 100% { transform: rotate(45deg) translateY(0); }
-    50% { transform: rotate(45deg) translateY(7px); }
-  }
-
-  /* ===== STATS STRIP ===== */
-  .stats-strip {
-    background: var(--green);
-    padding: 28px 5vw;
-    display: flex; justify-content: center; gap: clamp(28px, 6vw, 80px);
-    flex-wrap: wrap;
-  }
-  .stat-item { text-align: center; color: #fff; }
-  .stat-item .num {
-    font-family: 'Baloo Chettan 2', cursive;
-    font-size: 2rem; font-weight: 800; color: var(--gold);
-  }
-  .stat-item .label { font-size: 0.82rem; opacity: 0.8; margin-top: -4px; }
-
-  /* ===== SECTION COMMON ===== */
-  section { padding: 90px 5vw; }
-  .section-tag {
-    font-size: 0.75rem; font-weight: 700; letter-spacing: 3px;
-    text-transform: uppercase; color: var(--light-green);
-    margin-bottom: 10px;
-  }
-  .section-title {
-    font-family: 'Baloo Chettan 2', cursive;
-    font-size: clamp(1.9rem, 4vw, 2.8rem);
-    font-weight: 800; color: var(--deep);
-    line-height: 1.15; margin-bottom: 14px;
-  }
-  .section-sub {
-    color: #4a6a57; font-size: 1.03rem; max-width: 520px; line-height: 1.7;
-  }
-
-  /* ===== PRODUCTS SECTION ===== */
-  #products { background: var(--cream); }
-  .products-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-    gap: 28px; margin-top: 52px;
-  }
-  .product-card {
-    background: var(--card-bg);
-    border-radius: 24px;
-    padding: 38px 32px 32px;
-    box-shadow: var(--shadow);
-    border: 1.5px solid rgba(13,107,62,0.08);
-    transition: transform 0.22s, box-shadow 0.22s;
-    position: relative; overflow: hidden;
-    cursor: pointer;
-    text-decoration: none; color: inherit;
-    display: block;
-  }
-  .product-card::before {
-    content: '';
-    position: absolute; top: 0; left: 0; right: 0; height: 5px;
-    border-radius: 24px 24px 0 0;
-  }
-  .card-group::before { background: linear-gradient(90deg, var(--green), var(--light-green)); }
-  .card-career::before { background: linear-gradient(90deg, #c27d00, var(--gold)); }
-  .card-school::before { background: linear-gradient(90deg, #1a6b8c, #2ab8e0); }
-  .card-subject::before { background: linear-gradient(90deg, #7b2fa0, #c16fe0); }
-
-  .product-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(13,107,62,0.18); }
-  .product-icon {
-    width: 64px; height: 64px; border-radius: 18px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 2.1rem; margin-bottom: 24px;
-  }
-  .icon-group { background: #e6f5ee; }
-  .icon-career { background: #fff4e0; }
-  .icon-school { background: #e0f4fb; }
-  .icon-subject { background: #f5e8fc; }
-
-  .product-card h3 {
-    font-family: 'Baloo Chettan 2', cursive;
-    font-size: 1.35rem; font-weight: 700;
-    margin-bottom: 10px; color: var(--deep);
-  }
-  .product-card p { font-size: 0.9rem; color: #4a6a57; line-height: 1.65; }
-  .product-for {
-    display: inline-block; margin-top: 20px;
-    font-size: 0.73rem; font-weight: 700; letter-spacing: 1.5px;
-    text-transform: uppercase; padding: 5px 14px;
-    border-radius: 20px; background: #e6f5ee; color: var(--green);
-  }
-  .card-career .product-for { background: #fff4e0; color: #a06b00; }
-  .card-school .product-for { background: #e0f4fb; color: #1a6b8c; }
-  .card-subject .product-for { background: #f5e8fc; color: #7b2fa0; }
-
-  .take-test-btn {
-    margin-top: 22px;
-    display: inline-flex; align-items: center; gap: 8px;
-    background: var(--green); color: #fff;
-    font-size: 0.88rem; font-weight: 600;
-    padding: 10px 22px; border-radius: 50px;
-    text-decoration: none;
-    transition: background 0.2s, transform 0.18s;
-  }
-  .take-test-btn:hover { background: var(--light-green); transform: scale(1.04); }
-  .take-test-btn .arrow { font-size: 1rem; }
-
-  /* ===== HOW IT WORKS ===== */
-  #how { background: linear-gradient(135deg, #072a19 0%, #0d6b3e 100%); }
-  #how .section-tag { color: var(--gold); }
-  #how .section-title { color: #fff; }
-  #how .section-sub { color: rgba(255,255,255,0.7); }
-  .steps-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 36px; margin-top: 52px;
-  }
-  .step {
-    text-align: center; color: #fff;
-  }
-  .step-num {
-    width: 60px; height: 60px; border-radius: 50%;
-    background: rgba(245,166,35,0.18); border: 2px solid var(--gold);
-    color: var(--gold); font-family: 'Baloo Chettan 2', cursive;
-    font-size: 1.5rem; font-weight: 800;
-    display: flex; align-items: center; justify-content: center;
-    margin: 0 auto 18px;
-  }
-  .step h4 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
-  .step p { font-size: 0.87rem; opacity: 0.72; line-height: 1.6; }
-
-  /* ===== KERALA PRIDE ===== */
-  .kerala-strip {
-    background: var(--gold);
-    padding: 18px 5vw;
-    display: flex; align-items: center; justify-content: center;
-    gap: 18px; flex-wrap: wrap;
-    font-family: 'Baloo Chettan 2', cursive;
-    font-size: 1.1rem; font-weight: 700;
-    color: var(--deep);
-  }
-
-  /* ===== TESTIMONIALS ===== */
-  #testimonials { background: #f0f9f4; }
-  .testimonials-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 24px; margin-top: 48px;
-  }
-  .testimonial-card {
-    background: #fff; border-radius: 20px;
-    padding: 30px 26px;
-    box-shadow: 0 4px 24px rgba(13,107,62,0.08);
-    border: 1px solid rgba(13,107,62,0.07);
-  }
-  .stars { color: var(--gold); font-size: 1rem; margin-bottom: 14px; }
-  .testimonial-card p { font-size: 0.9rem; color: #3a5a48; line-height: 1.7; margin-bottom: 18px; }
-  .testi-author { display: flex; align-items: center; gap: 12px; }
-  .testi-avatar {
-    width: 42px; height: 42px; border-radius: 50%;
-    background: var(--green); color: #fff;
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 700; font-size: 1.05rem;
-  }
-  .testi-name { font-weight: 700; font-size: 0.9rem; color: var(--deep); }
-  .testi-loc { font-size: 0.77rem; color: #7a9a88; }
-
-  /* ===== CTA SECTION ===== */
-  #cta {
-    background:
-      radial-gradient(ellipse at 80% 20%, rgba(245,166,35,0.15) 0%, transparent 50%),
-      linear-gradient(140deg, #0d6b3e, #072a19);
-    text-align: center; padding: 100px 5vw;
-  }
-  #cta .section-title { color: #fff; margin-bottom: 14px; }
-  #cta .section-sub { color: rgba(255,255,255,0.72); margin: 0 auto 40px; }
-
-  /* ===== FOOTER ===== */
-  footer {
-    background: #051a10; color: rgba(255,255,255,0.55);
-    padding: 40px 5vw 24px;
-    display: flex; flex-direction: column; align-items: center; gap: 18px;
-    text-align: center;
-  }
-  footer .foot-logo {
-    font-family: 'Baloo Chettan 2', cursive;
-    font-size: 1.3rem; font-weight: 800; color: var(--gold);
-  }
-  footer p { font-size: 0.83rem; }
-  footer .foot-links { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
-  footer .foot-links a { color: rgba(255,255,255,0.45); text-decoration: none; font-size: 0.83rem; }
-  footer .foot-links a:hover { color: var(--gold); }
-
-  /* ===== ANIMATIONS ===== */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(32px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .reveal {
-    opacity: 0; transform: translateY(36px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-
-  /* ===== RESPONSIVE ===== */
-  @media (max-width: 600px) {
-    .nav-links { display: none; }
-    .hero h1 { font-size: 2.4rem; }
-    .stats-strip { gap: 24px; }
-  }
+/* ---- details / institute pages ---- */
+button.chip{font-family:inherit;border:1.5px solid transparent}.chip.k{cursor:pointer}.chip.k:hover{border-color:var(--green)}.chip.has{border-color:var(--gold)}
+.back{background:#e6f5ee;color:var(--green);border:0;border-radius:20px;padding:8px 16px;font:600 .83rem Poppins,'Noto Sans Malayalam',sans-serif;cursor:pointer;margin-bottom:16px}
+.dt{max-width:900px;margin:0 auto;padding:30px 5vw 100px}
+.det-card{background:#fff;border-radius:20px;padding:28px;box-shadow:var(--sh);border:1px solid #0d6b3e14;margin-top:16px}
+.rich p{line-height:1.8;margin:0 0 12px;font-size:.93rem}.rich ul{margin:0 0 12px 22px;line-height:1.8;font-size:.93rem}.rich h4{margin:18px 0 6px;font:700 1.05rem 'Baloo Chettan 2',cursive}
+.ibn{height:240px;background:linear-gradient(135deg,#072a19,#19a65a)}.ibn img{width:100%;height:100%;object-fit:cover;display:block}
+.ihead{max-width:900px;margin:-56px auto 0;padding:0 5vw;display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.ilogo{width:112px;height:112px;border-radius:22px;background:#fff;border:4px solid #fff;box-shadow:var(--sh);display:flex;align-items:center;justify-content:center;font-size:2.6rem;flex:none;overflow:hidden}.ilogo img{width:100%;height:100%;object-fit:contain}
+.itx{margin-top:64px;flex:1;min-width:220px}
+.wa{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff!important;font:700 .95rem Poppins,'Noto Sans Malayalam',sans-serif;padding:12px 26px;border-radius:50px;text-decoration:none;border:0;cursor:pointer}.wa:hover{filter:brightness(.95)}.wa.s{padding:6px 14px;font-size:.78rem}
+.wafloat{position:fixed;right:16px;bottom:16px;z-index:60;box-shadow:0 6px 20px #0004}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}.gal img{width:100%;height:210px;object-fit:cover;border-radius:12px;cursor:zoom-in;box-shadow:0 3px 14px #0003}
+.attimg{max-width:100%;max-height:420px;border-radius:12px;margin:8px 8px 0 0;cursor:zoom-in;box-shadow:0 3px 14px #0002}
+#lb{position:fixed;inset:0;background:#000d;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}#lb img{max-width:100%;max-height:100%;border-radius:8px}
+.th{display:inline-block;position:relative;margin:6px 8px 0 0;vertical-align:top}.th>img{height:70px;border-radius:8px;border:1px solid #cfe3d7;display:block}.th>button{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;border:0;background:#c0392b;color:#fff;cursor:pointer;font-size:.7rem;line-height:20px;padding:0}
+.res.clk{cursor:pointer;transition:.15s}.res.clk:hover{box-shadow:0 6px 24px #0d6b3e30;transform:translateY(-2px)}.lgt{float:right;width:64px;height:64px;object-fit:contain;border-radius:12px;margin-left:12px;border:1px solid #e4efe8;background:#fff}
+@media(max-width:700px){.ibn{height:150px}.ilogo{width:88px;height:88px}.itx{margin-top:0}.ihead{margin-top:-44px}.det-card{padding:20px}}
+.gdef{display:grid;grid-template-columns:210px 1fr;gap:10px;align-items:center;margin-top:8px;background:#f3faf6;border-radius:12px;padding:8px 12px}
+.ck{display:flex!important;align-items:center;gap:8px;margin:0!important;color:var(--deep)!important;font-size:.88rem!important;cursor:pointer}.ck input{width:auto;accent-color:var(--green)}
+.gdef input.gc:disabled{opacity:.45;background:#eef5f1}
+@media(max-width:700px){.gdef{grid-template-columns:1fr}}
+#google_translate_element{display:inline-block;margin-left:8px;vertical-align:middle}
+.goog-te-gadget{font-size:0!important;line-height:0}.goog-te-gadget .goog-te-combo{font:600 .78rem Poppins,sans-serif;padding:5px 8px;border-radius:16px;border:1.5px solid var(--gold);background:var(--deep);color:#fff;width:auto;margin:0}
+.goog-te-banner-frame,.skiptranslate>iframe{display:none!important}body{top:0!important}
+.cpill{display:inline-block;margin-top:20px;background:#ffffff1f;border:1px solid #ffffff55;color:#fff;padding:9px 20px;border-radius:30px;font-weight:600;font-size:.9rem}
+.stars{color:#f5a623;letter-spacing:2px;font-size:1.05rem;margin-bottom:6px}
+.rate button{background:none;border:0;font-size:2.1rem;color:#cfd9d3;cursor:pointer;padding:0 3px;line-height:1}.rate button.on{color:#f5a623}.rate button:hover{transform:scale(1.15)}
+.rvtxt{font-size:.92rem;line-height:1.7}
 </style>
 </head>
 <body>
-
-<!-- NAV -->
 <nav>
-  <a class="nav-logo" href="#">
-    <span class="leaf">🌿</span>
-    <span>PathFinder Kerala</span>
-  </a>
-  <ul class="nav-links">
-    <li><a href="#products">Products</a></li>
-    <li><a href="#how">How It Works</a></li>
-    <li><a href="#testimonials">Stories</a></li>
-    <li><a href="https://rzp.io/rzp/RmzTGI2" style="color:var(--gold);font-weight:700;">Take Test →</a></li>
-  </ul>
+  <div class="logo notranslate" onclick="go('home')">🌿 PathFinder Kerala</div>
+  <div class="links">
+    <a data-p="home">Home</a><a data-p="test">Take Test</a><a data-p="schools">Find Schools</a><a data-p="institutes">Institutes</a><a data-p="subjects">Subjects</a><a data-p="admin">Admin</a><span id="google_translate_element" class="notranslate"></span>
+  </div>
 </nav>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-badge">🎓 For SSLC Completed Students of Kerala</div>
-  <h1>Discover Your <span>Perfect Path</span><br>After SSLC</h1>
-  <p>Science or Commerce? Arts or Vocational? Stop guessing. Take our AI-powered psychometric test and find the group that truly matches who you are.</p>
-  <div class="hero-cta">
-    <a href="https://rzp.io/rzp/RmzTGI2" class="btn-gold">🧠 Take Test Now</a>
-    <a href="#products" class="btn-outline">Explore All Tools</a>
+<!-- HOME -->
+<div class="page on" id="p-home">
+  <div class="hero">
+    <div class="badge">🎓 For SSLC &amp; Plus Two Students of Kerala</div>
+    <h1>Discover Your <span>Perfect Path</span><br>After SSLC</h1>
+    <p>Science, Commerce, Humanities, Computer Science or Technical? Stop guessing. Take our free, AI-assisted daily-routine test and find the group that truly matches who you are.</p>
+    <button class="btn" onclick="go('test')">🧠 Take Free Test</button>
+    <button class="btn o" onclick="go('schools')">🏫 Find Schools</button><br>
+    <div class="cpill" id="stat-count"></div>
   </div>
-  <div class="hero-scroll">
-    SCROLL TO EXPLORE
-    <div class="arrow"></div>
+  <div class="strip"><div><b id="stat-n">0</b><small>Students Completed the Test</small></div><div><b>25</b><small>Smart Questions</small></div><div><b>5</b><small>Groups Mapped</small></div><div><b>14</b><small>Districts</small></div></div>
+  <div class="wrap">
+    <div class="tag">Our Tools</div><h2>Everything You Need to Choose Your Future</h2>
+    <div class="grid">
+      <div class="card pc" onclick="go('test','sslc')"><div class="ic">🎯</div><span class="pill">SSLC Completed</span><h3>Group Finder</h3><p>Answer everyday-life questions and find your ideal Plus One group. Free.</p></div>
+      <div class="card pc" onclick="go('test','plus2')" style="border-color:var(--gold)"><div class="ic">🚀</div><span class="pill">Plus Two Students</span><h3>Career Finder</h3><p>Completed Plus Two? Discover the course and career direction that fits you.</p></div>
+      <div class="card pc" onclick="go('schools')" style="border-color:#2ab8e0"><div class="ic">🏫</div><span class="pill">All Students</span><h3>School Finder</h3><p>Search Plus Two schools by district, panchayath / municipality, area or pincode, with groups offered.</p></div>
+      <div class="card pc" onclick="go('institutes')" style="border-color:#7b2fa0"><div class="ic">🎓</div><span class="pill">After Plus Two</span><h3>Professional Institutes</h3><p>Find engineering, medical, nursing, polytechnic, ITI and other institutes near you.</p></div>
+      <div class="card pc" onclick="go('subjects')" style="border-color:#c16fe0"><div class="ic">📖</div><span class="pill">All Students</span><h3>Subject Explorer</h3><p>See which subjects each group studies and the careers they lead to.</p></div>
+    </div>
   </div>
-</section>
-
-<!-- STATS -->
-<div class="stats-strip">
-  <div class="stat-item"><div class="num">15,000+</div><div class="label">Students Guided</div></div>
-  <div class="stat-item"><div class="num">25</div><div class="label">Smart Questions</div></div>
-  <div class="stat-item"><div class="num">4</div><div class="label">Groups Mapped</div></div>
-  <div class="stat-item"><div class="num">98%</div><div class="label">Satisfaction Rate</div></div>
+  <div class="dark"><div class="wrap"><div class="tag">The Process</div><h2>How Group Finder Works</h2>
+    <div class="grid"><div class="step"><b>1</b><h3>Register</h3><p>Tell us a little about yourself.</p></div><div class="step"><b>2</b><h3>Answer Questions</h3><p>Daily-routine, interest and behaviour questions.</p></div><div class="step"><b>3</b><h3>AI Analysis</h3><p>Your answers are scored and analysed trait by trait.</p></div><div class="step"><b>4</b><h3>Get Your Group</h3><p>See your match %, subjects, careers and schools near you.</p></div></div></div></div>
+  <div class="wrap" id="testi"><div class="tag">Student Stories</div><h2>Real Students, Real Clarity</h2><p class="sub" id="testi-sum"></p>
+    <div class="grid" id="testi-grid"></div></div>
+  <footer>🌿 PathFinder Kerala · Helping Kerala students find their path · Made with 💚 for Kerala students</footer>
 </div>
 
-<!-- KERALA STRIP -->
-<div class="kerala-strip">
-  🌴 Proudly Made for Kerala Students &nbsp;|&nbsp; 📚 Based on Kerala School Curriculum &nbsp;|&nbsp; 🏆 Trusted by Students across all 14 Districts
-</div>
-
-<!-- PRODUCTS -->
-<section id="products">
-  <div class="section-tag">Our Tools</div>
-  <div class="section-title">Everything You Need<br>to Choose Your Future</div>
-  <div class="section-sub">Four powerful tools designed specifically for Kerala students navigating life after SSLC and Plus Two.</div>
-  <div class="products-grid">
-
-    <div class="product-card card-group reveal">
-      <div class="product-icon icon-group">🎯</div>
-      <div class="product-for">SSLC Completed</div>
-      <h3>Group Finder</h3>
-      <p>Not sure which stream to choose after SSLC? Answer 25 questions about your interests, habits, and personality to find your ideal group — Science, Commerce, Humanities, or Vocational.</p>
-      <div class="take-test-btn"><a href="https://rzp.io/rzp/RmzTGI2"> Take the Test <span class="arrow">→</span></a></div>
-    </div>
-
-    <div class="product-card card-career reveal" style="cursor:default;">
-      <div class="product-icon icon-career">🚀</div>
-      <div class="product-for">Plus Two Students</div>
-      <h3>Career Finder</h3>
-      <p>Completed Plus Two and unsure about your career path? Explore hundreds of career options tailored to your Plus Two group and personal strengths. Coming Soon.</p>
-      <div class="take-test-btn" style="opacity:0.5;cursor:not-allowed;">Coming Soon</div>
-    </div>
-
-    <div class="product-card card-school reveal" style="cursor:default;">
-      <div class="product-icon icon-school">🏫</div>
-      <div class="product-for">All Students</div>
-      <h3>School Finder</h3>
-      <p>Find the best schools near you that offer your preferred subject combination. Filter by district, medium, management type, and available streams. Coming Soon.</p>
-      <div class="take-test-btn" style="background:#1a6b8c;opacity:0.5;cursor:not-allowed;">Coming Soon</div>
-    </div>
-
-    <div class="product-card card-subject reveal" style="cursor:default;">
-      <div class="product-icon icon-subject">📖</div>
-      <div class="product-for">All Students</div>
-      <h3>Subject Explorer</h3>
-      <p>Confused about what each subject actually teaches? Get clear, student-friendly explanations of every Plus One & Plus Two subject so you can choose confidently. Coming Soon.</p>
-      <div class="take-test-btn" style="background:#7b2fa0;opacity:0.5;cursor:not-allowed;">Coming Soon</div>
-    </div>
-
-  </div>
-</section>
-
-<!-- HOW IT WORKS -->
-<section id="how">
-  <div class="section-tag">The Process</div>
-  <div class="section-title">How Group Finder Works</div>
-  <div class="section-sub">A science-backed approach to finding your ideal academic stream in just a few minutes.</div>
-  <div class="steps-grid">
-    <div class="step reveal">
-      <div class="step-num">1</div>
-      <h4>Answer 25 Questions</h4>
-      <p>Questions based on your daily routines, interests, hobbies and natural behaviour patterns.</p>
-    </div>
-    <div class="step reveal">
-      <div class="step-num">2</div>
-      <h4>Psychometric Analysis</h4>
-      <p>Our algorithm scores your responses using proven psychometric methods used globally.</p>
-    </div>
-    <div class="step reveal">
-      <div class="step-num">3</div>
-      <h4>Get Your Results</h4>
-      <p>See your compatibility percentage for each group with a clear recommended stream.</p>
-    </div>
-    <div class="step reveal">
-      <div class="step-num">4</div>
-      <h4>Plan Your Future</h4>
-      <p>Use the insights to confidently choose your Plus One group and start your journey.</p>
+<!-- TEST -->
+<div class="page" id="p-test"><div class="wrap" style="max-width:720px">
+  <div id="t-reg">
+    <div class="tag">Free Test</div><h2>Student Details</h2><p class="sub">Fill in your details to start the free test. It takes about 10 minutes.</p><p id="stat-count2" style="font-weight:600;color:var(--green);margin:-8px 0 14px"></p>
+    <div class="card" style="margin-top:20px">
+      <div class="row"><div><label>Full name *</label><input id="r-name"></div><div><label>Mobile number *</label><input id="r-mobile" type="tel" maxlength="10" placeholder="10 digits"></div></div>
+      <div class="row"><div><label>Email</label><input id="r-email" type="email"></div><div><label>Place / Area *</label><input id="r-place"></div></div>
+      <div class="row"><div><label>District *</label><select id="r-dist"></select></div><div><label>I have completed *</label><select id="r-type"><option value="sslc">SSLC (find my Plus One group)</option><option value="plus2">Plus Two (find my career path)</option></select></div></div>
+      <label>School / College studied (optional)</label><input id="r-school">
+      <div class="hint">Your details are used only to show your result and help counsellors guide you.</div>
+      <p class="msg" id="r-err" style="color:#c0392b"></p>
+      <button class="btn g" style="margin-top:16px" onclick="startTest()">Start Test →</button>
     </div>
   </div>
-</section>
-
-<!-- TESTIMONIALS -->
-<section id="testimonials">
-  <div class="section-tag">Student Stories</div>
-  <div class="section-title">Real Students,<br>Real Clarity</div>
-  <div class="testimonials-grid">
-    <div class="testimonial-card reveal">
-      <div class="stars">★★★★★</div>
-      <p>"I was completely lost between Science and Commerce. After taking the test I scored 78% for Commerce and 61% for Science. I chose Commerce and I'm loving it!"</p>
-      <div class="testi-author">
-        <div class="testi-avatar">K</div>
-        <div><div class="testi-name">Khadeeja Raifa</div><div class="testi-loc">Tirur</div></div>
-      </div>
-    </div>
-    <div class="testimonial-card reveal">
-      <div class="stars">★★★★★</div>
-      <p>"My parents wanted Science but the test showed Humanities was the best fit at 82%. I showed them the detailed result and they agreed. Best decision ever."</p>
-      <div class="testi-author">
-        <div class="testi-avatar">P</div>
-        <div><div class="testi-name">Prajila</div><div class="testi-loc">Malappuram</div></div>
-      </div>
-    </div>
-    <div class="testimonial-card reveal">
-      <div class="stars">★★★★★</div>
-      <p>"The questions were about real-life things — not just textbooks. It actually felt like it knew me. Highly recommend to every SSLC student!"</p>
-      <div class="testi-author">
-        <div class="testi-avatar">S</div>
-        <div><div class="testi-name">Shahalath</div><div class="testi-loc">Malappuram</div></div>
-      </div>
-    </div>
+  <div id="t-q" class="hid">
+    <div style="display:flex;justify-content:space-between;font-size:.85rem;font-weight:600"><span id="q-cat" class="pill"></span><span id="q-cnt"></span></div>
+    <div class="bar"><i id="q-bar" style="width:0"></i></div>
+    <div class="card"><h3 id="q-text" style="font-size:1.3rem;line-height:1.4"></h3><div id="q-opts"></div></div>
+    <div class="nv"><button class="btn o" style="background:#0d6b3e;border-color:#0d6b3e" id="b-prev" onclick="step(-1)">← Back</button><button class="btn" id="b-next" onclick="step(1)">Next →</button></div>
   </div>
-</section>
-
-<!-- CTA -->
-<section id="cta">
-  <div class="section-title">Ready to Find Your Group?</div>
-  <div class="section-sub">Join thousands of Kerala students who found clarity with PathFinder. It's free, takes only 10 minutes, and could shape your entire future.</div>
-  <a href="test.html" class="btn-gold" style="font-size:1.1rem;padding:16px 44px;">🎯 Start Your Test</a>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="foot-logo">🌿 PathFinder Kerala</div>
-  <p>Helping Kerala students find their path since 2025.</p>
-  <div class="foot-links">
-    <a href="#">Privacy Policy</a>
-    <a href="#">Terms of Use</a>
-    <a href="#">Contact</a>
-    <a href="#">About</a>
+  <div id="t-res" class="hid">
+    <div class="win"><div class="pill">Your best match</div><h2 id="w-name"></h2><div id="w-pct" style="font-weight:600"></div><p id="w-desc" style="margin-top:12px;opacity:.9;line-height:1.7;font-size:.92rem"></p></div>
+    <div class="card" style="margin-top:20px"><h3>Compatibility with each group</h3><div id="w-bars"></div></div>
+    <div class="ai"><b>🤖 AI Analysis</b><br><span id="w-ai"></span></div>
+    <div class="card" style="margin-top:20px"><h3>Subjects you'll study</h3><div id="w-sub"></div><h3 style="margin-top:16px">Career options</h3><div id="w-car"></div></div>
+    <div class="card" id="w-sug" style="margin-top:20px"></div>
+    <div class="card" id="w-rev" style="margin-top:20px"></div>
+    <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn g" id="w-find" onclick="goSchools()">🏫 Find schools offering this group</button><button class="btn" onclick="window.print()">🖨 Save / Print</button><button class="btn o" style="background:#0d6b3e;border-color:#0d6b3e" onclick="resetTest()">Retake</button></div>
   </div>
-  <p style="font-size:0.75rem;margin-top:4px;">© 2025 PathFinder Kerala. Made with 💚 for Kerala Students.</p>
-</footer>
+</div></div>
 
+<!-- SCHOOLS / INSTITUTES -->
+<div class="page" id="p-schools"><div class="wrap"><div class="tag">School Finder</div><h2>Find Plus Two Schools</h2><p class="sub">Search by district, panchayath / municipality, area or pincode.</p><div id="s-box"></div></div></div>
+<div class="page" id="p-institutes"><div class="wrap" id="i-main"><div class="tag">Professional Institutes</div><h2>Find Professional Institutes</h2><p class="sub">Engineering, medical, nursing, polytechnic, ITI, arts &amp; science and more. Tap an institute to open its page.</p><div id="i-box"></div></div><div id="i-det" class="hid"></div></div>
+
+<!-- SUBJECTS -->
+<div class="page" id="p-subjects"><div class="wrap" id="sub-main"><div class="tag">Subject Explorer</div><h2>What Each Group Studies</h2><p class="sub">Tap a subject or course to see its full details.</p><div class="grid" id="sub-grid"></div><div id="sub-extra"></div></div><div id="sub-det" class="hid"></div></div>
+
+<!-- ADMIN -->
+<div class="page notranslate" id="p-admin"><div class="wrap">
+  <div id="a-login" style="max-width:380px"><h2>Admin Login</h2><label>Password</label><input type="password" id="a-pw" onkeydown="if(event.key==='Enter')adminLogin()"><br><br><button class="btn g" onclick="adminLogin()">Login</button><p class="msg" id="a-err" style="color:#c0392b"></p></div>
+  <div id="a-main" class="hid">
+    <h2>Admin Panel</h2>
+    <div class="tabs" id="a-tabs"><button data-t="q" class="on">Questions</button><button data-t="sc">Schools</button><button data-t="in">Institutes</button><button data-t="sb">Subjects &amp; Courses</button><button data-t="rv">Reviews</button><button data-t="st">Students</button><button onclick="adminLogout()">Logout</button></div>
+    <div id="a-body"></div>
+  </div>
+</div></div>
+
+<div id="lb" onclick="this.style.display='none'"><img alt=""></div>
 <script>
-  // Scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) {
-        setTimeout(() => e.target.classList.add('visible'), i * 100);
-      }
-    });
-  }, { threshold: 0.12 });
-  reveals.forEach(el => observer.observe(el));
+/* ===================== CONFIG ===================== */
+const ADMIN_PASSWORD = 'admin123';   // CHANGE THIS. (Client-side only: not secure for sensitive data)
+const COUNT_OFFSET=0; // add a number here if students were already counted elsewhere (e.g. in your Google Sheet)
+const WEBHOOK_URL = '';              // optional: Google Apps Script / API URL that receives each student result (JSON POST)
+const AI_ENDPOINT = '';              // optional: your server URL that calls an AI model; receives {student,scores,answers}, returns {text}
+const TEST_LENGTH = 25;
+const DEFAULT_Q = [{"t":"both","c":"Daily Routine","q":"When you wake up in the morning, what's the first thing you like to do?","o":[{"t":"Read news or a book","g":"science","r":""},{"t":"Check social media or chat with friends","g":"commerce","r":""},{"t":"Do some physical activity or exercise","g":"humanities","r":""},{"t":"Tinker with something or plan your day","g":"vocational","r":""}]},{"t":"both","c":"Interest","q":"Which activity would you enjoy most on a free afternoon?","o":[{"t":"Solving puzzles or math problems","g":"science","r":""},{"t":"Reading stories or writing your own","g":"commerce","r":""},{"t":"Helping someone learn something new","g":"humanities","r":""},{"t":"Fixing or building something with your hands","g":"vocational","r":""}]},{"t":"both","c":"Behaviour","q":"When you face a difficult problem, you usually...","o":[{"t":"Analyse it step by step logically","g":"science","r":""},{"t":"Talk to friends and ask for opinions","g":"commerce","r":""},{"t":"Feel what's the right thing to do","g":"commerce","r":""},{"t":"Try different solutions practically","g":"vocational","r":""}]},{"t":"both","c":"Interest","q":"Which subject did you enjoy MOST in school?","o":[{"t":"Maths and Science","g":"science","r":""},{"t":"Social Studies and History","g":"commerce","r":""},{"t":"Languages and Literature","g":"humanities","r":""},{"t":"Work Experience / Craft","g":"vocational","r":""}]},{"t":"both","c":"Daily Routine","q":"How do you usually spend your evenings?","o":[{"t":"Watching science/tech videos or documentaries","g":"science","r":""},{"t":"Watching movies, shows or listening to music","g":"commerce","r":""},{"t":"Reading stories, poetry or creative writing","g":"humanities","r":""},{"t":"Playing sports or doing hands-on activities","g":"vocational","r":""}]},{"t":"both","c":"Behaviour","q":"If you could visit any place, where would you go?","o":[{"t":"A science research centre or space museum","g":"science","r":""},{"t":"A historical monument or art gallery","g":"commerce","r":""},{"t":"A library or a literary festival","g":"humanities","r":""},{"t":"A factory, workshop or outdoor camp","g":"vocational","r":""}]},{"t":"both","c":"Interest","q":"What kind of movies or shows do you like most?","o":[{"t":"Science fiction or technology documentaries","g":"science","r":""},{"t":"Dramas, biographies or historical stories","g":"commerce","r":""},{"t":"Romantic or emotional films with deep stories","g":"humanities","r":""},{"t":"Action, adventure or survival shows","g":"vocational","r":""}]},{"t":"both","c":"Personality","q":"Among your friend group, you are usually...","o":[{"t":"The one who explains how things work","g":"science","r":""},{"t":"The one who keeps everyone connected","g":"commerce","r":""},{"t":"The one who listens and gives emotional support","g":"humanities","r":""},{"t":"The one who comes up with practical ideas","g":"vocational","r":""}]},{"t":"both","c":"Daily Routine","q":"What do you do when you have an hour of free time?","o":[{"t":"Watch science/maths videos or read science books","g":"science","r":""},{"t":"Browse the internet or shop online","g":"commerce","r":""},{"t":"Write in a diary or create art","g":"humanities","r":""},{"t":"Repair something, cook or do a craft","g":"vocational","r":""}]},{"t":"both","c":"Behaviour","q":"When you buy something, what matters most to you?","o":[{"t":"How it works technically","g":"science","r":""},{"t":"Price and value for money","g":"commerce","r":""},{"t":"How it looks and makes you feel","g":"humanities","r":""},{"t":"How durable and useful it is","g":"vocational","r":""}]},{"t":"both","c":"Interest","q":"Which of these would you prefer to learn?","o":[{"t":"Programming or robotics","g":"science","r":""},{"t":"Accounting or business management","g":"commerce","r":""},{"t":"Photography or creative writing","g":"humanities","r":""},{"t":"Cooking, farming or carpentry","g":"vocational","r":""}]},{"t":"both","c":"Personality","q":"When you make a mistake, you usually...","o":[{"t":"Analyse what went wrong scientifically","g":"science","r":""},{"t":"Worry about what others think","g":"commerce","r":""},{"t":"Feel bad and reflect deeply on it","g":"humanities","r":""},{"t":"Just move on and try again differently","g":"vocational","r":""}]},{"t":"both","c":"Daily Routine","q":"What do you usually talk about with your close friends?","o":[{"t":"New technology, space or science facts","g":"science","r":""},{"t":"Money, trends and what's happening in business","g":"commerce","r":""},{"t":"Books, movies, feelings and relationships","g":"humanities","r":""},{"t":"Sports, food, crafts or practical life skills","g":"vocational","r":""}]},{"t":"both","c":"Interest","q":"What kind of leader would you like to be?","o":[{"t":"A scientist or researcher leading discoveries","g":"science","r":""},{"t":"An entrepreneur or business leader","g":"commerce","r":""},{"t":"A writer, teacher or social activist","g":"humanities","r":""},{"t":"A skilled craftsperson or technician","g":"vocational","r":""}]},{"t":"both","c":"Behaviour","q":"How do you handle arguments or debates?","o":[{"t":"With facts and logical evidence","g":"science","r":""},{"t":"By considering the practical outcome","g":"commerce","r":""},{"t":"With empathy and understanding","g":"humanities","r":""},{"t":"By just saying what works best","g":"vocational","r":""}]},{"t":"both","c":"Interest","q":"If you could invent something, it would be...","o":[{"t":"A new machine or scientific device","g":"science","r":""},{"t":"A new business or app","g":"commerce","r":""},{"t":"A new book, film or art form","g":"humanities","r":""},{"t":"A new tool or household product","g":"vocational","r":""}]},{"t":"both","c":"Personality","q":"How do you prefer to work?","o":[{"t":"Alone with full concentration","g":"science","r":""},{"t":"In a team, handling communication","g":"commerce","r":""},{"t":"Listening and helping others feel good","g":"humanities","r":""},{"t":"With my hands and physical tools","g":"vocational","r":""}]},{"t":"both","c":"Daily Routine","q":"What kind of YouTube channels do you watch?","o":[{"t":"Science, coding, physics or maths","g":"science","r":""},{"t":"Finance, startups or self-help","g":"commerce","r":""},{"t":"Art, literature, lifestyle or vlogs","g":"humanities","r":""},{"t":"DIY, cooking, farming or sports","g":"vocational","r":""}]},{"t":"both","c":"Behaviour","q":"When you study, which method works best for you?","o":[{"t":"Understanding formulas and concepts deeply","g":"science","r":""},{"t":"Making charts and notes on paper","g":"commerce","r":""},{"t":"Discussing with friends and storytelling","g":"humanities","r":""},{"t":"Practicing hands-on or with examples","g":"vocational","r":""}]},{"t":"both","c":"Interest","q":"Which newspaper section would you read first?","o":[{"t":"Science & Technology","g":"science","r":""},{"t":"Business & Economy","g":"commerce","r":""},{"t":"Opinion, literature & Arts","g":"humanities","r":""},{"t":"Sports & Entertainment","g":"vocational","r":""}]},{"t":"both","c":"Personality","q":"Which of these describes you best?","o":[{"t":"Curious, analytical and logical","g":"science","r":""},{"t":"Goal-oriented, practical and organised","g":"commerce","r":""},{"t":"Empathetic, creative and expressive","g":"humanities","r":""},{"t":"Active, hands-on and adventurous","g":"vocational","r":""}]},{"t":"both","c":"Daily Routine","q":"How do you usually manage your money?","o":[{"t":"I save and calculate carefully","g":"science","r":""},{"t":"I track expenses and plan a budget","g":"commerce","r":""},{"t":"I spend on things that make me feel good","g":"humanities","r":""},{"t":"I prefer investing in tools or skills","g":"vocational","r":""}]},{"t":"both","c":"Behaviour","q":"What do you daydream about most often?","o":[{"t":"Making a scientific discovery","g":"science","r":""},{"t":"Starting a business or earning money","g":"commerce","r":""},{"t":"Writing a novel or performing on stage","g":"humanities","r":""},{"t":"Building something great with my hands","g":"vocational","r":""}]},{"t":"both","c":"Interest","q":"Which job title sounds most exciting to you?","o":[{"t":"Doctor, Engineer or Data Scientist","g":"science","r":""},{"t":"CA, Business Manager or Banker","g":"commerce","r":""},{"t":"Teacher, Journalist or Filmmaker","g":"humanities","r":""},{"t":"Chef, Electrician or Sports Trainer","g":"vocational","r":""}]},{"t":"both","c":"Personality","q":"At the end of the day, what makes you feel most satisfied?","o":[{"t":"Solving a tough problem or understanding something new","g":"science","r":""},{"t":"Completing a task and seeing good results","g":"commerce","r":""},{"t":"Making someone smile or expressing yourself","g":"humanities","r":""},{"t":"Creating, building or fixing something physical","g":"vocational","r":""}]},{"t":"both","c":"Daily Routine","q":"Which foot do you usually wear your shoe first?","o":[{"t":"Same foot always","g":"science","r":"logic"},{"t":"Depends on day","g":"commerce","r":"business"},{"t":"I don’t notice","g":"humanities","r":"social"},{"t":"I check phone first","g":"cs","r":"tech"},{"t":"Just do quickly","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When you enter a new place what do you notice first?","o":[{"t":"Layout/structure","g":"science","r":"logic"},{"t":"Opportunities","g":"commerce","r":"business"},{"t":"People","g":"humanities","r":"social"},{"t":"Devices/screens","g":"cs","r":"tech"},{"t":"Equipment/tools","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"If your phone stops working what is your first reaction?","o":[{"t":"Think reason","g":"science","r":"logic"},{"t":"Think cost","g":"commerce","r":"business"},{"t":"Ask someone","g":"humanities","r":"social"},{"t":"Restart/search","g":"cs","r":"tech"},{"t":"Try fixing","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When watching a movie what attracts you?","o":[{"t":"Story logic","g":"science","r":"logic"},{"t":"Business side","g":"commerce","r":"business"},{"t":"Emotions","g":"humanities","r":"social"},{"t":"Graphics/tech","g":"cs","r":"tech"},{"t":"Action","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When learning something new what do you do first?","o":[{"t":"Understand deeply","g":"science","r":"logic"},{"t":"Think use","g":"commerce","r":"business"},{"t":"Discuss","g":"humanities","r":"social"},{"t":"Search online","g":"cs","r":"tech"},{"t":"Try practically","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"In free time what do you naturally do?","o":[{"t":"Think/read","g":"science","r":"logic"},{"t":"Plan future","g":"commerce","r":"business"},{"t":"Talk/chat","g":"humanities","r":"social"},{"t":"Use apps","g":"cs","r":"tech"},{"t":"Do physical work","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When solving a problem you usually?","o":[{"t":"Break into parts","g":"science","r":"logic"},{"t":"Plan steps","g":"commerce","r":"business"},{"t":"Ask others","g":"humanities","r":"social"},{"t":"Search internet","g":"cs","r":"tech"},{"t":"Try directly","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When you see a new machine what do you do?","o":[{"t":"Think how it works","g":"science","r":"logic"},{"t":"Think value","g":"commerce","r":"business"},{"t":"Ask about it","g":"humanities","r":"social"},{"t":"Look online","g":"cs","r":"tech"},{"t":"Touch/use it","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"While studying you prefer?","o":[{"t":"Deep understanding","g":"science","r":"logic"},{"t":"Useful points","g":"commerce","r":"business"},{"t":"Group study","g":"humanities","r":"social"},{"t":"Digital tools","g":"cs","r":"tech"},{"t":"Practice","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"If given a team task your role is?","o":[{"t":"Thinker","g":"science","r":"logic"},{"t":"Planner","g":"commerce","r":"business"},{"t":"Communicator","g":"humanities","r":"social"},{"t":"Tech support","g":"cs","r":"tech"},{"t":"Executor","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"What do you notice in a shop?","o":[{"t":"System/order","g":"science","r":"logic"},{"t":"Profit/price","g":"commerce","r":"business"},{"t":"Customer behavior","g":"humanities","r":"social"},{"t":"Billing system","g":"cs","r":"tech"},{"t":"Product handling","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When someone explains something you focus on?","o":[{"t":"Concept","g":"science","r":"logic"},{"t":"Use","g":"commerce","r":"business"},{"t":"Feelings","g":"humanities","r":"social"},{"t":"Tools used","g":"cs","r":"tech"},{"t":"Steps","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"If you fail at something you?","o":[{"t":"Analyze reason","g":"science","r":"logic"},{"t":"Plan next","g":"commerce","r":"business"},{"t":"Talk to someone","g":"humanities","r":"social"},{"t":"Search solution","g":"cs","r":"tech"},{"t":"Try again","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"What kind of videos do you watch?","o":[{"t":"Science","g":"science","r":"logic"},{"t":"Business","g":"commerce","r":"business"},{"t":"Social","g":"humanities","r":"social"},{"t":"Tech","g":"cs","r":"tech"},{"t":"DIY","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"Your thinking style is?","o":[{"t":"Deep","g":"science","r":"logic"},{"t":"Strategic","g":"commerce","r":"business"},{"t":"Emotional","g":"humanities","r":"social"},{"t":"Digital","g":"cs","r":"tech"},{"t":"Action","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When you hear a new idea you?","o":[{"t":"Analyze","g":"science","r":"logic"},{"t":"Evaluate benefit","g":"commerce","r":"business"},{"t":"Discuss","g":"humanities","r":"social"},{"t":"Search","g":"cs","r":"tech"},{"t":"Try","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When traveling you focus on?","o":[{"t":"Structure","g":"science","r":"logic"},{"t":"Budget","g":"commerce","r":"business"},{"t":"People","g":"humanities","r":"social"},{"t":"Navigation","g":"cs","r":"tech"},{"t":"Route/handling","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"What gives you satisfaction?","o":[{"t":"Understanding","g":"science","r":"logic"},{"t":"Achievement","g":"commerce","r":"business"},{"t":"Helping","g":"humanities","r":"social"},{"t":"Creating tech","g":"cs","r":"tech"},{"t":"Completing work","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When you sit idle you?","o":[{"t":"Think","g":"science","r":"logic"},{"t":"Plan","g":"commerce","r":"business"},{"t":"Chat","g":"humanities","r":"social"},{"t":"Scroll","g":"cs","r":"tech"},{"t":"Do something","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"Your interest goes to?","o":[{"t":"Concepts","g":"science","r":"logic"},{"t":"Money","g":"commerce","r":"business"},{"t":"Society","g":"humanities","r":"social"},{"t":"Software","g":"cs","r":"tech"},{"t":"Machines","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When you see a problem you first?","o":[{"t":"Observe","g":"science","r":"logic"},{"t":"Estimate impact","g":"commerce","r":"business"},{"t":"Ask others","g":"humanities","r":"social"},{"t":"Google it","g":"cs","r":"tech"},{"t":"Try hands-on","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"What kind of books attract you?","o":[{"t":"Scientific","g":"science","r":"logic"},{"t":"Business","g":"commerce","r":"business"},{"t":"Stories","g":"humanities","r":"social"},{"t":"Technology based","g":"cs","r":"tech"},{"t":"Manuals","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"If given responsibility you?","o":[{"t":"Analyze","g":"science","r":"logic"},{"t":"Plan","g":"commerce","r":"business"},{"t":"Coordinate","g":"humanities","r":"social"},{"t":"Systemize","g":"cs","r":"tech"},{"t":"Execute","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When in a discussion you?","o":[{"t":"Think logically","g":"science","r":"logic"},{"t":"Focus result","g":"commerce","r":"business"},{"t":"Express emotions","g":"humanities","r":"social"},{"t":"Bring facts online","g":"cs","r":"tech"},{"t":"Act quickly","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"Your habit is?","o":[{"t":"Observing","g":"science","r":"logic"},{"t":"Planning","g":"commerce","r":"business"},{"t":"Talking","g":"humanities","r":"social"},{"t":"Using gadgets","g":"cs","r":"tech"},{"t":"Doing tasks","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When learning you like?","o":[{"t":"Theory","g":"science","r":"logic"},{"t":"Application","g":"commerce","r":"business"},{"t":"Interaction","g":"humanities","r":"social"},{"t":"Digital","g":"cs","r":"tech"},{"t":"Practice","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"Your curiosity is about?","o":[{"t":"Why things work","g":"science","r":"logic"},{"t":"How to earn","g":"commerce","r":"business"},{"t":"People behavior","g":"humanities","r":"social"},{"t":"How apps work","g":"cs","r":"tech"},{"t":"How to fix","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"In group you?","o":[{"t":"Think silently","g":"science","r":"logic"},{"t":"Guide","g":"commerce","r":"business"},{"t":"Talk","g":"humanities","r":"social"},{"t":"Manage tools","g":"cs","r":"tech"},{"t":"Work physically","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"What excites you?","o":[{"t":"Discovery","g":"science","r":"logic"},{"t":"Profit","g":"commerce","r":"business"},{"t":"Helping","g":"humanities","r":"social"},{"t":"Innovation","g":"cs","r":"tech"},{"t":"Building","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When confused you?","o":[{"t":"Think deeply","g":"science","r":"logic"},{"t":"Plan","g":"commerce","r":"business"},{"t":"Ask","g":"humanities","r":"social"},{"t":"Search","g":"cs","r":"tech"},{"t":"Try","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When using phone you mostly?","o":[{"t":"Learn","g":"science","r":"logic"},{"t":"Manage","g":"commerce","r":"business"},{"t":"Chat","g":"humanities","r":"social"},{"t":"Explore apps","g":"cs","r":"tech"},{"t":"Fix","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"Your focus goes to?","o":[{"t":"Ideas","g":"science","r":"logic"},{"t":"Goals","g":"commerce","r":"business"},{"t":"People","g":"humanities","r":"social"},{"t":"Systems","g":"cs","r":"tech"},{"t":"Work","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When facing pressure you?","o":[{"t":"Analyze","g":"science","r":"logic"},{"t":"Strategize","g":"commerce","r":"business"},{"t":"Share","g":"humanities","r":"social"},{"t":"Search","g":"cs","r":"tech"},{"t":"Act","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"What type of work you like?","o":[{"t":"Thinking","g":"science","r":"logic"},{"t":"Planning","g":"commerce","r":"business"},{"t":"Talking","g":"humanities","r":"social"},{"t":"Tech","g":"cs","r":"tech"},{"t":"Practical","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"Your natural skill?","o":[{"t":"Logic","g":"science","r":"logic"},{"t":"Decision","g":"commerce","r":"business"},{"t":"Communication","g":"humanities","r":"social"},{"t":"Tech","g":"cs","r":"tech"},{"t":"Hands-on","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"What do you enjoy learning?","o":[{"t":"Concepts","g":"science","r":"logic"},{"t":"Business","g":"commerce","r":"business"},{"t":"Society","g":"humanities","r":"social"},{"t":"Coding","g":"cs","r":"tech"},{"t":"Tools","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"You prefer working?","o":[{"t":"Alone thinking","g":"science","r":"logic"},{"t":"Planning tasks","g":"commerce","r":"business"},{"t":"With people","g":"humanities","r":"social"},{"t":"With systems","g":"cs","r":"tech"},{"t":"With tools","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"What do you notice quickly?","o":[{"t":"Patterns","g":"science","r":"logic"},{"t":"Value","g":"commerce","r":"business"},{"t":"Emotions","g":"humanities","r":"social"},{"t":"Features","g":"cs","r":"tech"},{"t":"Structure","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When doing work you focus on?","o":[{"t":"Accuracy","g":"science","r":"logic"},{"t":"Result","g":"commerce","r":"business"},{"t":"People","g":"humanities","r":"social"},{"t":"Efficiency","g":"cs","r":"tech"},{"t":"Completion","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"Your mindset is?","o":[{"t":"Analytical","g":"science","r":"logic"},{"t":"Strategic","g":"commerce","r":"business"},{"t":"Social","g":"humanities","r":"social"},{"t":"Digital","g":"cs","r":"tech"},{"t":"Practical","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When given a task you start by?","o":[{"t":"Understanding","g":"science","r":"logic"},{"t":"Planning","g":"commerce","r":"business"},{"t":"Discussing","g":"humanities","r":"social"},{"t":"Searching","g":"cs","r":"tech"},{"t":"Doing","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"What motivates you?","o":[{"t":"Knowledge","g":"science","r":"logic"},{"t":"Money","g":"commerce","r":"business"},{"t":"People","g":"humanities","r":"social"},{"t":"Innovation","g":"cs","r":"tech"},{"t":"Work","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"You feel confident when?","o":[{"t":"Solving","g":"science","r":"logic"},{"t":"Managing","g":"commerce","r":"business"},{"t":"Talking","g":"humanities","r":"social"},{"t":"Using tech","g":"cs","r":"tech"},{"t":"Doing","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"Your decision depends on?","o":[{"t":"Logic","g":"science","r":"logic"},{"t":"Benefit","g":"commerce","r":"business"},{"t":"Emotion","g":"humanities","r":"social"},{"t":"Data","g":"cs","r":"tech"},{"t":"Experience","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When bored you?","o":[{"t":"Think","g":"science","r":"logic"},{"t":"Plan","g":"commerce","r":"business"},{"t":"Chat","g":"humanities","r":"social"},{"t":"Scroll","g":"cs","r":"tech"},{"t":"Work","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"You prefer learning via?","o":[{"t":"Reading","g":"science","r":"logic"},{"t":"Applying","g":"commerce","r":"business"},{"t":"Discussing","g":"humanities","r":"social"},{"t":"Online","g":"cs","r":"tech"},{"t":"Practice","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"Your strength is?","o":[{"t":"Thinking","g":"science","r":"logic"},{"t":"Planning","g":"commerce","r":"business"},{"t":"Talking","g":"humanities","r":"social"},{"t":"Tech","g":"cs","r":"tech"},{"t":"Doing","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When you see success you think?","o":[{"t":"Process","g":"science","r":"logic"},{"t":"Profit","g":"commerce","r":"business"},{"t":"People","g":"humanities","r":"social"},{"t":"System","g":"cs","r":"tech"},{"t":"Effort","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"Your interest goes to?","o":[{"t":"Science","g":"science","r":"logic"},{"t":"Business","g":"commerce","r":"business"},{"t":"Society","g":"humanities","r":"social"},{"t":"Tech","g":"cs","r":"tech"},{"t":"Machines","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"You feel excited by?","o":[{"t":"Ideas","g":"science","r":"logic"},{"t":"Goals","g":"commerce","r":"business"},{"t":"People","g":"humanities","r":"social"},{"t":"Technology","g":"cs","r":"tech"},{"t":"Action","g":"technical","r":"practical"}]}];
+
+const DISTRICTS=['Thiruvananthapuram','Kollam','Pathanamthitta','Alappuzha','Kottayam','Idukki','Ernakulam','Thrissur','Palakkad','Malappuram','Kozhikode','Wayanad','Kannur','Kasaragod'];
+const BODY_TYPES=['Grama Panchayath','Municipality','Corporation'];
+const INST_CATS=['Engineering','Medical / MBBS','Nursing','Paramedical','Pharmacy','Polytechnic','ITI','Arts & Science','Law','Teacher Training','Agriculture','Other'];
+const SCH_CATS=['Government','Aided','Unaided','Central (CBSE/KV)','Other'];
+const GROUPS={
+ science:{n:'🔬 Science',c:'#1a6b8c',d:'You have a sharp, analytical mind and strong curiosity about how the world works. Science (Physics, Chemistry, Maths/Biology) is the foundation for medicine, engineering, research and technology.',s:['Physics','Chemistry','Mathematics','Biology'],car:['Doctor / MBBS','Engineer (B.Tech)','Scientist / Researcher','Pharmacist','B.Sc / Nursing']},
+ commerce:{n:'💼 Commerce',c:'#c27d00',d:'You are practical, goal-oriented and business-minded. Commerce covers Accountancy, Business Studies and Economics, leading to finance, management and entrepreneurship.',s:['Accountancy','Business Studies','Economics','Computer Applications','Maths / Statistics'],car:['Chartered Accountant','Banking & Finance','Entrepreneur','Company Secretary','B.Com / BBA']},
+ humanities:{n:'🎭 Humanities',c:'#7b2fa0',d:'You are empathetic, creative and love people, society and expression. Humanities (History, Political Science, Sociology, Languages) lead to law, civil services, journalism, teaching and the arts.',s:['History','Political Science','Geography','Sociology','Psychology','Languages'],car:['Lawyer','IAS / Civil Services','Journalist','Teacher / Professor','Psychologist / Social Work']},
+ cs:{n:'💻 Computer Science',c:'#0b7285',d:'You are digitally curious and enjoy systems, apps and problem-solving with technology. Computer Science (with Physics, Chemistry, Maths) leads to software, AI, data and cyber careers.',s:['Computer Science','Mathematics','Physics','Chemistry'],car:['Software Developer','Data Scientist / AI','Cyber Security','BCA / B.Tech CSE','Game / App Developer']},
+ technical:{n:'🔧 Technical',c:'#2e7d32',d:'You learn best by doing: tools, machines and practical work. Technical / Vocational groups give hands-on skills and direct pathways to polytechnic, ITI, engineering diplomas and skilled jobs.',s:['Engineering Graphics','Electronics','Mechanical / Electrical basics','Health Science','Agriculture','Tourism'],car:['Polytechnic Diploma','Electrician / Technician','Lab Technician','Agriculture Officer','Skilled Entrepreneur']}
+};
+GROUPS.vocational=GROUPS.technical;
+const GKEYS=['science','commerce','humanities','cs','technical'];
+const TRAIT={logic:'logical thinking',business:'business sense',social:'people skills',tech:'tech curiosity',practical:'hands-on approach'};
+
+/* ===================== STORAGE ===================== */
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){alert('Storage full or blocked. Try fewer / smaller images or files.');return false}};
+let QS=ld('pf_q',null)||DEFAULT_Q, ORG=ld('pf_org',[]), STU=ld('pf_stu',[]);
+let REV=ld('pf_rev',[]),RVR=0,LASTID=null,SUBJ=ld('pf_subj',[]),CUR_I=null,CUR_S=null,EDIT_I=null,EDIT_S=null,PENDF=[],PEND={logo:'',banner:'',posters:[]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LANG='en';
+const L=s=>s;
+const G=(k,f)=>GROUPS[k][f];
+const qt=q=>q.q||q.m, ot=o=>o.t||o.m;
+/* Re-draw everything (language is handled by Google Translate in the browser) */
+function setLang(){
+  drawSubjects();resetFinders();drawCount();drawTesti();
+  if(!$('t-q').classList.contains('hid'))drawQ();
+  if(!$('t-res').classList.contains('hid'))renderResult();
+  if($('p-schools').classList.contains('on'))renderFinder('s');
+  if($('p-institutes').classList.contains('on'))renderFinder('i');
+  if(authed&&$('p-admin').classList.contains('on'))adminTab(curTab);
+  if(CUR_I&&!$('i-det').classList.contains('hid'))openInst(CUR_I,1);
+  if(CUR_S!==null&&!$('sub-det').classList.contains('hid'))openSubject(CUR_S,1)}
+const normG=g=>{g=String(g||'').trim().toLowerCase();return g==='vocational'?'technical':g};
+
+/* ===================== NAV ===================== */
+function go(p,type){
+  document.querySelectorAll('.page').forEach(e=>e.classList.toggle('on',e.id==='p-'+p));
+  document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));
+  if(type)$('r-type').value=type;
+  if(p==='test'&&$('t-reg').classList.contains('hid')&&!$('t-q').classList.contains('hid')){}
+  if(p==='subjects')closeSubject(1);if(p==='institutes')closeInst(1);
+  if(p==='schools')renderFinder('s');if(p==='institutes')renderFinder('i');
+  if(p==='admin'&&!$('a-main').classList.contains('hid'))adminTab(curTab);
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('.links a').forEach(a=>a.onclick=()=>go(a.dataset.p));
+$('r-dist').innerHTML='<option value="">Select district</option>'+DISTRICTS.map(d=>`<option value="${d}">${d}</option>`).join('');
+const sk=n=>String(n||'').trim().toLowerCase();
+const dn=o=>o.name;
+const findSubj=n=>SUBJ.find(s=>sk(s.name)===sk(n)||(s.nm&&sk(s.nm)===sk(n)));
+const hasDet=f=>f&&(f.text||(f.files&&f.files.length));
+function fmt(t){
+  return String(t||'').replace(/\r/g,'').split(/\n\s*\n/).map(b=>{
+    const ls=b.split('\n').map(x=>x.trim()).filter(Boolean);if(!ls.length)return '';
+    const bl=/^([-*•·]|\d+[.)])\s+/;
+    if(ls.every(l=>bl.test(l)))return '<ul>'+ls.map(l=>'<li>'+esc(l.replace(bl,''))+'</li>').join('')+'</ul>';
+    if(ls.length===1&&ls[0].length<70&&!/[.!?]$/.test(ls[0]))return '<h4>'+esc(ls[0].replace(/:$/,''))+'</h4>';
+    return '<p>'+ls.map(esc).join('<br>')+'</p>'}).join('')}
+const chipS=s=>{const f=findSubj(s);return `<button class="chip k ${hasDet(f)?'has':''}" data-sn="${esc(s)}">${esc(L(s))}</button>`};
+function drawSubjects(){
+  $('sub-grid').innerHTML=GKEYS.map(k=>{const g=GROUPS[k];
+    const extra=SUBJ.filter(s=>s.group===k&&!g.s.some(b=>sk(b)===sk(s.name))).map(s=>s.name);
+    return `<div class="card" style="border-top:5px solid ${g.c}"><h3>${G(k,'n')}</h3><p class="sub" style="font-size:.86rem;margin:8px 0">${G(k,'d')}</p><b style="font-size:.8rem">${L('Subjects')}</b><div>${[...g.s,...extra].map(chipS).join('')}</div><b style="font-size:.8rem">${L('Careers')}</b><div>${g.car.map(s=>`<span class="chip" style="background:#fff4e0;color:#a06b00">${L(s)}</span>`).join('')}</div></div>`}).join('');
+  const mine=SUBJ.filter(s=>!s.group);
+  $('sub-extra').innerHTML=mine.length?`<div class="tag" style="margin-top:44px">${L('More')}</div><h2>${L('Other Subjects & Courses')}</h2><div class="grid">${mine.map(s=>`<div class="card pc" data-sn="${esc(s.name)}"><span class="pill">${esc(L(s.type||'Subject'))}</span><h3>${esc(dn(s))}</h3><p>${esc((s.text||'').replace(/\s+/g,' ').slice(0,110))}${(s.text||'').length>110?'…':''}</p></div>`).join('')}</div>`:'';
+}
+function attHtml(o,kind){
+  if(!o.files||!o.files.length)return '';
+  return `<h4 style="margin:22px 0 6px;font:700 1.05rem 'Baloo Chettan 2',cursive">${L('Attachments')}</h4>`+o.files.map((f,i)=>/^image\//.test(f.type)?`<img class="attimg" data-lb src="${f.data}" alt="${esc(f.name)}">`:`<button class="btn s g" style="margin:6px 8px 0 0" onclick="openAtt('${o.id}',${i})">📎 ${esc(f.name)}</button>`).join('')}
+function openAtt(id,i){
+  const f=(SUBJ.find(s=>s.id===id)||{files:[]}).files[i];if(!f)return;
+  fetch(f.data).then(r=>r.blob()).then(b=>{const u=URL.createObjectURL(b);
+    if(/pdf|text/.test(f.type))window.open(u,'_blank');else{const a=document.createElement('a');a.href=u;a.download=f.name;a.click()}})}
+function openSubject(n,keep){
+  CUR_S=n;const f=findSubj(n);
+  const groups=GKEYS.filter(k=>GROUPS[k].s.some(x=>sk(x)===sk(n))||(f&&f.group===k));
+  $('sub-main').classList.add('hid');const d=$('sub-det');d.classList.remove('hid');
+  d.innerHTML=`<div class="dt"><button class="back" onclick="closeSubject()">${L('← Back to subjects')}</button><div class="det-card"><span class="pill">${esc(L((f&&f.type)||'Subject'))}</span><h2 style="margin:4px 0 12px">${esc(f?dn(f):L(n))}</h2>${groups.length?`<div style="margin-bottom:16px"><b style="font-size:.8rem">${L('Studied in')}</b><br>${groups.map(k=>`<span class="chip" style="background:${GROUPS[k].c}1a;color:${GROUPS[k].c}">${G(k,'n')}</span>`).join('')}</div>`:''}<div class="rich">${f&&f.text?fmt(f.text):(f&&f.files&&f.files.length?'':`<p style="color:var(--mut)">${L('Full details have not been added yet.')}</p>`)}</div>${f?attHtml(f):''}</div></div>`;
+  if(!keep)window.scrollTo(0,0)}
+function closeSubject(q){CUR_S=null;const d=$('sub-det');d.classList.add('hid');d.innerHTML='';$('sub-main').classList.remove('hid');if(!q)window.scrollTo(0,0)}
+
+/* ---- institute web page + WhatsApp ---- */
+function waNum(n,strict){let d=String(n||'').replace(/\D/g,'').replace(/^0+/,'');if(d.length===10)d='91'+d;if(strict&&!/^91[6-9]\d{9}$/.test(d))return '';return d.length>=11&&d.length<=15?d:''}
+function waLink(o,course){
+  const n=waNum(o.wa)||String(o.phone||'').split(/[,;\/]/).map(p=>waNum(p,1)).find(Boolean)||'';if(!n)return '';
+  const msg=`Hello, I saw ${o.name} on PathFinder Kerala and would like to enquire about admission${course?' for '+course:''}. Please share the details.`;
+  return `https://wa.me/${n}?text=${encodeURIComponent(msg)}`}
+function openInst(id,keep){
+  const o=ORG.find(x=>String(x.id)===String(id));if(!o)return;CUR_I=String(id);
+  $('i-main').classList.add('hid');const d=$('i-det');d.classList.remove('hid');
+  const wa=waLink(o),loc=[o.area,o.body&&o.body+(o.bt?' ('+L(o.bt)+')':''),L(o.district),o.pin].filter(Boolean).map(esc).join(' · ');
+  const waBtn=wa?`<a class="wa" href="${wa}" target="_blank" rel="noopener">${L('💬 Enquire on WhatsApp')}</a>`:'';
+  const courses=(o.groups||[]).map(c=>{const f=findSubj(c);return f?`<button class="chip k has" data-sn="${esc(c)}">${esc(c)} ↗</button>`:`<span class="chip">${esc(c)}</span>`}).join('');
+  d.innerHTML=`<div class="ibn">${o.banner?`<img src="${o.banner}" alt="">`:''}</div>
+  <div class="ihead"><div class="ilogo">${o.logo?`<img src="${o.logo}" alt="">`:'🎓'}</div><div class="itx"><span class="pill">${esc(L(o.cat))}</span><h2 style="margin:2px 0 4px">${esc(dn(o))}</h2><div class="sub" style="font-size:.85rem">📍 ${loc}${o.medium?' · '+esc(o.medium):''}</div></div></div>
+  <div class="dt" style="padding-top:20px"><button class="back" onclick="closeInst()">${L('← Back to institutes')}</button>${waBtn?`<div style="margin:0 0 4px">${waBtn}</div>`:''}
+  ${o.about?`<div class="det-card"><h3>${L('About')}</h3><div class="rich" style="margin-top:10px">${fmt(o.about)}</div></div>`:''}
+  ${courses?`<div class="det-card"><h3>${L('Courses')}</h3><div style="margin-top:8px">${courses}</div></div>`:''}
+  ${(o.posters&&o.posters.length)?`<div class="det-card"><h3>${L('Posters & Gallery')}</h3><div class="gal" style="margin-top:12px">${o.posters.map(p=>`<img data-lb src="${p}" alt="">`).join('')}</div></div>`:''}
+  <div class="det-card"><h3>${L('Contact')}</h3><p style="margin-top:10px;line-height:2;font-size:.92rem">${o.phone?'📞 <a href="tel:'+esc(String(o.phone).split(/[,;\/]/)[0].replace(/[^\d+]/g,''))+'">'+esc(o.phone)+'</a><br>':''}${/^https?:\/\//i.test(o.web||'')?'🌐 <a href="'+esc(o.web)+'" target="_blank" rel="noopener">'+esc(o.web)+'</a><br>':''}${loc?'📍 '+loc:''}</p>${waBtn?`<div style="margin-top:10px">${waBtn}</div>`:''}</div></div>
+  ${wa?`<a class="wa wafloat" href="${wa}" target="_blank" rel="noopener">💬</a>`:''}`;
+  if(!keep)window.scrollTo(0,0)}
+function closeInst(q){CUR_I=null;const d=$('i-det');d.classList.add('hid');d.innerHTML='';$('i-main').classList.remove('hid');if(!q)window.scrollTo(0,0)}
+document.addEventListener('click',e=>{
+  if(e.target.closest('a'))return;
+  const lb=e.target.closest('[data-lb]');if(lb){$('lb').firstElementChild.src=lb.src;$('lb').style.display='flex';return}
+  const sn=e.target.closest('[data-sn]');if(sn){if(!$('p-subjects').classList.contains('on'))go('subjects');openSubject(sn.dataset.sn);return}
+  const ci=e.target.closest('[data-in]');if(ci){if(!$('p-institutes').classList.contains('on'))go('institutes');openInst(ci.dataset.in)}});
+
+/* ===================== TEST ===================== */
+let RES=null,me=null,sel=[],ans=[],cur=0,lastTop=null;
+function startTest(){
+  const v=id=>$(id).value.trim();
+  const m={name:v('r-name'),mobile:v('r-mobile'),email:v('r-email'),place:v('r-place'),district:$('r-dist').value,type:$('r-type').value,school:v('r-school')};
+  const err=$('r-err');
+  if(!m.name||!m.place||!m.district)return err.textContent=L('Please fill name, place and district.');
+  if(!/^[6-9]\d{9}$/.test(m.mobile))return err.textContent=L('Enter a valid 10-digit mobile number.');
+  const pool=QS.filter(q=>q.t==='both'||q.t===m.type);
+  if(pool.length<5)return err.textContent=L('Not enough questions for this test yet. Please check back soon.');
+  err.textContent='';me=m;
+  sel=[...pool].sort(()=>Math.random()-.5).slice(0,TEST_LENGTH);ans=sel.map(()=>null);cur=0;
+  $('t-reg').classList.add('hid');$('t-q').classList.remove('hid');drawQ();
+}
+function drawQ(){
+  const q=sel[cur];$('q-cat').textContent=q.c||'General';$('q-text').textContent=qt(q);
+  $('q-cnt').textContent=`${cur+1} / ${sel.length}`;$('q-bar').style.width=((cur+1)/sel.length*100)+'%';
+  $('q-opts').innerHTML=q.o.map((o,i)=>`<button class="opt ${ans[cur]===i?'sel':''}" onclick="pick(${i})"><span>${'ABCDE'[i]}</span>${esc(ot(o))}</button>`).join('');
+  $('b-prev').style.visibility=cur?'visible':'hidden';$('b-next').disabled=ans[cur]===null;
+  $('b-next').textContent=cur===sel.length-1?'See Results 🎯':'Next →';window.scrollTo(0,0);
+}
+function pick(i){ans[cur]=i;drawQ()}
+function step(d){if(d>0&&cur===sel.length-1)return finish();cur+=d;drawQ()}
+async function finish(){
+  const sc={},tr={};GKEYS.forEach(k=>sc[k]=0);
+  sel.forEach((q,i)=>{const o=q.o[ans[i]];const g=normG(o.g);if(g in sc)sc[g]++;if(o.r)tr[o.r]=(tr[o.r]||0)+1});
+  // percentage = share of answers leaning to each group, scaled so the top group reads as its raw share
+  const n=sel.length,pct={};GKEYS.forEach(k=>pct[k]=Math.round(sc[k]/n*100));
+  const rank=GKEYS.filter(k=>sc[k]>0||true).sort((a,b)=>sc[b]-sc[a]);
+  const top=rank[0],sec=rank[1];lastTop=top;
+  const rec={id:Date.now(),date:new Date().toISOString(),...me,lang:LANG,top,pct,answers:ans.length};
+  STU.push(rec);sv('pf_stu',STU);LASTID=rec.id;RVR=0;drawCount();
+  if(WEBHOOK_URL)fetch(WEBHOOK_URL,{method:'POST',mode:'no-cors',body:JSON.stringify(rec)}).catch(()=>{});
+  RES={top,sec,pct,rank,trt:tr};$('t-q').classList.add('hid');$('t-res').classList.remove('hid');renderResult();
+  if(AI_ENDPOINT){try{const r=await fetch(AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({student:me,pct,traits:tr,answers:sel.map((q,i)=>({q:q.q,a:q.o[ans[i]].t}))})});const j=await r.json();if(j.text)$('w-ai').textContent=j.text}catch(e){}}
+  window.scrollTo(0,0);
+}
+function renderResult(){
+  const {top,sec,pct,rank,trt}=RES,g=GROUPS[top];
+  $('w-name').textContent=G(top,'n')+' Group';$('w-pct').textContent=L('Match')+': '+pct[top]+'%';$('w-desc').textContent=G(top,'d');
+  $('w-bars').innerHTML=rank.map(k=>`<div class="sr"><div class="t"><span>${G(k,'n')}${k===top?' ⭐':''}</span><span style="color:${GROUPS[k].c}">${pct[k]}%</span></div><div class="b"><i style="background:${GROUPS[k].c}" data-w="${pct[k]}"></i></div></div>`).join('');
+  setTimeout(()=>document.querySelectorAll('#w-bars i').forEach(i=>i.style.width=i.dataset.w+'%'),150);
+  $('w-sub').innerHTML=g.s.map(s=>`<button class="chip k" data-sn="${esc(s)}">📗 ${L(s)}</button>`).join('');
+  $('w-car').innerHTML=g.car.map(s=>`<span class="chip" style="background:#fff4e0;color:#a06b00">${L(s)}</span>`).join('');
+  $('w-ai').textContent=localAnalysis(me,top,sec,pct,trt);drawSug(top,sec);drawRev()}
+function localAnalysis(m,top,sec,pct,tr){
+  const g=GROUPS[top],g2=GROUPS[sec],gap=pct[top]-pct[sec];
+  const tt=Object.entries(tr).sort((a,b)=>b[1]-a[1]).slice(0,2).map(e=>TRAIT[e[0]]||e[0]);
+  let t=`${m.name.split(' ')[0]}, your answers lean most strongly towards the ${g.n.replace(/^\S+\s/,'')} group (${pct[top]}%).`;
+  if(tt.length)t+=`\nYour strongest tendencies are ${tt.join(' and ')}, which fit the way this group is taught.`;
+  t+=gap<=8?`\nYour second choice, ${g2.n.replace(/^\S+\s/,'')} (${pct[sec]}%), is very close, so you have a mixed profile. Compare both groups, check the subjects, and talk to a teacher or counsellor before deciding.`:`\nThere is a clear gap of ${gap} points over ${g2.n.replace(/^\S+\s/,'')} (${pct[sec]}%), so this is a confident match.`;
+  t+=m.type==='plus2'?`\nCareer directions to explore: ${g.car.slice(0,3).join(', ')}.`:`\nSubjects to expect: ${g.s.slice(0,4).join(', ')}.`;
+  return t+'\nThis is guidance based on your interests, not a final decision. Also consider your marks and your family\'s advice.';
+}
+
+/* ---- result page: suggested schools / institutes ---- */
+const GCOURSE={
+ science:{cats:['Engineering','Medical / MBBS','Nursing','Paramedical','Pharmacy','Agriculture'],kw:['b.tech','mbbs','bds','nursing','pharm','b.sc','agri','physio','mlt','biotech']},
+ commerce:{cats:['Arts & Science'],kw:['b.com','bba','commerce','m.com','accounting','finance','management','bbm','taxation']},
+ humanities:{cats:['Arts & Science','Law','Teacher Training'],kw:['b.a','llb','law','b.ed','journalism','psychology','social work','bsw','english','history','economics','political']},
+ cs:{cats:['Engineering','Arts & Science','Polytechnic'],kw:['computer','bca','cse','b.tech','information technology','data','artificial','cyber','software','mca']},
+ technical:{cats:['Polytechnic','ITI','Engineering'],kw:['diploma','iti','mechanical','electrical','civil','automobile','electronics','trade','b.tech']}};
+function locScore(o,m){
+  const p=sk(m.place);let s=0;
+  if(sk(o.district)===sk(m.district))s+=2;
+  const hit=x=>{x=sk(x);return x.length>2&&p&&(p.includes(x)||x.includes(p))};
+  if(hit(o.area)||hit(o.body))s+=4;
+  return s}
+function relScore(o,g,sec){
+  if(o.kind==='school'){const gs=(o.groups||[]).map(normG);return gs.includes(g)?3:gs.includes(sec)?1:0}
+  const c=GCOURSE[g]||{cats:[],kw:[]},txt=((o.groups||[]).join(' ')+' '+o.name).toLowerCase();
+  return (c.cats.includes(o.cat)?2:0)+Math.min(2,c.kw.filter(k=>txt.includes(k)).length)}
+function drawSug(top,sec){
+  const box=$('w-sug');if(!box||!me)return;const sch=me.type!=='plus2',kd=sch?'school':'institute';
+  const btn=$('w-find');if(btn){btn.textContent=sch?'🏫 Find schools offering this group':'🎓 Find institutes for this course';btn.onclick=sch?goSchools:()=>go('institutes')}
+  const list=ORG.filter(o=>o.kind===kd).map(o=>({o,rel:relScore(o,top,sec),loc:locScore(o,me)})).filter(x=>x.rel>0).sort((a,b)=>(b.rel+b.loc)-(a.rel+a.loc)||a.o.name.localeCompare(b.o.name)).slice(0,5);
+  const gn=G(top,'n');
+  let h=`<h3>${sch?L('🏫 Suggested schools for you'):L('🎓 Suggested institutes for you')}</h3><p class="hint" style="margin:4px 0 0">${esc(gn)} · ${esc(me.place)}, ${esc(L(me.district))}</p>`;
+  if(!list.length)h+=`<div class="res">${L(sch?'No schools offering this group have been added yet.':'No matching institutes have been added yet.')}</div>`;
+  else{
+    if(!list.some(x=>x.loc>=2))h+=`<p class="hint">${L('No exact match in your district yet. Showing the closest options available.')}</p>`;
+    h+=list.map(({o,rel,loc})=>{
+      const tags=[sch?(rel>=3?'✅ '+gn:'✅ '+G(sec,'n')):'✅ '+gn,loc>=4?L('📍 Your area'):loc>=2?L('📍 Your district'):''].filter(Boolean);
+      return `<div style="margin-top:6px">${tags.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}${card(o)}</div>`}).join('')}
+  box.innerHTML=h}
+
+/* ---- live test count, reviews & testimonials ---- */
+function drawCount(){
+  const n=STU.length+(typeof COUNT_OFFSET==='number'?COUNT_OFFSET:0),fmtN=n.toLocaleString('en-IN');
+  const msg=n>0?`🎉 ${fmtN} student${n===1?' has':'s have'} already completed the test`:'🌱 Be the first student to take the test!';
+  ['stat-count','stat-count2'].forEach(id=>{if($(id))$(id).textContent=msg});
+  if($('stat-n'))$('stat-n').textContent=fmtN}
+const STARS=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+const STATIC_TESTI=[
+  {rating:0,text:"I was lost between Science and Commerce. The test gave Commerce 78%. I chose it and I'm loving it!",name:'Khadeeja Raifa',place:'Tirur'},
+  {rating:0,text:"My parents wanted Science but Humanities was the best fit at 82%. They agreed after seeing the result.",name:'Prajila',place:'Malappuram'},
+  {rating:0,text:"The questions were about real life, not textbooks. It actually felt like it knew me.",name:'Shahalath',place:'Malappuram'}];
+function drawTesti(){
+  const g=$('testi-grid');if(!g)return;
+  const live=REV.filter(r=>!r.hidden).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,9);
+  const all=REV.filter(r=>!r.hidden);
+  const sm=$('testi-sum');
+  if(sm)sm.textContent=all.length?`⭐ ${(all.reduce((s,r)=>s+r.rating,0)/all.length).toFixed(1)} average from ${all.length} student review${all.length>1?'s':''}`:'Finished the test? Share your experience on your result page and it will appear here.';
+  g.innerHTML=[...live,...STATIC_TESTI].map(r=>`<div class="card">${r.rating?`<div class="stars">${STARS(r.rating)}</div>`:''}<p class="rvtxt">"${esc(r.text).replace(/\n/g,'<br>')}"</p><br><b>${esc(r.name)}</b>${r.place?' · '+esc(r.place):''}${r.top&&GROUPS[r.top]?`<br><span class="chip" style="margin-top:8px">Matched: ${GROUPS[r.top].n}</span>`:''}</div>`).join('')}
+function setRate(n){RVR=n;document.querySelectorAll('#rv-stars button').forEach((b,i)=>b.classList.toggle('on',i<n))}
+function drawRev(){
+  const box=$('w-rev');if(!box)return;const ex=REV.find(r=>r.tid===LASTID);if(ex)RVR=ex.rating;
+  box.innerHTML=`<h3>⭐ ${ex?'Thanks for your review!':'How was your experience?'}</h3><p class="hint" style="margin:4px 0 10px">${ex?'Your review is shown in the Student Stories section on the home page. You can update it below.':'Share a few words to help other students. Your review will appear in the Student Stories section on the home page.'}</p>
+  <div class="rate" id="rv-stars">${[1,2,3,4,5].map(i=>`<button type="button" class="${i<=RVR?'on':''}" onclick="setRate(${i})" title="${i} star${i>1?'s':''}">★</button>`).join('')}</div>
+  <textarea id="rv-t" maxlength="400" style="min-height:90px;margin-top:8px;font-family:inherit" placeholder="How did the test help you? Was the result useful?"></textarea>
+  <label class="ck" style="margin-top:10px!important"><input type="checkbox" id="rv-show" checked> Show my first name and place with the review</label>
+  <button class="btn g s" style="margin-top:12px" onclick="saveReview()">${ex?'Update review':'Submit review'}</button> ${ex?'<button class="btn s" style="margin-top:12px;background:#e6f5ee" onclick="go(\'home\');setTimeout(()=>$(\'testi\').scrollIntoView({behavior:\'smooth\'}),100)">See Student Stories</button>':''} <span class="msg" id="rv-msg"></span>`;
+  if(ex){$('rv-t').value=ex.text;$('rv-show').checked=ex.name!=='A student'}}
+function saveReview(){
+  const t=$('rv-t').value.trim();
+  if(!RVR)return alert('Please tap the stars to give a rating.');
+  if(t.length<10)return alert('Please write at least a short sentence (10 characters).');
+  const show=$('rv-show').checked,ex=REV.find(r=>r.tid===LASTID);
+  const rec={id:ex?ex.id:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),tid:LASTID,date:new Date().toISOString(),name:show?String(me.name||'').trim().split(/\s+/)[0]||'A student':'A student',place:show?me.place||'':'',district:me.district||'',type:me.type,top:RES.top,rating:RVR,text:t,hidden:ex?!!ex.hidden:false};
+  const prev=REV;REV=ex?REV.map(r=>r.id===ex.id?rec:r):[rec,...REV];
+  if(!sv('pf_rev',REV)){REV=prev;return}
+  drawTesti();drawRev();const m=$('rv-msg');if(m)m.textContent='✅ Saved. Thank you!'}
+function revAdmin(){
+  const avg=REV.length?(REV.reduce((s,r)=>s+r.rating,0)/REV.length).toFixed(1):'–';
+  return `<h3>Student reviews (${REV.length}) · average ⭐ ${avg}</h3><p class="hint">New reviews are published straight away. Use Hide to remove a review from the home page without deleting it.</p>
+  <div class="sc"><table><tr><th>Date</th><th>Student</th><th>Rating</th><th>Review</th><th>Status</th><th></th></tr>${REV.map(r=>`<tr><td>${new Date(r.date).toLocaleDateString('en-IN')}</td><td>${esc(r.name)}${r.place?'<br><small>'+esc(r.place)+'</small>':''}</td><td style="color:#f5a623;white-space:nowrap">${STARS(r.rating)}</td><td style="min-width:220px">${esc(r.text)}</td><td>${r.hidden?'Hidden':'Public'}</td><td style="white-space:nowrap"><button class="btn s g" onclick="toggleRev('${r.id}')">${r.hidden?'Show':'Hide'}</button> <button class="btn s r" onclick="delRev('${r.id}')">✕</button></td></tr>`).join('')||'<tr><td colspan="6">No reviews yet.</td></tr>'}</table></div>`}
+function toggleRev(id){REV=REV.map(r=>r.id===id?{...r,hidden:!r.hidden}:r);sv('pf_rev',REV);adminTab('rv');drawTesti()}
+function delRev(id){if(!confirm('Delete this review?'))return;REV=REV.filter(r=>r.id!==id);sv('pf_rev',REV);adminTab('rv');drawTesti()}
+function resetTest(){$('t-res').classList.add('hid');$('t-reg').classList.remove('hid');window.scrollTo(0,0)}
+function goSchools(){go('schools');if(lastTop)setTimeout(()=>{const e=$('s-grp');if(e){e.value=lastTop;renderList('s')}},0)}
+
+/* ===================== FINDER (schools / institutes) ===================== */
+const kind={s:'school',i:'institute'};
+function renderFinder(k){
+  const box=$(k+'-box'),sch=k==='s',cats=sch?SCH_CATS:INST_CATS;
+  if(box.dataset.ok)return renderList(k);box.dataset.ok=1;
+  box.innerHTML=`<div class="fl" style="margin-top:22px"><div class="row">
+   <div><label>District</label><select id="${k}-dist"><option value="">All districts</option>${DISTRICTS.map(d=>`<option value="${d}">${d}</option>`).join('')}</select></div>
+   <div><label>Local body type</label><select id="${k}-bt"><option value="">Any</option>${BODY_TYPES.map(d=>`<option value="${d}">${d}</option>`).join('')}</select></div>
+   <div><label>Panchayath / Municipality name</label><input id="${k}-body" list="${k}-bl" placeholder="e.g. Irinjalakuda"><datalist id="${k}-bl"></datalist></div>
+   <div><label>Area / Place</label><input id="${k}-area" list="${k}-al" placeholder="Area or town"><datalist id="${k}-al"></datalist></div>
+   <div><label>Pincode</label><input id="${k}-pin" maxlength="6" inputmode="numeric"></div>
+   <div><label>${sch?'Plus Two group':'Course / category'}</label>${sch?`<select id="s-grp"><option value="">Any group</option>${GKEYS.map(g=>`<option value="${g}">${G(g,'n')}</option>`).join('')}</select>`:`<select id="i-cat"><option value="">All categories</option>${cats.map(c=>`<option value="${c}">${c}</option>`).join('')}</select>`}</div>
+   ${sch?`<div><label>Type</label><select id="s-cat"><option value="">Any</option>${cats.map(c=>`<option value="${c}">${c}</option>`).join('')}</select></div>`:''}
+   <div><label>Name search</label><input id="${k}-q" placeholder="Institution name"></div></div>
+   <button class="btn s g" style="margin-top:14px" onclick="clearF('${k}')">Clear filters</button></div><div id="${k}-out"></div>`;
+  box.querySelectorAll('input,select').forEach(e=>{e.oninput=e.onchange=()=>renderList(k)});renderList(k);
+}
+const gTxt=o=>o.kind==='school'?(o.combos&&o.combos.length?o.combos:o.groups.map(g=>({g:normG(g),c:''}))).map(x=>(GROUPS[x.g]?G(x.g,'n'):esc(x.g))+(x.c?' – '+esc(x.c.split(',').map(z=>L(z.trim())).join(', ')):'')).join('<br>'):o.groups.map(esc).join(', ');
+function card(o){const s=o.kind==='school',wa=!s&&waLink(o);return `<div class="res ${s?'':'clk'}" ${s?'':`data-in="${o.id}"`}>${!s&&o.logo?`<img class="lgt" src="${o.logo}" alt="">`:''}<h3>${esc(LANG==='ml'&&o.nm?o.nm:o.name)}</h3><small>📍 ${[o.area,o.body&&o.body+(o.bt?' ('+L(o.bt)+')':''),L(o.district),o.pin].filter(Boolean).map(esc).join(' · ')}<br>🏷 ${esc(L(o.cat))}${o.medium?' · '+esc(o.medium):''}<br>${o.groups.length?(s?'📚 '+L('Plus Two groups'):'🎓 '+L('Courses'))+':<br>'+gTxt(o)+'<br>':''}${o.phone?'📞 '+esc(o.phone):''}${/^https?:\/\//i.test(o.web||'')?` · <a href="${esc(o.web)}" target="_blank" rel="noopener">${L('Website')}</a>`:''}</small>${s?'':`<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="btn s g">${L('View details →')}</span>${wa?`<a class="wa s" href="${wa}" target="_blank" rel="noopener">${L('💬 Enquire on WhatsApp')}</a>`:''}</div>`}</div>`}
+function clearF(k){$(k+'-box').querySelectorAll('input,select').forEach(e=>e.value='');renderList(k)}
+function renderList(k){
+  const all=ORG.filter(o=>o.kind===kind[k]);
+  const uniq=f=>[...new Set(all.map(o=>o[f]).filter(Boolean))].sort();
+  $(k+'-bl').innerHTML=uniq('body').map(v=>`<option value="${esc(v)}">`).join('');$(k+'-al').innerHTML=uniq('area').map(v=>`<option value="${esc(v)}">`).join('');
+  const v=s=>($(k+'-'+s)?.value||'').trim().toLowerCase();
+  const r=all.filter(o=>(!v('dist')||o.district.toLowerCase()===v('dist'))&&(!v('bt')||o.bt.toLowerCase()===v('bt'))&&(!v('body')||o.body.toLowerCase().includes(v('body')))&&(!v('area')||o.area.toLowerCase().includes(v('area')))&&(!v('pin')||o.pin.startsWith(v('pin')))&&(!v('q')||o.name.toLowerCase().includes(v('q')))&&(k==='s'?(!v('grp')||o.groups.map(normG).includes(v('grp')))&&(!v('cat')||o.cat.toLowerCase()===v('cat')):(!v('cat')||o.cat.toLowerCase()===v('cat'))));
+  $(k+'-out').innerHTML=`<p class="hint" style="margin-top:16px"><b>${r.length}</b> result(s)</p>`+(r.length?r.map(o=>card(o)).join(''):'<div class="res">No entries match. Try removing a filter.</div>');
+}
+
+/* ===================== ADMIN ===================== */
+let curTab='q',authed=false;
+function adminLogin(){if($('a-pw').value===ADMIN_PASSWORD){authed=true;$('a-login').classList.add('hid');$('a-main').classList.remove('hid');adminTab('q')}else $('a-err').textContent='Wrong password'}
+function adminLogout(){authed=false;$('a-main').classList.add('hid');$('a-login').classList.remove('hid');$('a-pw').value=''}
+$('a-tabs').onclick=e=>{if(e.target.dataset.t){EDIT_I=null;EDIT_S=null;PENDF=[];PEND={logo:'',banner:'',posters:[]};adminTab(e.target.dataset.t)}};
+function adminTab(t){
+  curTab=t;document.querySelectorAll('#a-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  const b=$('a-body');
+  if(t==='q')b.innerHTML=`<div class="card"><h3>Add questions (paste or upload)</h3>
+   <div class="row"><div><label>Use for</label><select id="q-for"><option value="sslc">SSLC test</option><option value="plus2">Plus Two test</option><option value="both">Both tests</option></select></div><div><label>Language of pasted rows</label><select id="q-lang"><option value="en">English only</option><option value="ml">Malayalam only</option><option value="both">English + Malayalam</option></select></div><div><label>Category</label><select id="q-cat"><option value="Daily Routine">Daily Routine</option><option value="Interest">Interest</option><option value="Behaviour">Behaviour</option><option value="Personality">Personality</option></select></div><div><label>Upload .xlsx / .csv</label><input type="file" id="q-file" accept=".xlsx,.xls,.csv,.txt" onchange="fileIn(this,'q')"></div></div>
+   <label>Paste rows (from Excel / Google Sheets, tab or comma separated)</label><textarea id="q-paste" placeholder="question, option1, trait1, group1, option2, trait2, group2, option3, trait3, group3, ..."></textarea>
+   <div class="hint"><b>English only / Malayalam only:</b> question, then repeating option, trait, group (2 to 5 options, same as your xlsx).<br><b>English + Malayalam:</b> question_EN, question_ML, then repeating option_EN, option_ML, trait, group. Students on a language see that language; if a Malayalam text is missing they see English.<br> Groups: science, commerce, humanities, cs, technical (vocational = technical). Trait is optional (logic, business, social, tech, practical).</div>
+   <button class="btn g s" style="margin-top:12px" onclick="importQ()">Import questions</button> <span class="msg" id="q-msg"></span></div>
+   <div class="card" style="margin-top:16px"><h3>Add one question</h3><label>Question (English)</label><input id="o-q"><label>Question (Malayalam)</label><input id="o-qm">${[0,1,2,3,4].map(i=>`<div class="row"><div><label>Option ${'ABCDE'[i]} (English)</label><input id="o-t${i}"></div><div><label>Option ${'ABCDE'[i]} (Malayalam)</label><input id="o-m${i}"></div><div><label>Group</label><select id="o-g${i}"><option value="">—</option>${GKEYS.map(g=>`<option value="${g}">${g}</option>`).join('')}</select></div></div>`).join('')}<button class="btn g s" style="margin-top:12px" onclick="addOneQ()">Add question</button></div>
+   <div style="display:flex;justify-content:space-between;align-items:center;margin:20px 0 8px"><h3>Question bank (${QS.length}) — SSLC: ${QS.filter(q=>q.t!=='plus2').length} · Plus Two: ${QS.filter(q=>q.t!=='sslc').length}</h3><span><button class="btn s r" onclick="if(confirm('Delete ALL questions?')){QS=[];sv('pf_q',QS);adminTab('q')}">Delete all</button> <button class="btn s g" onclick="if(confirm('Restore the original ${DEFAULT_Q.length} questions?')){QS=DEFAULT_Q;sv('pf_q',QS);adminTab('q')}">Restore defaults</button></span></div>
+   <div class="sc"><table><tr><th>#</th><th>For</th><th>Question</th><th>Options → group</th><th></th></tr>${QS.map((q,i)=>`<tr><td>${i+1}</td><td>${q.t}</td><td>${esc(q.q)}${q.m&&q.m!==q.q?'<br><small>'+esc(q.m)+'</small>':''}</td><td>${q.o.map(o=>esc(o.t)+(o.m&&o.m!==o.t?' / '+esc(o.m):'')+' → <b>'+esc(o.g)+'</b>').join('<br>')}</td><td><button class="btn s r" onclick="delQ(${i})">✕</button></td></tr>`).join('')}</table></div>`;
+  else if(t==='sc'||t==='in'){const s=t==='sc',kd=s?'school':'institute',list=ORG.filter(o=>o.kind===kd);
+   b.innerHTML=`<div class="card"><h3>Add ${kd}</h3><div class="row">
+   <div><label>Name *</label><input id="a-name"></div><input id="a-nm" type="hidden"><div><label>${s?'Type':'Category'}</label><select id="a-cat">${(s?SCH_CATS:INST_CATS).map(c=>`<option value="${c}">${c}</option>`).join('')}</select></div>
+   <div><label>District *</label><select id="a-dist">${DISTRICTS.map(d=>`<option value="${d}">${d}</option>`).join('')}</select></div><div><label>Local body type</label><select id="a-bt">${BODY_TYPES.map(d=>`<option value="${d}">${d}</option>`).join('')}</select></div>
+   <div><label>Panchayath / Municipality *</label><input id="a-lbody"></div><div><label>Area</label><input id="a-area"></div><div><label>Pincode</label><input id="a-pin" maxlength="6"></div><div><label>Medium</label><input id="a-med" placeholder="Malayalam / English"></div><div><label>Phone</label><input id="a-ph"></div><div><label>Website</label><input id="a-web"></div>${s?'':`<div><label>WhatsApp number (for enquiries)</label><input id="a-wa" inputmode="tel" placeholder="e.g. 9876543210"></div>`}</div>
+   <label>${s?'Plus Two groups offered':'Courses offered (comma separated)'}</label>${s?`<div class="hint" style="margin:0 0 4px">Tick the groups this school offers and add the subject combination for each.</div>${GKEYS.map(g=>`<div class="gdef"><label class="ck"><input type="checkbox" class="gk" value="${g}" onchange="this.closest('.gdef').querySelector('.gc').disabled=!this.checked"> ${G(g,'n')}</label><input class="gc" disabled placeholder="e.g. ${esc(GROUPS[g].s.slice(0,4).join(', '))}"></div>`).join('')}<div id="a-grows"></div><button type="button" class="plus" title="Add a new group" onclick="addGRow()">+</button> <span class="hint">Add a new group not listed above, with its subject combination</span>`:'<input id="a-courses" placeholder="B.Tech CSE, Mechanical, ...">'}
+   ${s?'':`<label>About the institute (paste text, or upload a .txt / .csv / Excel file)</label><textarea id="a-about" style="min-height:150px;font-family:inherit;font-size:.9rem" placeholder="History, facilities, admission process, fees, placements..."></textarea><input type="file" accept=".txt,.md,.csv,.xlsx,.xls" style="margin-top:6px" onchange="fileText(this,'a-about')"><div class="row"><div><label>🖼 Logo</label><input type="file" accept="image/*" onchange="pickImg(this,'logo')"><div id="pv-logo"></div></div><div><label>🏞 Banner (wide image)</label><input type="file" accept="image/*" onchange="pickImg(this,'banner')"><div id="pv-banner"></div></div><div><label>📢 Posters / gallery (up to 8)</label><input type="file" accept="image/*" multiple onchange="pickImg(this,'posters')"><div id="pv-posters"></div></div></div><div class="hint">Images are resized automatically so they fit in browser storage.</div>`}
+   <button class="btn g s" style="margin-top:12px" onclick="addOrg('${kd}')">${EDIT_I&&!s?'Save changes':'Add '+kd}</button> ${EDIT_I&&!s?`<button class="btn s" style="margin-top:12px;background:#e6f5ee" onclick="EDIT_I=null;PEND={logo:'',banner:'',posters:[]};adminTab('in')">Cancel</button>`:''}</div>
+   <div class="card" style="margin-top:16px"><h3>Bulk import</h3><label>Upload .xlsx / .csv</label><input type="file" accept=".xlsx,.xls,.csv,.txt" onchange="fileIn(this,'o')"><label>or paste rows</label><textarea id="o-paste" placeholder="name, category, ${s?'groups (science:Physics Chemistry Maths Biology;commerce:Accountancy Economics)':'courses (B.Tech;MBBS)'}, district, local body type, local body name, area, pincode, medium, phone, website${s?'':', whatsapp number, about'}"></textarea>
+   <button class="btn g s" style="margin-top:12px" onclick="importOrg('${kd}')">Import</button> <span class="msg" id="o-msg"></span></div>
+   <div style="display:flex;justify-content:space-between;margin:20px 0 8px"><h3>${kd==='school'?'Schools':'Institutes'} (${list.length})</h3><span><button class="btn s g" onclick="exportJSON('${kd}')">Export JSON</button> <button class="btn s r" onclick="if(confirm('Delete all ${kd}s?')){ORG=ORG.filter(o=>o.kind!=='${kd}');sv('pf_org',ORG);adminTab('${t}')}">Delete all</button></span></div>
+   <div class="sc"><table><tr><th>Name</th><th>${s?'Groups':'Courses'}</th><th>Location</th><th></th></tr>${list.map(o=>`<tr><td>${esc(o.name)}<br><small>${esc(o.cat)}</small></td><td>${gTxt(o)}</td><td>${[o.area,o.body,o.district,o.pin].filter(Boolean).map(esc).join(', ')}</td><td style="white-space:nowrap">${s?'':`<button class="btn s g" onclick="editOrg(${o.id})">✎</button> `}<button class="btn s r" onclick="delOrg(${o.id},'${t}')">✕</button></td></tr>`).join('')}</table></div>`}
+  else if(t==='sb')b.innerHTML=subjAdmin();
+  else if(t==='rv')b.innerHTML=revAdmin();
+  else if(t==='st')b.innerHTML=`<div style="display:flex;justify-content:space-between;margin-bottom:10px"><h3>Students (${STU.length})</h3><span><button class="btn s g" onclick="exportStu()">Download CSV</button> <button class="btn s r" onclick="if(confirm('Delete all student records?')){STU=[];sv('pf_stu',STU);adminTab('st')}">Delete all</button></span></div><div class="hint" style="margin-bottom:10px">Showing results stored in this browser. Set WEBHOOK_URL in the code to collect results from all students in one place.</div><div class="sc"><table><tr><th>Date</th><th>Name</th><th>Mobile</th><th>Place</th><th>District</th><th>Test</th><th>Top group</th><th>Scores %</th></tr>${[...STU].reverse().map(s=>`<tr><td>${s.date.slice(0,10)}</td><td>${esc(s.name)}</td><td>${esc(s.mobile)}</td><td>${esc(s.place)}</td><td>${esc(s.district)}</td><td>${s.type}</td><td><b>${GROUPS[s.top]?.n||s.top}</b></td><td>${GKEYS.map(k=>k.slice(0,3)+' '+s.pct[k]).join(' · ')}</td></tr>`).join('')}</table></div>`;
+  if(t==='in'){drawPV();if(EDIT_I)prefillEdit()}
+  if(t==='sb')prefillSubj();
+}
+function addGRow(){const d=document.createElement('div');d.className='grow row';d.style.alignItems='end';d.style.background='#f3faf6';d.innerHTML=`<div><label>New group name</label><input class="gn" placeholder="e.g. Music, Sports Science"></div><div style="grid-column:span 2"><label>Subject combination</label><input class="gcc" placeholder="e.g. Music, English, Malayalam, History"></div><div><button type="button" class="btn s r" onclick="this.closest('.grow').remove()">✕</button></div>`;$('a-grows').appendChild(d)}
+function collectCombos(){
+  const out=[];
+  document.querySelectorAll('.gdef').forEach(r=>{const cb=r.querySelector('.gk');if(cb&&cb.checked)out.push({g:cb.value,c:r.querySelector('.gc').value.trim()})});
+  document.querySelectorAll('#a-grows .grow').forEach(r=>{let n=r.querySelector('.gn').value.trim();if(!n)return;
+    const k=GKEYS.find(x=>x===sk(n)||sk(GROUPS[x].n.replace(/^\S+\s/,''))===sk(n));out.push({g:k||n,c:r.querySelector('.gcc').value.trim()})});
+  return out}
+/* parsing helpers */
+function parseRows(text){
+  return text.split(/\r?\n/).filter(l=>l.trim()).map(l=>{
+    const d=l.includes('\t')?'\t':',',out=[];let c='',q=false;
+    for(const ch of l){if(ch==='"'){q=!q;continue}if(ch===d&&!q){out.push(c.trim());c='';continue}c+=ch}out.push(c.trim());return out});
+}
+function fileIn(el,w){
+  const f=el.files[0];if(!f)return;const rd=new FileReader();
+  if(/\.xlsx?$/i.test(f.name)){rd.onload=e=>{const wb=XLSX.read(e.target.result,{type:'array'});const ws=wb.Sheets[wb.SheetNames.find(n=>/question|school|institute/i.test(n))||wb.SheetNames[0]];
+    $(w+'-paste').value=XLSX.utils.sheet_to_json(ws,{header:1,defval:''}).map(r=>r.map(c=>String(c).replace(/[\t\n]/g,' ')).join('\t')).join('\n')};rd.readAsArrayBuffer(f)}
+  else{rd.onload=e=>$(w+'-paste').value=e.target.result;rd.readAsText(f)}
+}
+function importQ(){
+  const rows=parseRows($('q-paste').value),tp=$('q-for').value,cat=$('q-cat').value,lg=$('q-lang').value;let ok=0,bad=0;
+  rows.forEach((r,i)=>{
+    if(i===0&&/^question/i.test(r[0]))return;
+    const o=[],st=lg==='both'?2:1,sz=lg==='both'?4:3;
+    for(let j=st;j<r.length;j+=sz){if(!r[j])continue;const g=normG(r[j+sz-1]);
+      o.push(lg==='both'?{t:r[j],m:r[j+1]||'',r:(r[j+2]||'').toLowerCase(),g}:{t:r[j],m:lg==='ml'?r[j]:'',r:(r[j+1]||'').toLowerCase(),g})}
+    if(!r[0]||o.length<2||o.some(x=>!GKEYS.includes(x.g)))return bad++;
+    QS.push({t:tp,c:cat,q:r[0],m:lg==='both'?(r[1]||''):lg==='ml'?r[0]:'',o});ok++});
+  sv('pf_q',QS);adminTab('q');$('q-msg').textContent=`Imported ${ok}${bad?`, skipped ${bad} invalid row(s) (check column order and group names)`:''}`;
+}
+function addOneQ(){
+  const v=id=>$(id).value.trim();
+  const o=[0,1,2,3,4].map(i=>({t:v('o-t'+i)||v('o-m'+i),m:v('o-m'+i),g:$('o-g'+i).value,r:''})).filter(x=>x.t);
+  const q=v('o-q')||v('o-qm');
+  if(!q||o.length<2||o.some(x=>!x.g))return alert('Enter a question (English and/or Malayalam) and at least 2 options, each with a group.');
+  QS.push({t:$('q-for').value,c:$('q-cat').value,q,m:v('o-qm'),o});sv('pf_q',QS);adminTab('q');
+}
+function delQ(i){QS.splice(i,1);sv('pf_q',QS);adminTab('q')}
+function mkOrg(kd,f){return {id:Date.now()+Math.random(),kind:kd,name:f.name,nm:f.nm||'',combos:f.combos||[],cat:f.cat,groups:f.groups,district:f.district,bt:f.bt||'',body:f.body||'',area:f.area||'',pin:f.pin||'',medium:f.medium||'',phone:f.phone||'',web:f.web||'',wa:f.wa||'',about:f.about||'',logo:f.logo||'',banner:f.banner||'',posters:f.posters||[]}}
+function addOrg(kd){
+  const s=kd==='school',v=id=>$(id).value.trim();
+  const combos=s?collectCombos():[];
+  const groups=s?[...new Set(combos.map(x=>x.g))]:v('a-courses').split(/[,;]/).map(x=>x.trim()).filter(Boolean);
+  if(!v('a-name')||!v('a-lbody'))return alert('Name and Panchayath/Municipality are required.');
+  if(s&&!groups.length)return alert('Add at least one Plus Two group.');
+  const f={name:v('a-name'),nm:v('a-nm'),combos,cat:v('a-cat'),groups,district:v('a-dist'),bt:v('a-bt'),body:v('a-lbody'),area:v('a-area'),pin:v('a-pin'),medium:v('a-med'),phone:v('a-ph'),web:v('a-web'),wa:s?'':v('a-wa'),about:s?'':$('a-about').value.trim(),logo:s?'':PEND.logo,banner:s?'':PEND.banner,posters:s?[]:[...PEND.posters]};
+  const prev=ORG;
+  ORG=(EDIT_I&&!s)?ORG.map(o=>String(o.id)===EDIT_I?{...mkOrg(kd,f),id:o.id}:o):[...ORG,mkOrg(kd,f)];
+  if(!sv('pf_org',ORG)){ORG=prev;return}
+  EDIT_I=null;PEND={logo:'',banner:'',posters:[]};adminTab(s?'sc':'in');resetFinders();
+}
+function parseG(s,kd){const p=(s||'').split(/[;|]/).map(x=>x.trim()).filter(Boolean);if(kd!=='school')return {groups:p};const combos=p.map(x=>{const [g,...c]=x.split(':');return {g:normG(g),c:c.join(':').trim()}}).filter(x=>GKEYS.includes(x.g));return {groups:[...new Set(combos.map(x=>x.g))],combos}}
+function importOrg(kd){
+  const rows=parseRows($('o-paste').value);let ok=0;
+  rows.forEach((r,i)=>{if(i===0&&/^name/i.test(r[0]))return;if(!r[0]||!r[3])return;
+    ORG.push(mkOrg(kd,{name:r[0],cat:r[1]||'Other',...parseG(r[2],kd),district:DISTRICTS.find(d=>d.toLowerCase()===r[3].toLowerCase())||r[3],bt:r[4],body:r[5],area:r[6],pin:r[7],medium:r[8],phone:r[9],web:r[10],wa:kd==='school'?'':r[11],about:kd==='school'?'':r[12]}));ok++});
+  sv('pf_org',ORG);adminTab(kd==='school'?'sc':'in');$('o-msg').textContent='Imported '+ok;resetFinders();
+}
+function delOrg(id,t){ORG=ORG.filter(o=>o.id!==id);sv('pf_org',ORG);adminTab(t);resetFinders()}
+function resetFinders(){['s','i'].forEach(k=>delete $(k+'-box').dataset.ok)}
+function dl(name,txt,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click()}
+function exportJSON(kd){dl(kd+'s.json',JSON.stringify(ORG.filter(o=>o.kind===kd),null,1),'application/json')}
+function exportStu(){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';dl('students.csv',['date,name,mobile,email,place,district,school,test,top_group,'+GKEYS.join(',')].concat(STU.map(s=>[s.date,s.name,s.mobile,s.email,s.place,s.district,s.school,s.type,s.top,...GKEYS.map(k=>s.pct[k])].map(q).join(','))).join('\n'),'text/csv')}
+
+/* ---- admin: images, files, subjects ---- */
+const readAs=(f,m)=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;m==='buf'?r.readAsArrayBuffer(f):m==='url'?r.readAsDataURL(f):r.readAsText(f)});
+function resizeImg(file,max,type,q){return new Promise((res,rej)=>readAs(file,'url').then(u=>{const im=new Image();im.onerror=rej;im.onload=()=>{
+  const sc=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*sc));c.height=Math.max(1,Math.round(im.height*sc));
+  const x=c.getContext('2d');if(type==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(im,0,0,c.width,c.height);res(c.toDataURL(type,q))};im.src=u}).catch(rej))}
+async function pickImg(el,k){
+  const fs=[...el.files];if(!fs.length)return;
+  try{
+    if(k==='posters'){for(const f of fs){if(PEND.posters.length>=8){alert('Maximum 8 posters per institute.');break}PEND.posters.push(await resizeImg(f,1000,'image/jpeg',.72))}}
+    else PEND[k]=await resizeImg(fs[0],k==='logo'?320:1200,k==='logo'&&/png|webp|gif/.test(fs[0].type)?'image/png':'image/jpeg',.78);
+  }catch(e){alert('Could not read that image.')}
+  el.value='';drawPV()}
+function drawPV(){
+  const th=(src,k,i)=>`<span class="th"><img src="${src}" alt=""><button type="button" onclick="rmImg('${k}',${i})">✕</button></span>`;
+  if($('pv-logo'))$('pv-logo').innerHTML=PEND.logo?th(PEND.logo,'logo',0):'';
+  if($('pv-banner'))$('pv-banner').innerHTML=PEND.banner?th(PEND.banner,'banner',0):'';
+  if($('pv-posters'))$('pv-posters').innerHTML=PEND.posters.map((p,i)=>th(p,'posters',i)).join('')}
+function rmImg(k,i){if(k==='posters')PEND.posters.splice(i,1);else PEND[k]='';drawPV()}
+async function fileToText(f){
+  if(/\.xlsx?$/i.test(f.name)){const wb=XLSX.read(await readAs(f,'buf'),{type:'array'});return wb.SheetNames.map(n=>XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:''}).map(r=>r.filter(c=>c!=='').join(' | ')).filter(Boolean).join('\n')).join('\n\n')}
+  return readAs(f,'text')}
+async function fileText(el,id){const t=$(id);for(const f of el.files){try{const x=(await fileToText(f)).trim();t.value=(t.value?t.value+'\n\n':'')+x}catch(e){alert('Could not read '+f.name)}}el.value=''}
+function editOrg(id){const o=ORG.find(x=>String(x.id)===String(id));if(!o)return;EDIT_I=String(id);PEND={logo:o.logo||'',banner:o.banner||'',posters:[...(o.posters||[])]};adminTab('in');window.scrollTo(0,0)}
+function prefillEdit(){
+  const o=ORG.find(x=>String(x.id)===EDIT_I);if(!o)return;
+  const set=(id,v)=>{if($(id))$(id).value=v||''};
+  set('a-name',o.name);set('a-nm',o.nm);set('a-cat',o.cat);set('a-dist',o.district);set('a-bt',o.bt);set('a-lbody',o.body);set('a-area',o.area);set('a-pin',o.pin);set('a-med',o.medium);set('a-ph',o.phone);set('a-web',o.web);set('a-wa',o.wa);set('a-about',o.about);set('a-courses',(o.groups||[]).join(', '));
+  const h=$('a-body').querySelector('h3');if(h)h.textContent='Edit institute: '+o.name}
+const SB_MAX=819200;
+function subjAdmin(){
+  return `<div class="card"><h3>Add subject / course details</h3>
+  <div class="row"><div><label>Name *</label><input id="sb-n" placeholder="e.g. Physics, B.Sc Nursing"></div><input id="sb-nm" type="hidden"><div><label>Type</label><select id="sb-t"><option>Subject</option><option>Course</option></select></div><div><label>Show under group (optional)</label><select id="sb-g"><option value="">None (list under “Other”)</option>${GKEYS.map(g=>`<option value="${g}">${GROUPS[g].n}</option>`).join('')}</select></div></div>
+  <label>Full details (paste here)</label><textarea id="sb-x" style="min-height:220px;font-family:inherit;font-size:.9rem" placeholder="Syllabus, duration, eligibility, scope, career options...&#10;&#10;Leave a blank line between paragraphs. Start lines with - for bullet points. A short line on its own becomes a heading."></textarea>
+  <label>Or upload file(s)</label><input type="file" id="sb-f" multiple accept=".txt,.md,.csv,.xlsx,.xls,.pdf,.doc,.docx,.ppt,.pptx,image/*" onchange="subjFiles(this)">
+  <div class="hint">.txt / .md / .csv / Excel files are read into the box above (you can edit them). PDF, Word, PowerPoint and images are attached so students can open or download them (documents up to 800 KB each, 4 attachments).</div>
+  <div id="sb-att"></div>
+  <button class="btn g s" style="margin-top:12px" onclick="saveSubj()">${EDIT_S?'Save changes':'Add'}</button> ${EDIT_S?`<button class="btn s" style="margin-top:12px;background:#e6f5ee" onclick="EDIT_S=null;PENDF=[];adminTab('sb')">Cancel</button>`:''}</div>
+  <div style="margin:20px 0 8px"><h3>Subjects &amp; courses (${SUBJ.length})</h3></div>
+  <div class="sc"><table><tr><th>Name</th><th>Type</th><th>Group</th><th>Details</th><th></th></tr>${SUBJ.map(s=>`<tr><td>${esc(s.name)}${s.nm?'<br><small>'+esc(s.nm)+'</small>':''}</td><td>${esc(s.type||'Subject')}</td><td>${s.group&&GROUPS[s.group]?GROUPS[s.group].n:'—'}</td><td>${(s.text||'').length} chars${s.files&&s.files.length?' · '+s.files.length+' file(s)':''}</td><td style="white-space:nowrap"><button class="btn s g" onclick="editSubj('${s.id}')">✎</button> <button class="btn s r" onclick="delSubj('${s.id}')">✕</button></td></tr>`).join('')}</table></div>`}
+function prefillSubj(){
+  const e=EDIT_S?SUBJ.find(x=>x.id===EDIT_S):null;
+  if(e){$('sb-n').value=e.name;$('sb-nm').value=e.nm||'';$('sb-t').value=e.type||'Subject';$('sb-g').value=e.group||'';$('sb-x').value=e.text||'';$('a-body').querySelector('h3').textContent='Edit: '+e.name}
+  drawAtt()}
+function drawAtt(){const b=$('sb-att');if(b)b.innerHTML=PENDF.map((f,i)=>`<span class="th">${/^image\//.test(f.type)?`<img src="${f.data}" alt="">`:`<span class="chip" style="margin:6px 8px 0 0">📎 ${esc(f.name)}</span>`}<button type="button" onclick="PENDF.splice(${i},1);drawAtt()">✕</button></span>`).join('')}
+async function subjFiles(el){
+  for(const f of el.files){
+    try{
+      if(/\.(txt|md|csv|xlsx?)$/i.test(f.name)){const x=(await fileToText(f)).trim(),t=$('sb-x');t.value=(t.value?t.value+'\n\n':'')+x;continue}
+      if(PENDF.length>=4){alert('Maximum 4 attachments.');break}
+      if(/^image\//.test(f.type)){PENDF.push({name:f.name,type:'image/jpeg',data:await resizeImg(f,1400,'image/jpeg',.75)});continue}
+      if(f.size>SB_MAX){alert(f.name+' is larger than 800 KB. Compress it, or paste its text into the details box instead.');continue}
+      PENDF.push({name:f.name,type:f.type||'application/octet-stream',data:await readAs(f,'url')})
+    }catch(e){alert('Could not read '+f.name)}}
+  el.value='';drawAtt()}
+function saveSubj(){
+  const n=$('sb-n').value.trim(),x=$('sb-x').value.trim();
+  if(!n)return alert('Enter the subject / course name.');
+  if(!x&&!PENDF.length)return alert('Paste the details or upload a file.');
+  if(SUBJ.some(s=>s.id!==EDIT_S&&sk(s.name)===sk(n)))return alert('A subject / course with this name already exists. Use ✎ Edit on it instead.');
+  const rec={id:EDIT_S||'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:n,nm:$('sb-nm').value.trim(),type:$('sb-t').value,group:$('sb-g').value,text:x,files:[...PENDF]};
+  const prev=SUBJ;SUBJ=EDIT_S?SUBJ.map(s=>s.id===EDIT_S?rec:s):[...SUBJ,rec];
+  if(!sv('pf_subj',SUBJ)){SUBJ=prev;return}
+  EDIT_S=null;PENDF=[];adminTab('sb');drawSubjects()}
+function editSubj(id){const e=SUBJ.find(x=>x.id===id);if(!e)return;EDIT_S=id;PENDF=[...(e.files||[])];adminTab('sb');window.scrollTo(0,0)}
+function delSubj(id){if(!confirm('Delete this subject / course?'))return;SUBJ=SUBJ.filter(s=>s.id!==id);sv('pf_subj',SUBJ);adminTab('sb');drawSubjects()}
+drawSubjects();setLang();
 </script>
+<script>function gtInit(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'ml,hi,ta,te,kn,bn,ur,en',layout:google.translate.TranslateElement.InlineLayout.SIMPLE,autoDisplay:false},'google_translate_element')}</script>
+<script async src="https://translate.google.com/translate_a/element.js?cb=gtInit"></script>
 </body>
 </html>

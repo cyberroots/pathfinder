@@ -96,6 +96,8 @@ button.chip{font-family:inherit;border:1.5px solid transparent}.chip.k{cursor:po
 .stars{color:#f5a623;letter-spacing:2px;font-size:1.05rem;margin-bottom:6px}
 .rate button{background:none;border:0;font-size:2.1rem;color:#cfd9d3;cursor:pointer;padding:0 3px;line-height:1}.rate button.on{color:#f5a623}.rate button:hover{transform:scale(1.15)}
 .rvtxt{font-size:.92rem;line-height:1.7}
+.crs{background:#f3faf6;border-radius:12px;padding:10px 14px;margin-top:8px;cursor:pointer;border:1.5px solid transparent;line-height:1.5}.crs:hover{border-color:var(--green)}.crs.has{border-color:var(--gold)}.crs small{display:block;color:var(--mut);margin-top:3px;font-size:.78rem}
+details>summary{outline:none}
 </style>
 </head>
 <body>
@@ -121,7 +123,7 @@ button.chip{font-family:inherit;border:1.5px solid transparent}.chip.k{cursor:po
     <div class="tag">Our Tools</div><h2>Everything You Need to Choose Your Future</h2>
     <div class="grid">
       <div class="card pc" onclick="go('test','sslc')"><div class="ic">🎯</div><span class="pill">SSLC Completed</span><h3>Group Finder</h3><p>Answer everyday-life questions and find your ideal Plus One group. Free.</p></div>
-      <div class="card pc" onclick="go('test','plus2')" style="border-color:var(--gold)"><div class="ic">🚀</div><span class="pill">Plus Two Students</span><h3>Career Finder</h3><p>Completed Plus Two? Discover the course and career direction that fits you.</p></div>
+      <div class="card pc" onclick="go('test','plus2')" style="border-color:var(--gold)"><div class="ic">🚀</div><span class="pill">Plus Two Students</span><h3>Career Finder</h3><p>Completed Plus Two? Find out whether a Medical, Engineering or Graduate pathway suits you, with courses and entrance exams.</p></div>
       <div class="card pc" onclick="go('schools')" style="border-color:#2ab8e0"><div class="ic">🏫</div><span class="pill">All Students</span><h3>School Finder</h3><p>Search Plus Two schools by district, panchayath / municipality, area or pincode, with groups offered.</p></div>
       <div class="card pc" onclick="go('institutes')" style="border-color:#7b2fa0"><div class="ic">🎓</div><span class="pill">After Plus Two</span><h3>Professional Institutes</h3><p>Find engineering, medical, nursing, polytechnic, ITI and other institutes near you.</p></div>
       <div class="card pc" onclick="go('subjects')" style="border-color:#c16fe0"><div class="ic">📖</div><span class="pill">All Students</span><h3>Subject Explorer</h3><p>See which subjects each group studies and the careers they lead to.</p></div>
@@ -141,8 +143,8 @@ button.chip{font-family:inherit;border:1.5px solid transparent}.chip.k{cursor:po
     <div class="card" style="margin-top:20px">
       <div class="row"><div><label>Full name *</label><input id="r-name"></div><div><label>Mobile number *</label><input id="r-mobile" type="tel" maxlength="10" placeholder="10 digits"></div></div>
       <div class="row"><div><label>Email</label><input id="r-email" type="email"></div><div><label>Place / Area *</label><input id="r-place"></div></div>
-      <div class="row"><div><label>District *</label><select id="r-dist"></select></div><div><label>I have completed *</label><select id="r-type"><option value="sslc">SSLC (find my Plus One group)</option><option value="plus2">Plus Two (find my career path)</option></select></div></div>
-      <label>School / College studied (optional)</label><input id="r-school">
+      <div class="row"><div><label>District *</label><select id="r-dist"></select></div><div><label>I have completed *</label><select id="r-type" onchange="togStream()"><option value="sslc">SSLC (find my Plus One group)</option><option value="plus2">Plus Two (find my career path)</option></select></div></div>
+      <div id="r-stream-row" class="hid"><label>Your Plus Two stream *</label><select id="r-stream"><option value="">Select the group you studied</option><option value="pcb">Science with Biology (Physics, Chemistry, Biology)</option><option value="pcm">Science with Maths (Physics, Chemistry, Maths / Computer Science)</option><option value="pcmb">Science with both Maths and Biology</option><option value="commerce">Commerce</option><option value="humanities">Humanities / Arts</option><option value="voc">Technical / Vocational (VHSE)</option></select></div><label>School / College studied (optional)</label><input id="r-school">
       <div class="hint">Your details are used only to show your result and help counsellors guide you.</div>
       <p class="msg" id="r-err" style="color:#c0392b"></p>
       <button class="btn g" style="margin-top:16px" onclick="startTest()">Start Test →</button>
@@ -156,9 +158,11 @@ button.chip{font-family:inherit;border:1.5px solid transparent}.chip.k{cursor:po
   </div>
   <div id="t-res" class="hid">
     <div class="win"><div class="pill">Your best match</div><h2 id="w-name"></h2><div id="w-pct" style="font-weight:600"></div><p id="w-desc" style="margin-top:12px;opacity:.9;line-height:1.7;font-size:.92rem"></p></div>
-    <div class="card" style="margin-top:20px"><h3>Compatibility with each group</h3><div id="w-bars"></div></div>
+    <div class="card" id="w-elig" style="margin-top:20px;display:none"></div>
+    <div class="card" style="margin-top:20px"><h3 id="w-barh">Compatibility with each group</h3><div id="w-bars"></div></div>
+    <div class="card" id="w-path" style="margin-top:20px;display:none"></div>
     <div class="ai"><b>🤖 AI Analysis</b><br><span id="w-ai"></span></div>
-    <div class="card" style="margin-top:20px"><h3>Subjects you'll study</h3><div id="w-sub"></div><h3 style="margin-top:16px">Career options</h3><div id="w-car"></div></div>
+    <div class="card" style="margin-top:20px"><h3 id="w-subh">Subjects you'll study</h3><div id="w-sub"></div><h3 style="margin-top:16px">Career options</h3><div id="w-car"></div><div id="w-p2x"></div></div>
     <div class="card" id="w-sug" style="margin-top:20px"></div>
     <div class="card" id="w-rev" style="margin-top:20px"></div>
     <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn g" id="w-find" onclick="goSchools()">🏫 Find schools offering this group</button><button class="btn" onclick="window.print()">🖨 Save / Print</button><button class="btn o" style="background:#0d6b3e;border-color:#0d6b3e" onclick="resetTest()">Retake</button></div>
@@ -170,7 +174,7 @@ button.chip{font-family:inherit;border:1.5px solid transparent}.chip.k{cursor:po
 <div class="page" id="p-institutes"><div class="wrap" id="i-main"><div class="tag">Professional Institutes</div><h2>Find Professional Institutes</h2><p class="sub">Engineering, medical, nursing, polytechnic, ITI, arts &amp; science and more. Tap an institute to open its page.</p><div id="i-box"></div></div><div id="i-det" class="hid"></div></div>
 
 <!-- SUBJECTS -->
-<div class="page" id="p-subjects"><div class="wrap" id="sub-main"><div class="tag">Subject Explorer</div><h2>What Each Group Studies</h2><p class="sub">Tap a subject or course to see its full details.</p><div class="grid" id="sub-grid"></div><div id="sub-extra"></div></div><div id="sub-det" class="hid"></div></div>
+<div class="page" id="p-subjects"><div class="wrap" id="sub-main"><div class="tag">Subject Explorer</div><h2>What Each Group Studies</h2><p class="sub">Tap a subject or course to see its full details.</p><div class="grid" id="sub-grid"></div><div id="sub-courses"></div><div id="sub-extra"></div></div><div id="sub-det" class="hid"></div></div>
 
 <!-- ADMIN -->
 <div class="page notranslate" id="p-admin"><div class="wrap">
@@ -191,10 +195,11 @@ const WEBHOOK_URL = '';              // optional: Google Apps Script / API URL t
 const AI_ENDPOINT = '';              // optional: your server URL that calls an AI model; receives {student,scores,answers}, returns {text}
 const TEST_LENGTH = 25;
 const DEFAULT_Q = [{"t":"both","c":"Daily Routine","q":"When you wake up in the morning, what's the first thing you like to do?","o":[{"t":"Read news or a book","g":"science","r":""},{"t":"Check social media or chat with friends","g":"commerce","r":""},{"t":"Do some physical activity or exercise","g":"humanities","r":""},{"t":"Tinker with something or plan your day","g":"vocational","r":""}]},{"t":"both","c":"Interest","q":"Which activity would you enjoy most on a free afternoon?","o":[{"t":"Solving puzzles or math problems","g":"science","r":""},{"t":"Reading stories or writing your own","g":"commerce","r":""},{"t":"Helping someone learn something new","g":"humanities","r":""},{"t":"Fixing or building something with your hands","g":"vocational","r":""}]},{"t":"both","c":"Behaviour","q":"When you face a difficult problem, you usually...","o":[{"t":"Analyse it step by step logically","g":"science","r":""},{"t":"Talk to friends and ask for opinions","g":"commerce","r":""},{"t":"Feel what's the right thing to do","g":"commerce","r":""},{"t":"Try different solutions practically","g":"vocational","r":""}]},{"t":"both","c":"Interest","q":"Which subject did you enjoy MOST in school?","o":[{"t":"Maths and Science","g":"science","r":""},{"t":"Social Studies and History","g":"commerce","r":""},{"t":"Languages and Literature","g":"humanities","r":""},{"t":"Work Experience / Craft","g":"vocational","r":""}]},{"t":"both","c":"Daily Routine","q":"How do you usually spend your evenings?","o":[{"t":"Watching science/tech videos or documentaries","g":"science","r":""},{"t":"Watching movies, shows or listening to music","g":"commerce","r":""},{"t":"Reading stories, poetry or creative writing","g":"humanities","r":""},{"t":"Playing sports or doing hands-on activities","g":"vocational","r":""}]},{"t":"both","c":"Behaviour","q":"If you could visit any place, where would you go?","o":[{"t":"A science research centre or space museum","g":"science","r":""},{"t":"A historical monument or art gallery","g":"commerce","r":""},{"t":"A library or a literary festival","g":"humanities","r":""},{"t":"A factory, workshop or outdoor camp","g":"vocational","r":""}]},{"t":"both","c":"Interest","q":"What kind of movies or shows do you like most?","o":[{"t":"Science fiction or technology documentaries","g":"science","r":""},{"t":"Dramas, biographies or historical stories","g":"commerce","r":""},{"t":"Romantic or emotional films with deep stories","g":"humanities","r":""},{"t":"Action, adventure or survival shows","g":"vocational","r":""}]},{"t":"both","c":"Personality","q":"Among your friend group, you are usually...","o":[{"t":"The one who explains how things work","g":"science","r":""},{"t":"The one who keeps everyone connected","g":"commerce","r":""},{"t":"The one who listens and gives emotional support","g":"humanities","r":""},{"t":"The one who comes up with practical ideas","g":"vocational","r":""}]},{"t":"both","c":"Daily Routine","q":"What do you do when you have an hour of free time?","o":[{"t":"Watch science/maths videos or read science books","g":"science","r":""},{"t":"Browse the internet or shop online","g":"commerce","r":""},{"t":"Write in a diary or create art","g":"humanities","r":""},{"t":"Repair something, cook or do a craft","g":"vocational","r":""}]},{"t":"both","c":"Behaviour","q":"When you buy something, what matters most to you?","o":[{"t":"How it works technically","g":"science","r":""},{"t":"Price and value for money","g":"commerce","r":""},{"t":"How it looks and makes you feel","g":"humanities","r":""},{"t":"How durable and useful it is","g":"vocational","r":""}]},{"t":"both","c":"Interest","q":"Which of these would you prefer to learn?","o":[{"t":"Programming or robotics","g":"science","r":""},{"t":"Accounting or business management","g":"commerce","r":""},{"t":"Photography or creative writing","g":"humanities","r":""},{"t":"Cooking, farming or carpentry","g":"vocational","r":""}]},{"t":"both","c":"Personality","q":"When you make a mistake, you usually...","o":[{"t":"Analyse what went wrong scientifically","g":"science","r":""},{"t":"Worry about what others think","g":"commerce","r":""},{"t":"Feel bad and reflect deeply on it","g":"humanities","r":""},{"t":"Just move on and try again differently","g":"vocational","r":""}]},{"t":"both","c":"Daily Routine","q":"What do you usually talk about with your close friends?","o":[{"t":"New technology, space or science facts","g":"science","r":""},{"t":"Money, trends and what's happening in business","g":"commerce","r":""},{"t":"Books, movies, feelings and relationships","g":"humanities","r":""},{"t":"Sports, food, crafts or practical life skills","g":"vocational","r":""}]},{"t":"both","c":"Interest","q":"What kind of leader would you like to be?","o":[{"t":"A scientist or researcher leading discoveries","g":"science","r":""},{"t":"An entrepreneur or business leader","g":"commerce","r":""},{"t":"A writer, teacher or social activist","g":"humanities","r":""},{"t":"A skilled craftsperson or technician","g":"vocational","r":""}]},{"t":"both","c":"Behaviour","q":"How do you handle arguments or debates?","o":[{"t":"With facts and logical evidence","g":"science","r":""},{"t":"By considering the practical outcome","g":"commerce","r":""},{"t":"With empathy and understanding","g":"humanities","r":""},{"t":"By just saying what works best","g":"vocational","r":""}]},{"t":"both","c":"Interest","q":"If you could invent something, it would be...","o":[{"t":"A new machine or scientific device","g":"science","r":""},{"t":"A new business or app","g":"commerce","r":""},{"t":"A new book, film or art form","g":"humanities","r":""},{"t":"A new tool or household product","g":"vocational","r":""}]},{"t":"both","c":"Personality","q":"How do you prefer to work?","o":[{"t":"Alone with full concentration","g":"science","r":""},{"t":"In a team, handling communication","g":"commerce","r":""},{"t":"Listening and helping others feel good","g":"humanities","r":""},{"t":"With my hands and physical tools","g":"vocational","r":""}]},{"t":"both","c":"Daily Routine","q":"What kind of YouTube channels do you watch?","o":[{"t":"Science, coding, physics or maths","g":"science","r":""},{"t":"Finance, startups or self-help","g":"commerce","r":""},{"t":"Art, literature, lifestyle or vlogs","g":"humanities","r":""},{"t":"DIY, cooking, farming or sports","g":"vocational","r":""}]},{"t":"both","c":"Behaviour","q":"When you study, which method works best for you?","o":[{"t":"Understanding formulas and concepts deeply","g":"science","r":""},{"t":"Making charts and notes on paper","g":"commerce","r":""},{"t":"Discussing with friends and storytelling","g":"humanities","r":""},{"t":"Practicing hands-on or with examples","g":"vocational","r":""}]},{"t":"both","c":"Interest","q":"Which newspaper section would you read first?","o":[{"t":"Science & Technology","g":"science","r":""},{"t":"Business & Economy","g":"commerce","r":""},{"t":"Opinion, literature & Arts","g":"humanities","r":""},{"t":"Sports & Entertainment","g":"vocational","r":""}]},{"t":"both","c":"Personality","q":"Which of these describes you best?","o":[{"t":"Curious, analytical and logical","g":"science","r":""},{"t":"Goal-oriented, practical and organised","g":"commerce","r":""},{"t":"Empathetic, creative and expressive","g":"humanities","r":""},{"t":"Active, hands-on and adventurous","g":"vocational","r":""}]},{"t":"both","c":"Daily Routine","q":"How do you usually manage your money?","o":[{"t":"I save and calculate carefully","g":"science","r":""},{"t":"I track expenses and plan a budget","g":"commerce","r":""},{"t":"I spend on things that make me feel good","g":"humanities","r":""},{"t":"I prefer investing in tools or skills","g":"vocational","r":""}]},{"t":"both","c":"Behaviour","q":"What do you daydream about most often?","o":[{"t":"Making a scientific discovery","g":"science","r":""},{"t":"Starting a business or earning money","g":"commerce","r":""},{"t":"Writing a novel or performing on stage","g":"humanities","r":""},{"t":"Building something great with my hands","g":"vocational","r":""}]},{"t":"both","c":"Interest","q":"Which job title sounds most exciting to you?","o":[{"t":"Doctor, Engineer or Data Scientist","g":"science","r":""},{"t":"CA, Business Manager or Banker","g":"commerce","r":""},{"t":"Teacher, Journalist or Filmmaker","g":"humanities","r":""},{"t":"Chef, Electrician or Sports Trainer","g":"vocational","r":""}]},{"t":"both","c":"Personality","q":"At the end of the day, what makes you feel most satisfied?","o":[{"t":"Solving a tough problem or understanding something new","g":"science","r":""},{"t":"Completing a task and seeing good results","g":"commerce","r":""},{"t":"Making someone smile or expressing yourself","g":"humanities","r":""},{"t":"Creating, building or fixing something physical","g":"vocational","r":""}]},{"t":"both","c":"Daily Routine","q":"Which foot do you usually wear your shoe first?","o":[{"t":"Same foot always","g":"science","r":"logic"},{"t":"Depends on day","g":"commerce","r":"business"},{"t":"I don’t notice","g":"humanities","r":"social"},{"t":"I check phone first","g":"cs","r":"tech"},{"t":"Just do quickly","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When you enter a new place what do you notice first?","o":[{"t":"Layout/structure","g":"science","r":"logic"},{"t":"Opportunities","g":"commerce","r":"business"},{"t":"People","g":"humanities","r":"social"},{"t":"Devices/screens","g":"cs","r":"tech"},{"t":"Equipment/tools","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"If your phone stops working what is your first reaction?","o":[{"t":"Think reason","g":"science","r":"logic"},{"t":"Think cost","g":"commerce","r":"business"},{"t":"Ask someone","g":"humanities","r":"social"},{"t":"Restart/search","g":"cs","r":"tech"},{"t":"Try fixing","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When watching a movie what attracts you?","o":[{"t":"Story logic","g":"science","r":"logic"},{"t":"Business side","g":"commerce","r":"business"},{"t":"Emotions","g":"humanities","r":"social"},{"t":"Graphics/tech","g":"cs","r":"tech"},{"t":"Action","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When learning something new what do you do first?","o":[{"t":"Understand deeply","g":"science","r":"logic"},{"t":"Think use","g":"commerce","r":"business"},{"t":"Discuss","g":"humanities","r":"social"},{"t":"Search online","g":"cs","r":"tech"},{"t":"Try practically","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"In free time what do you naturally do?","o":[{"t":"Think/read","g":"science","r":"logic"},{"t":"Plan future","g":"commerce","r":"business"},{"t":"Talk/chat","g":"humanities","r":"social"},{"t":"Use apps","g":"cs","r":"tech"},{"t":"Do physical work","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When solving a problem you usually?","o":[{"t":"Break into parts","g":"science","r":"logic"},{"t":"Plan steps","g":"commerce","r":"business"},{"t":"Ask others","g":"humanities","r":"social"},{"t":"Search internet","g":"cs","r":"tech"},{"t":"Try directly","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When you see a new machine what do you do?","o":[{"t":"Think how it works","g":"science","r":"logic"},{"t":"Think value","g":"commerce","r":"business"},{"t":"Ask about it","g":"humanities","r":"social"},{"t":"Look online","g":"cs","r":"tech"},{"t":"Touch/use it","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"While studying you prefer?","o":[{"t":"Deep understanding","g":"science","r":"logic"},{"t":"Useful points","g":"commerce","r":"business"},{"t":"Group study","g":"humanities","r":"social"},{"t":"Digital tools","g":"cs","r":"tech"},{"t":"Practice","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"If given a team task your role is?","o":[{"t":"Thinker","g":"science","r":"logic"},{"t":"Planner","g":"commerce","r":"business"},{"t":"Communicator","g":"humanities","r":"social"},{"t":"Tech support","g":"cs","r":"tech"},{"t":"Executor","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"What do you notice in a shop?","o":[{"t":"System/order","g":"science","r":"logic"},{"t":"Profit/price","g":"commerce","r":"business"},{"t":"Customer behavior","g":"humanities","r":"social"},{"t":"Billing system","g":"cs","r":"tech"},{"t":"Product handling","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When someone explains something you focus on?","o":[{"t":"Concept","g":"science","r":"logic"},{"t":"Use","g":"commerce","r":"business"},{"t":"Feelings","g":"humanities","r":"social"},{"t":"Tools used","g":"cs","r":"tech"},{"t":"Steps","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"If you fail at something you?","o":[{"t":"Analyze reason","g":"science","r":"logic"},{"t":"Plan next","g":"commerce","r":"business"},{"t":"Talk to someone","g":"humanities","r":"social"},{"t":"Search solution","g":"cs","r":"tech"},{"t":"Try again","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"What kind of videos do you watch?","o":[{"t":"Science","g":"science","r":"logic"},{"t":"Business","g":"commerce","r":"business"},{"t":"Social","g":"humanities","r":"social"},{"t":"Tech","g":"cs","r":"tech"},{"t":"DIY","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"Your thinking style is?","o":[{"t":"Deep","g":"science","r":"logic"},{"t":"Strategic","g":"commerce","r":"business"},{"t":"Emotional","g":"humanities","r":"social"},{"t":"Digital","g":"cs","r":"tech"},{"t":"Action","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When you hear a new idea you?","o":[{"t":"Analyze","g":"science","r":"logic"},{"t":"Evaluate benefit","g":"commerce","r":"business"},{"t":"Discuss","g":"humanities","r":"social"},{"t":"Search","g":"cs","r":"tech"},{"t":"Try","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When traveling you focus on?","o":[{"t":"Structure","g":"science","r":"logic"},{"t":"Budget","g":"commerce","r":"business"},{"t":"People","g":"humanities","r":"social"},{"t":"Navigation","g":"cs","r":"tech"},{"t":"Route/handling","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"What gives you satisfaction?","o":[{"t":"Understanding","g":"science","r":"logic"},{"t":"Achievement","g":"commerce","r":"business"},{"t":"Helping","g":"humanities","r":"social"},{"t":"Creating tech","g":"cs","r":"tech"},{"t":"Completing work","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When you sit idle you?","o":[{"t":"Think","g":"science","r":"logic"},{"t":"Plan","g":"commerce","r":"business"},{"t":"Chat","g":"humanities","r":"social"},{"t":"Scroll","g":"cs","r":"tech"},{"t":"Do something","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"Your interest goes to?","o":[{"t":"Concepts","g":"science","r":"logic"},{"t":"Money","g":"commerce","r":"business"},{"t":"Society","g":"humanities","r":"social"},{"t":"Software","g":"cs","r":"tech"},{"t":"Machines","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When you see a problem you first?","o":[{"t":"Observe","g":"science","r":"logic"},{"t":"Estimate impact","g":"commerce","r":"business"},{"t":"Ask others","g":"humanities","r":"social"},{"t":"Google it","g":"cs","r":"tech"},{"t":"Try hands-on","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"What kind of books attract you?","o":[{"t":"Scientific","g":"science","r":"logic"},{"t":"Business","g":"commerce","r":"business"},{"t":"Stories","g":"humanities","r":"social"},{"t":"Technology based","g":"cs","r":"tech"},{"t":"Manuals","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"If given responsibility you?","o":[{"t":"Analyze","g":"science","r":"logic"},{"t":"Plan","g":"commerce","r":"business"},{"t":"Coordinate","g":"humanities","r":"social"},{"t":"Systemize","g":"cs","r":"tech"},{"t":"Execute","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When in a discussion you?","o":[{"t":"Think logically","g":"science","r":"logic"},{"t":"Focus result","g":"commerce","r":"business"},{"t":"Express emotions","g":"humanities","r":"social"},{"t":"Bring facts online","g":"cs","r":"tech"},{"t":"Act quickly","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"Your habit is?","o":[{"t":"Observing","g":"science","r":"logic"},{"t":"Planning","g":"commerce","r":"business"},{"t":"Talking","g":"humanities","r":"social"},{"t":"Using gadgets","g":"cs","r":"tech"},{"t":"Doing tasks","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When learning you like?","o":[{"t":"Theory","g":"science","r":"logic"},{"t":"Application","g":"commerce","r":"business"},{"t":"Interaction","g":"humanities","r":"social"},{"t":"Digital","g":"cs","r":"tech"},{"t":"Practice","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"Your curiosity is about?","o":[{"t":"Why things work","g":"science","r":"logic"},{"t":"How to earn","g":"commerce","r":"business"},{"t":"People behavior","g":"humanities","r":"social"},{"t":"How apps work","g":"cs","r":"tech"},{"t":"How to fix","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"In group you?","o":[{"t":"Think silently","g":"science","r":"logic"},{"t":"Guide","g":"commerce","r":"business"},{"t":"Talk","g":"humanities","r":"social"},{"t":"Manage tools","g":"cs","r":"tech"},{"t":"Work physically","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"What excites you?","o":[{"t":"Discovery","g":"science","r":"logic"},{"t":"Profit","g":"commerce","r":"business"},{"t":"Helping","g":"humanities","r":"social"},{"t":"Innovation","g":"cs","r":"tech"},{"t":"Building","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When confused you?","o":[{"t":"Think deeply","g":"science","r":"logic"},{"t":"Plan","g":"commerce","r":"business"},{"t":"Ask","g":"humanities","r":"social"},{"t":"Search","g":"cs","r":"tech"},{"t":"Try","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When using phone you mostly?","o":[{"t":"Learn","g":"science","r":"logic"},{"t":"Manage","g":"commerce","r":"business"},{"t":"Chat","g":"humanities","r":"social"},{"t":"Explore apps","g":"cs","r":"tech"},{"t":"Fix","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"Your focus goes to?","o":[{"t":"Ideas","g":"science","r":"logic"},{"t":"Goals","g":"commerce","r":"business"},{"t":"People","g":"humanities","r":"social"},{"t":"Systems","g":"cs","r":"tech"},{"t":"Work","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When facing pressure you?","o":[{"t":"Analyze","g":"science","r":"logic"},{"t":"Strategize","g":"commerce","r":"business"},{"t":"Share","g":"humanities","r":"social"},{"t":"Search","g":"cs","r":"tech"},{"t":"Act","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"What type of work you like?","o":[{"t":"Thinking","g":"science","r":"logic"},{"t":"Planning","g":"commerce","r":"business"},{"t":"Talking","g":"humanities","r":"social"},{"t":"Tech","g":"cs","r":"tech"},{"t":"Practical","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"Your natural skill?","o":[{"t":"Logic","g":"science","r":"logic"},{"t":"Decision","g":"commerce","r":"business"},{"t":"Communication","g":"humanities","r":"social"},{"t":"Tech","g":"cs","r":"tech"},{"t":"Hands-on","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"What do you enjoy learning?","o":[{"t":"Concepts","g":"science","r":"logic"},{"t":"Business","g":"commerce","r":"business"},{"t":"Society","g":"humanities","r":"social"},{"t":"Coding","g":"cs","r":"tech"},{"t":"Tools","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"You prefer working?","o":[{"t":"Alone thinking","g":"science","r":"logic"},{"t":"Planning tasks","g":"commerce","r":"business"},{"t":"With people","g":"humanities","r":"social"},{"t":"With systems","g":"cs","r":"tech"},{"t":"With tools","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"What do you notice quickly?","o":[{"t":"Patterns","g":"science","r":"logic"},{"t":"Value","g":"commerce","r":"business"},{"t":"Emotions","g":"humanities","r":"social"},{"t":"Features","g":"cs","r":"tech"},{"t":"Structure","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When doing work you focus on?","o":[{"t":"Accuracy","g":"science","r":"logic"},{"t":"Result","g":"commerce","r":"business"},{"t":"People","g":"humanities","r":"social"},{"t":"Efficiency","g":"cs","r":"tech"},{"t":"Completion","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"Your mindset is?","o":[{"t":"Analytical","g":"science","r":"logic"},{"t":"Strategic","g":"commerce","r":"business"},{"t":"Social","g":"humanities","r":"social"},{"t":"Digital","g":"cs","r":"tech"},{"t":"Practical","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When given a task you start by?","o":[{"t":"Understanding","g":"science","r":"logic"},{"t":"Planning","g":"commerce","r":"business"},{"t":"Discussing","g":"humanities","r":"social"},{"t":"Searching","g":"cs","r":"tech"},{"t":"Doing","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"What motivates you?","o":[{"t":"Knowledge","g":"science","r":"logic"},{"t":"Money","g":"commerce","r":"business"},{"t":"People","g":"humanities","r":"social"},{"t":"Innovation","g":"cs","r":"tech"},{"t":"Work","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"You feel confident when?","o":[{"t":"Solving","g":"science","r":"logic"},{"t":"Managing","g":"commerce","r":"business"},{"t":"Talking","g":"humanities","r":"social"},{"t":"Using tech","g":"cs","r":"tech"},{"t":"Doing","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"Your decision depends on?","o":[{"t":"Logic","g":"science","r":"logic"},{"t":"Benefit","g":"commerce","r":"business"},{"t":"Emotion","g":"humanities","r":"social"},{"t":"Data","g":"cs","r":"tech"},{"t":"Experience","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When bored you?","o":[{"t":"Think","g":"science","r":"logic"},{"t":"Plan","g":"commerce","r":"business"},{"t":"Chat","g":"humanities","r":"social"},{"t":"Scroll","g":"cs","r":"tech"},{"t":"Work","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"You prefer learning via?","o":[{"t":"Reading","g":"science","r":"logic"},{"t":"Applying","g":"commerce","r":"business"},{"t":"Discussing","g":"humanities","r":"social"},{"t":"Online","g":"cs","r":"tech"},{"t":"Practice","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"Your strength is?","o":[{"t":"Thinking","g":"science","r":"logic"},{"t":"Planning","g":"commerce","r":"business"},{"t":"Talking","g":"humanities","r":"social"},{"t":"Tech","g":"cs","r":"tech"},{"t":"Doing","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"When you see success you think?","o":[{"t":"Process","g":"science","r":"logic"},{"t":"Profit","g":"commerce","r":"business"},{"t":"People","g":"humanities","r":"social"},{"t":"System","g":"cs","r":"tech"},{"t":"Effort","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"Your interest goes to?","o":[{"t":"Science","g":"science","r":"logic"},{"t":"Business","g":"commerce","r":"business"},{"t":"Society","g":"humanities","r":"social"},{"t":"Tech","g":"cs","r":"tech"},{"t":"Machines","g":"technical","r":"practical"}]},{"t":"both","c":"Daily Routine","q":"You feel excited by?","o":[{"t":"Ideas","g":"science","r":"logic"},{"t":"Goals","g":"commerce","r":"business"},{"t":"People","g":"humanities","r":"social"},{"t":"Technology","g":"cs","r":"tech"},{"t":"Action","g":"technical","r":"practical"}]}];
+const DEFAULT_PLUS2 = [{"t":"plus2","c":"Interest","q":"On a free weekend, which activity sounds the most exciting?","o":[{"t":"Volunteering at a health camp or learning first aid","g":"medical","r":""},{"t":"Taking apart a gadget or building a model to see how it works","g":"engineering","r":""},{"t":"Building a small app, website or game","g":"computing","r":""},{"t":"Doing a science experiment or watching a documentary on nature or space","g":"pure_sci","r":""},{"t":"Planning a small business or selling something online","g":"business","r":""}]},{"t":"plus2","c":"Interest","q":"Which news story would you read first?","o":[{"t":"A new scientific discovery or space mission","g":"pure_sci","r":""},{"t":"Stock market news, startup funding or a big company merger","g":"business","r":""},{"t":"A landmark court judgement or a new law","g":"law","r":""},{"t":"An interview about education, culture or social issues","g":"arts","r":""},{"t":"A new building design, film or fashion trend","g":"creative","r":""}]},{"t":"plus2","c":"Personality","q":"In a group project you naturally become the one who...","o":[{"t":"Writes, explains and presents the ideas clearly","g":"arts","r":""},{"t":"Designs the look, visuals or creative theme","g":"creative","r":""},{"t":"Takes care of people and makes sure everyone is okay","g":"medical","r":""},{"t":"Figures out how to build or make the thing work","g":"engineering","r":""},{"t":"Handles the software, data or online tools","g":"computing","r":""}]},{"t":"plus2","c":"Interest","q":"Which kind of problem would you enjoy solving the most?","o":[{"t":"Designing a bridge, machine or circuit that works safely","g":"engineering","r":""},{"t":"Finding a bug or writing a smart program to automate a task","g":"computing","r":""},{"t":"Understanding why a chemical reaction or natural process happens","g":"pure_sci","r":""},{"t":"Finding out how a shop can increase its profit","g":"business","r":""},{"t":"Settling a dispute fairly using rules and evidence","g":"law","r":""}]},{"t":"plus2","c":"Work Style","q":"Pick your ideal workplace.","o":[{"t":"A bank, finance firm or my own business office","g":"business","r":""},{"t":"A court, law firm or government office","g":"law","r":""},{"t":"A school, university, newsroom or NGO","g":"arts","r":""},{"t":"A design studio, film set or creative agency","g":"creative","r":""},{"t":"A hospital, clinic or laboratory","g":"medical","r":""}]},{"t":"plus2","c":"Behaviour","q":"Which school activity did you enjoy the most?","o":[{"t":"Drawing, art, craft or drama","g":"creative","r":""},{"t":"Biology lab, first-aid or health club","g":"medical","r":""},{"t":"Physics practicals and making working models","g":"engineering","r":""},{"t":"Computer lab or programming club","g":"computing","r":""},{"t":"Chemistry or science exhibition and quiz","g":"pure_sci","r":""}]},{"t":"plus2","c":"Interest","q":"What would you like your work to achieve?","o":[{"t":"Create technology that millions of people use","g":"computing","r":""},{"t":"Discover new knowledge that changes how we understand the world","g":"pure_sci","r":""},{"t":"Build a profitable business or manage money wisely","g":"business","r":""},{"t":"Protect people's rights and bring justice","g":"law","r":""},{"t":"Teach, inspire or tell stories that change minds","g":"arts","r":""}]},{"t":"plus2","c":"Interest","q":"Which YouTube channel would you binge-watch?","o":[{"t":"Debates, legal cases and current affairs explained","g":"law","r":""},{"t":"History, psychology, book reviews or storytelling","g":"arts","r":""},{"t":"Art, animation, architecture or fashion","g":"creative","r":""},{"t":"The human body, medical stories and health tips","g":"medical","r":""},{"t":"How machines, vehicles or buildings are made","g":"engineering","r":""}]},{"t":"plus2","c":"Behaviour","q":"When you face a really tough challenge, you usually...","o":[{"t":"Stay calm, care for the people involved and work through it patiently","g":"medical","r":""},{"t":"Break it into parts and build a practical step-by-step solution","g":"engineering","r":""},{"t":"Look for patterns and logical rules, maybe write code or use data","g":"computing","r":""},{"t":"Research it deeply and test ideas until I understand it","g":"pure_sci","r":""},{"t":"Weigh the costs, risks and rewards before choosing","g":"business","r":""}]},{"t":"plus2","c":"Interest","q":"Which skill do you most want to master in the next three years?","o":[{"t":"Research and analysing data in a lab or in the field","g":"pure_sci","r":""},{"t":"Accounting, investing and negotiation","g":"business","r":""},{"t":"Public speaking, debate and legal reasoning","g":"law","r":""},{"t":"Writing, counselling or teaching others","g":"arts","r":""},{"t":"Sketching, 3D design or video editing","g":"creative","r":""}]},{"t":"plus2","c":"Personality","q":"How would your friends describe you?","o":[{"t":"Thoughtful, a good listener who loves ideas and words","g":"arts","r":""},{"t":"Creative and imaginative, notices colour and style","g":"creative","r":""},{"t":"Caring and responsible; people come to me when they are hurt","g":"medical","r":""},{"t":"Practical and curious about how things are built","g":"engineering","r":""},{"t":"Smart with gadgets and quick at learning new apps","g":"computing","r":""}]},{"t":"plus2","c":"Interest","q":"Which long-term goal appeals to you most?","o":[{"t":"Leading the construction of roads, metros or power plants","g":"engineering","r":""},{"t":"Building an AI or tech product used worldwide","g":"computing","r":""},{"t":"Becoming a scientist or professor at a research institute","g":"pure_sci","r":""},{"t":"Becoming a CA, banker or entrepreneur","g":"business","r":""},{"t":"Becoming a judge, lawyer or IAS/IPS officer","g":"law","r":""}]},{"t":"plus2","c":"Behaviour","q":"A relative asks for help. Which request would you enjoy most?","o":[{"t":"Preparing a budget or tax plan for their small shop","g":"business","r":""},{"t":"Reading a property document and explaining their rights","g":"law","r":""},{"t":"Guiding their child with studies or career choices","g":"arts","r":""},{"t":"Designing an invitation, logo or home layout","g":"creative","r":""},{"t":"Checking their health reports and giving basic health advice","g":"medical","r":""}]},{"t":"plus2","c":"Interest","q":"Which documentary would you pick?","o":[{"t":"The making of a great film or a famous building","g":"creative","r":""},{"t":"A day in the life of surgeons and emergency doctors","g":"medical","r":""},{"t":"How a mega-project like a dam or rocket is engineered","g":"engineering","r":""},{"t":"How AI and the internet are changing the world","g":"computing","r":""},{"t":"The origins of life, the universe or climate change","g":"pure_sci","r":""}]},{"t":"plus2","c":"Work Style","q":"How do you like to learn something new?","o":[{"t":"Online tutorials and hands-on practice on a computer","g":"computing","r":""},{"t":"Experiments, observation and asking 'why?' again and again","g":"pure_sci","r":""},{"t":"Case studies, real examples and numbers","g":"business","r":""},{"t":"Reading, debating and arguing both sides","g":"law","r":""},{"t":"Discussions, reading books and writing my own thoughts","g":"arts","r":""}]},{"t":"plus2","c":"Personality","q":"Which job title sounds the best to you?","o":[{"t":"Advocate or civil services officer","g":"law","r":""},{"t":"Teacher, counsellor or journalist","g":"arts","r":""},{"t":"Architect, designer or animator","g":"creative","r":""},{"t":"Doctor, nurse or pharmacist","g":"medical","r":""},{"t":"Engineer or defence technologist","g":"engineering","r":""}]},{"t":"plus2","c":"Work Style","q":"How do you feel about preparing for entrance exams and studying for many years?","o":[{"t":"Fine. I am ready for NEET-type exams and a long course for a medical career","g":"medical","r":""},{"t":"Fine. I will prepare for KEAM or JEE to get an engineering seat","g":"engineering","r":""},{"t":"I prefer skill-based learning, with coding projects alongside my degree","g":"computing","r":""},{"t":"I enjoy deep study and am happy to go on to research and higher degrees","g":"pure_sci","r":""},{"t":"I like a shorter route with professional exams, like CA, alongside","g":"business","r":""}]},{"t":"plus2","c":"Interest","q":"Which Plus Two subject did you enjoy the most?","o":[{"t":"Physics, Chemistry or Mathematics for the concepts","g":"pure_sci","r":""},{"t":"Accountancy, Economics or Business Studies","g":"business","r":""},{"t":"Political Science, History or Sociology","g":"law","r":""},{"t":"English, Malayalam or Psychology","g":"arts","r":""},{"t":"Anything creative, like drawing, media or design","g":"creative","r":""}]},{"t":"plus2","c":"Work Style","q":"What kind of daily work would make you happiest?","o":[{"t":"Talking to people, teaching, guiding or writing","g":"arts","r":""},{"t":"Creating something new and visual","g":"creative","r":""},{"t":"Treating, caring for or healing people","g":"medical","r":""},{"t":"Making, repairing or improving machines and structures","g":"engineering","r":""},{"t":"Working on a computer to solve problems and create software","g":"computing","r":""}]},{"t":"plus2","c":"Personality","q":"Which of these would make you proudest in ten years?","o":[{"t":"A bridge, building or machine I helped design stands strong","g":"engineering","r":""},{"t":"An app or AI tool I built helps thousands of people","g":"computing","r":""},{"t":"My research paper or invention is published","g":"pure_sci","r":""},{"t":"My company grows and creates jobs","g":"business","r":""},{"t":"I helped someone win justice","g":"law","r":""}]}];
 
 const DISTRICTS=['Thiruvananthapuram','Kollam','Pathanamthitta','Alappuzha','Kottayam','Idukki','Ernakulam','Thrissur','Palakkad','Malappuram','Kozhikode','Wayanad','Kannur','Kasaragod'];
 const BODY_TYPES=['Grama Panchayath','Municipality','Corporation'];
-const INST_CATS=['Engineering','Medical / MBBS','Nursing','Paramedical','Pharmacy','Polytechnic','ITI','Arts & Science','Law','Teacher Training','Agriculture','Other'];
+const INST_CATS=['Engineering','Medical / MBBS','Nursing','Paramedical','Pharmacy','Polytechnic','ITI','Arts & Science','Law','Teacher Training','Agriculture','Design & Architecture','Other'];
 const SCH_CATS=['Government','Aided','Unaided','Central (CBSE/KV)','Other'];
 const GROUPS={
  science:{n:'🔬 Science',c:'#1a6b8c',d:'You have a sharp, analytical mind and strong curiosity about how the world works. Science (Physics, Chemistry, Maths/Biology) is the foundation for medicine, engineering, research and technology.',s:['Physics','Chemistry','Mathematics','Biology'],car:['Doctor / MBBS','Engineer (B.Tech)','Scientist / Researcher','Pharmacist','B.Sc / Nursing']},
@@ -205,18 +210,129 @@ const GROUPS={
 };
 GROUPS.vocational=GROUPS.technical;
 const GKEYS=['science','commerce','humanities','cs','technical'];
+/* ---- Plus Two career fields (courses & exams researched Dec 2026; rules change every year) ---- */
+const PATHL={Medical:'🩺 Medical',Engineer:'⚙️ Engineer',Graduate:'🎓 Graduate'};
+const PATHK={Medical:['medical'],Engineer:['engineering','computing'],Graduate:['pure_sci','business','law','arts','creative']};
+const FKEYS=['medical','engineering','computing','pure_sci','business','law','arts','creative'];
+const STREAMS=[['pcb','Science with Biology (Physics, Chemistry, Biology)'],['pcm','Science with Maths (Physics, Chemistry, Maths / Computer Science)'],['pcmb','Science with both Maths and Biology'],['commerce','Commerce'],['humanities','Humanities / Arts'],['voc','Technical / Vocational (VHSE)']];
+const FEAS={medical:['pcb','pcmb'],engineering:['pcm','pcmb'],computing:['pcm','pcmb'],pure_sci:['pcb','pcm','pcmb']};
+const FIELDS={
+ medical:{n:'🩺 Medical & Health Sciences',c:'#c0392b',path:'Medical',
+  d:'You are caring, patient and drawn to science that helps people. This field leads to doctors, dentists, AYUSH physicians, nurses, pharmacists, therapists and laboratory technologists.',
+  need:'Biology with Physics and Chemistry in Plus Two is needed for most of these courses (B.Pharm also accepts Maths).',
+  courses:[
+   {n:'MBBS',dur:'5.5 years (including internship)',via:'NEET UG, then counselling (KEAM CAP for Kerala seats)'},
+   {n:'BDS (Dental)',dur:'5 years',via:'NEET UG'},
+   {n:'BAMS / BHMS / BSMS / BUMS (AYUSH)',dur:'5.5 years',via:'NEET UG, allotment through KEAM CAP'},
+   {n:'B.V.Sc & A.H. (Veterinary)',dur:'5.5 years',via:'NEET UG, allotment through KEAM CAP'},
+   {n:'B.Sc Nursing',dur:'4 years',via:'Plus Two marks, LBS Centre allotment (CAP)'},
+   {n:'B.Pharm (Pharmacy)',dur:'4 years',via:'KEAM pharmacy entrance exam'},
+   {n:'Allied Health (BPT, B.Sc MLT, Optometry, BASLP)',dur:'3 to 4.5 years',via:'Plus Two marks, LBS Centre allotment (CAP)'}],
+  car:['Doctor','Dentist','Ayurveda / Homoeopathy physician','Nurse','Pharmacist','Physiotherapist','Lab technologist','Veterinarian','Public health specialist'],
+  ind:['Hospitals & clinics','Pharmaceutical industry','Diagnostics & laboratories','Public health & government','Medical research','Health-tech'],
+  exams:['NEET UG (MBBS, BDS, AYUSH, Veterinary)','LBS Centre CAP (Nursing & Allied Health)','KEAM Pharmacy exam (B.Pharm)']},
+ engineering:{n:'⚙️ Engineering & Technology',c:'#2e7d32',path:'Engineer',
+  d:'You like understanding how things work and building practical solutions. Engineering turns science and maths into roads, machines, power, vehicles and infrastructure.',
+  need:'Physics, Chemistry and Mathematics in Plus Two are needed for B.Tech.',
+  courses:[
+   {n:'B.Tech (Civil / Mechanical / Electrical / Electronics / Chemical)',dur:'4 years',via:'KEAM (entrance + Plus Two marks) for Kerala colleges; JEE Main for NITs and IIITs; JEE Advanced for IITs'},
+   {n:'B.Tech (Aerospace / Automobile / Marine / Robotics)',dur:'4 years',via:'KEAM or JEE Main, depending on the college'},
+   {n:'B.Tech Food Technology / Biotechnology',dur:'4 years',via:'KEAM allotment (Biotechnology under KAU uses the NEET UG score)'},
+   {n:'NDA (Army / Navy / Air Force)',dur:'3 years + training',via:'UPSC NDA exam after Plus Two (Maths and Physics needed for Air Force and Navy)'}],
+  car:['Civil engineer','Mechanical engineer','Electrical / Electronics engineer','Chemical engineer','Aerospace engineer','Production / quality manager','Defence officer','Project manager'],
+  ind:['Construction & infrastructure','Manufacturing & automobile','Power & renewable energy','Aerospace & defence','Railways & transport','Oil, gas & chemicals'],
+  exams:['KEAM (Kerala B.Tech)','JEE Main (NITs, IIITs)','JEE Advanced (IITs)','UPSC NDA']},
+ computing:{n:'💻 Computer Science, IT & Data',c:'#0b7285',path:'Engineer',
+  d:'You enjoy logic, systems and building with technology. This field leads to software, AI, data and cyber security careers in every industry.',
+  need:'Mathematics in Plus Two is needed for B.Tech and for most BCA programmes.',
+  courses:[
+   {n:'B.Tech Computer Science / IT / AI & Data Science',dur:'4 years',via:'KEAM, JEE Main or institute entrance, depending on the college'},
+   {n:'BCA (Bachelor of Computer Applications)',dur:'3 to 4 years',via:'Plus Two merit (university CAP) or CUET UG'},
+   {n:'B.Sc Computer Science / Data Science / Cyber Security',dur:'3 to 4 years',via:'Plus Two merit (university CAP) or CUET UG'},
+   {n:'BS-MS Computational & Data Sciences (IISER Kolkata)',dur:'5 years',via:'IISER Aptitude Test (IAT)'}],
+  car:['Software developer','Data scientist','AI / ML engineer','Cyber security analyst','Cloud / DevOps engineer','Web & app developer','Game developer','UI / UX engineer'],
+  ind:['IT services & software','Fintech & banking technology','E-commerce & startups','Health-tech & ed-tech','Gaming & entertainment','Government & defence technology'],
+  exams:['KEAM','JEE Main','CUET UG (BCA / B.Sc)','University CAP (Kerala degree admissions)','IISER IAT']},
+ pure_sci:{n:'🔬 Pure & Applied Sciences',c:'#1a6b8c',path:'Graduate',
+  d:'You are curious and love finding out why things happen. A science degree opens research, teaching, agriculture, environment and technology careers, often with higher studies.',
+  need:'A science combination in Plus Two is needed for most B.Sc programmes. Biology is needed for Agriculture, Forestry and Fisheries.',
+  courses:[
+   {n:'B.Sc (Hons) Physics / Chemistry / Mathematics / Biology / Statistics',dur:'3 to 4 years (four-year UG programme)',via:'Plus Two merit through university CAP; CUET UG for central universities'},
+   {n:'BS-MS Dual Degree (IISER)',dur:'5 years',via:'IISER Aptitude Test (IAT). IISER Thiruvananthapuram is in Kerala'},
+   {n:'Integrated M.Sc (NISER / UM-DAE CEBS)',dur:'5 years',via:'NEST'},
+   {n:'B.Sc (Hons) Agriculture / Forestry / Fisheries',dur:'4 years',via:'NEET UG score, allotment through KEAM CAP'},
+   {n:'B.Sc Climate Change & Environmental Science',dur:'4 years',via:'NEET UG score, allotment through KEAM CAP'},
+   {n:'B.Sc Ocean Science (KUFOS)',dur:'4 years',via:'University admission process (check the KUFOS notification)'}],
+  car:['Scientist / researcher','College professor','Data analyst','Agricultural officer','Forest officer','Environmental consultant','Food technologist','Geologist / meteorologist'],
+  ind:['Research institutes (ISRO, DRDO, CSIR)','Education & universities','Agriculture & food processing','Environment & climate','Pharma & biotech R&D','Government science departments'],
+  exams:['University CAP (Plus Two merit)','CUET UG','IISER IAT','NEST','NEET UG (Agriculture / Forestry / Fisheries)']},
+ business:{n:'💼 Commerce, Finance & Management',c:'#c27d00',path:'Graduate',
+  d:'You are practical, organised and interested in money, markets and people. Commerce and management lead to finance, accounting, banking, business and entrepreneurship.',
+  need:'Open to all Plus Two streams. Some universities ask for higher marks from non-commerce students.',
+  courses:[
+   {n:'B.Com (Finance / Taxation / Co-operation)',dur:'3 to 4 years',via:'Plus Two merit through university CAP, or CUET UG'},
+   {n:'BBA / BMS / BBM',dur:'3 to 4 years',via:'University CAP, CUET UG or institute entrance'},
+   {n:'Integrated BBA-MBA (IPM)',dur:'5 years',via:'IPMAT (IIM Indore, IIM Rohtak)'},
+   {n:'Chartered Accountancy (CA)',dur:'About 4.5 to 5 years',via:'CA Foundation exam (ICAI) after Plus Two'},
+   {n:'CMA / Company Secretary (CS)',dur:'3 to 4 years',via:'CMA Foundation / CSEET after Plus Two'},
+   {n:'BHM / B.Sc Hospitality & Hotel Administration',dur:'3 to 4 years',via:'NCHM JEE and institute entrance'}],
+  car:['Chartered accountant','Auditor','Financial analyst','Banker','Tax consultant','Business manager','Entrepreneur','Marketing / HR professional'],
+  ind:['Banking, insurance & finance','Accounting & audit firms','Consulting','Retail & e-commerce','Hospitality & tourism','Startups & family business'],
+  exams:['University CAP (Plus Two merit)','CUET UG','IPMAT','CA Foundation','CMA / CSEET','NCHM JEE']},
+ law:{n:'⚖️ Law, Civil Services & Public Policy',c:'#6d4c41',path:'Graduate',
+  d:'You are fair-minded, argue with evidence and care about justice and society. This field leads to law, civil services, public policy and corporate legal careers.',
+  need:'Open to all Plus Two streams. Strong reading, writing and reasoning help.',
+  courses:[
+   {n:'5-year Integrated LLB (BA LLB / BBA LLB / B.Com LLB)',dur:'5 years',via:'CEE Kerala 5-year LLB entrance (KLEE) for Kerala law colleges'},
+   {n:'Integrated LLB at National Law Universities (including NUALS Kochi)',dur:'5 years',via:'CLAT'},
+   {n:'BA (Hons) Political Science / Public Administration / Economics',dur:'3 to 4 years',via:'Plus Two merit through university CAP, or CUET UG'},
+   {n:'Any degree + UPSC / Kerala PSC preparation',dur:'After graduation',via:'UPSC Civil Services and Kerala PSC exams'}],
+  car:['Advocate','Judge (through judicial services)','Corporate legal counsel','IAS / IPS / IFS officer','Kerala PSC officer','Policy analyst','Legal journalist','Public prosecutor'],
+  ind:['Courts & law firms','Government & civil services','Corporate legal departments','Public policy & NGOs','Media','Banking & compliance'],
+  exams:['KLEE 5-year LLB (CEE Kerala)','CLAT (NLUs)','CUET UG','UPSC / Kerala PSC (after graduation)']},
+ arts:{n:'🎭 Humanities, Education & Media',c:'#7b2fa0',path:'Graduate',
+  d:'You are empathetic, expressive and interested in people and ideas. Humanities lead to teaching, psychology, social work, media, writing and public service.',
+  need:'Open to all Plus Two streams.',
+  courses:[
+   {n:'BA English / Malayalam / History / Economics / Sociology',dur:'3 to 4 years',via:'Plus Two merit through university CAP, or CUET UG (for example Central University of Kerala)'},
+   {n:'BA / B.Sc Psychology',dur:'3 to 4 years',via:'University CAP or CUET UG'},
+   {n:'Bachelor of Social Work (BSW)',dur:'3 years',via:'University or college admission'},
+   {n:'Journalism & Mass Communication',dur:'3 years',via:'University merit or CUET UG'},
+   {n:'Integrated B.Ed (ITEP)',dur:'4 years',via:'NCET (NTA) for a teaching career'}],
+  car:['Teacher / lecturer','Psychologist / counsellor','Social worker','Journalist','Content writer / translator','HR professional','Civil services aspirant','Researcher'],
+  ind:['Education & training','Media, publishing & entertainment','Social sector & NGOs','Mental health & counselling','Government & public service','Corporate HR & communication'],
+  exams:['University CAP (Plus Two merit)','CUET UG','NCET (Integrated B.Ed)']},
+ creative:{n:'🎨 Design, Architecture & Creative Arts',c:'#d81b60',path:'Graduate',
+  d:'You think visually and love creating. Design and architecture lead to buildings, products, fashion, apps, film and animation careers.',
+  need:'B.Des is open to any stream. B.Arch needs Physics, Chemistry and Mathematics in Plus Two.',
+  courses:[
+   {n:'B.Arch (Architecture)',dur:'5 years',via:'NATA (Council of Architecture) with KEAM registration for Kerala counselling; JEE Main Paper 2 for national institutes'},
+   {n:'B.Des (Bachelor of Design)',dur:'4 years',via:'UCEED (IITs), NID DAT, NIFT entrance or CUET UG'},
+   {n:'Fashion Design / Fashion Technology (NIFT)',dur:'4 years',via:'NIFT entrance exam'},
+   {n:'Animation, VFX & Multimedia',dur:'3 to 4 years',via:'University or institute admission, often with a portfolio'},
+   {n:'BFA (Fine Arts)',dur:'3 to 4 years',via:'College admission with aptitude test or portfolio'}],
+  car:['Architect','UX / UI designer','Product designer','Fashion designer','Animator / VFX artist','Interior designer','Filmmaker / photographer','Brand & graphic designer'],
+  ind:['Architecture & real estate','Technology & product design','Fashion & textiles','Film, media & entertainment','Advertising & branding','Gaming & animation'],
+  exams:['NATA / JEE Main Paper 2 (B.Arch)','UCEED','NID DAT','NIFT','CUET UG']}
+};
+const G=(k,f)=>(GROUPS[k]||FIELDS[k]||{})[f];
+const FALIAS={medical:'medical',medicine:'medical',health:'medical',engineering:'engineering',engineer:'engineering',computing:'computing',computer:'computing','computer science':'computing',it:'computing',science:'pure_sci','pure science':'pure_sci','pure sciences':'pure_sci',research:'pure_sci',business:'business',commerce:'business',management:'business',finance:'business',law:'law',arts:'arts',humanities:'arts',education:'arts',design:'creative',creative:'creative',architecture:'creative'};
+const normF=g=>{g=String(g||'').toLowerCase().replace(/^[^a-z0-9]+/,'').replace(/[^a-z0-9 &,_-]/g,'').trim();const hit=FKEYS.find(k=>FIELDS[k].n.toLowerCase().replace(/^[^a-z0-9]+/,'').replace(/[^a-z0-9 &,_-]/g,'').trim()===g);return FALIAS[g]||hit||g};
+const normGrp=g=>{const k=String(g||'').toLowerCase().replace(/^[^a-z0-9]+/,'').replace(/[^a-z0-9 &,_-]/g,'').trim();return ({science:'science',commerce:'commerce',humanities:'humanities',arts:'humanities',cs:'cs',computer:'cs','computer science':'cs',technical:'technical',vocational:'technical',vhse:'technical'})[k]||k};
+const qOK=(q,tp)=>tp==='plus2'?(q.t==='plus2'&&q.o.every(o=>FKEYS.includes(o.g))):((q.t==='sslc'||q.t==='both')&&q.o.every(o=>GKEYS.includes(normG(o.g))));
+
 const TRAIT={logic:'logical thinking',business:'business sense',social:'people skills',tech:'tech curiosity',practical:'hands-on approach'};
 
 /* ===================== STORAGE ===================== */
 const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){alert('Storage full or blocked. Try fewer / smaller images or files.');return false}};
-let QS=ld('pf_q',null)||DEFAULT_Q, ORG=ld('pf_org',[]), STU=ld('pf_stu',[]);
+let QS=ld('pf_q',null)||[...DEFAULT_Q,...DEFAULT_PLUS2], ORG=ld('pf_org',[]), STU=ld('pf_stu',[]);
+if(!ld('pf_q_v2',false)){if(!QS.some(q=>q.t==='plus2'&&q.o.every(o=>FKEYS.includes(o.g))))QS=[...QS,...DEFAULT_PLUS2];sv('pf_q',QS);sv('pf_q_v2',true)}
 let REV=ld('pf_rev',[]),RVR=0,LASTID=null,SUBJ=ld('pf_subj',[]),CUR_I=null,CUR_S=null,EDIT_I=null,EDIT_S=null,PENDF=[],PEND={logo:'',banner:'',posters:[]};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const LANG='en';
 const L=s=>s;
-const G=(k,f)=>GROUPS[k][f];
 const qt=q=>q.q||q.m, ot=o=>o.t||o.m;
 /* Re-draw everything (language is handled by Google Translate in the browser) */
 function setLang(){
@@ -234,7 +350,7 @@ const normG=g=>{g=String(g||'').trim().toLowerCase();return g==='vocational'?'te
 function go(p,type){
   document.querySelectorAll('.page').forEach(e=>e.classList.toggle('on',e.id==='p-'+p));
   document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));
-  if(type)$('r-type').value=type;
+  if(type)$('r-type').value=type;togStream();
   if(p==='test'&&$('t-reg').classList.contains('hid')&&!$('t-q').classList.contains('hid')){}
   if(p==='subjects')closeSubject(1);if(p==='institutes')closeInst(1);
   if(p==='schools')renderFinder('s');if(p==='institutes')renderFinder('i');
@@ -259,6 +375,7 @@ function drawSubjects(){
   $('sub-grid').innerHTML=GKEYS.map(k=>{const g=GROUPS[k];
     const extra=SUBJ.filter(s=>s.group===k&&!g.s.some(b=>sk(b)===sk(s.name))).map(s=>s.name);
     return `<div class="card" style="border-top:5px solid ${g.c}"><h3>${G(k,'n')}</h3><p class="sub" style="font-size:.86rem;margin:8px 0">${G(k,'d')}</p><b style="font-size:.8rem">${L('Subjects')}</b><div>${[...g.s,...extra].map(chipS).join('')}</div><b style="font-size:.8rem">${L('Careers')}</b><div>${g.car.map(s=>`<span class="chip" style="background:#fff4e0;color:#a06b00">${L(s)}</span>`).join('')}</div></div>`}).join('');
+  $('sub-courses').innerHTML=`<div class="tag" style="margin-top:44px">After Plus Two</div><h2>Courses After Plus Two</h2><p class="sub">Medical, engineering and graduate pathways with the entrance exam for each course. Rules and dates change every year, so check the official website before applying.</p><div class="grid">${FKEYS.map(k=>{const F=FIELDS[k],extra=SUBJ.filter(s=>s.group===k&&!F.courses.some(c=>sk(c.n)===sk(s.name))).map(s=>s.name);return `<div class="card" style="border-top:5px solid ${F.c}"><span class="pill">${PATHL[F.path]} pathway</span><h3 style="margin-top:6px">${F.n}</h3><p class="sub" style="font-size:.86rem;margin:8px 0">${F.d}</p><b style="font-size:.8rem">Courses</b><div>${[...F.courses.map(c=>c.n),...extra].map(chipS).join('')}</div><b style="font-size:.8rem">Entrance exams</b><div>${F.exams.map(chipX).join('')}</div></div>`}).join('')}</div>`;
   const mine=SUBJ.filter(s=>!s.group);
   $('sub-extra').innerHTML=mine.length?`<div class="tag" style="margin-top:44px">${L('More')}</div><h2>${L('Other Subjects & Courses')}</h2><div class="grid">${mine.map(s=>`<div class="card pc" data-sn="${esc(s.name)}"><span class="pill">${esc(L(s.type||'Subject'))}</span><h3>${esc(dn(s))}</h3><p>${esc((s.text||'').replace(/\s+/g,' ').slice(0,110))}${(s.text||'').length>110?'…':''}</p></div>`).join('')}</div>`:'';
 }
@@ -269,11 +386,18 @@ function openAtt(id,i){
   const f=(SUBJ.find(s=>s.id===id)||{files:[]}).files[i];if(!f)return;
   fetch(f.data).then(r=>r.blob()).then(b=>{const u=URL.createObjectURL(b);
     if(/pdf|text/.test(f.type))window.open(u,'_blank');else{const a=document.createElement('a');a.href=u;a.download=f.name;a.click()}})}
+function findCourse(n){for(const k of FKEYS){const c=FIELDS[k].courses.find(x=>sk(x.n)===sk(n));if(c)return {c,k}}return null}
 function openSubject(n,keep){
-  CUR_S=n;const f=findSubj(n);
+  CUR_S=n;const f=findSubj(n),ci=findCourse(n);
   const groups=GKEYS.filter(k=>GROUPS[k].s.some(x=>sk(x)===sk(n))||(f&&f.group===k));
+  const flds=FKEYS.filter(k=>(ci&&ci.k===k)||(f&&f.group===k));
   $('sub-main').classList.add('hid');const d=$('sub-det');d.classList.remove('hid');
-  d.innerHTML=`<div class="dt"><button class="back" onclick="closeSubject()">${L('← Back to subjects')}</button><div class="det-card"><span class="pill">${esc(L((f&&f.type)||'Subject'))}</span><h2 style="margin:4px 0 12px">${esc(f?dn(f):L(n))}</h2>${groups.length?`<div style="margin-bottom:16px"><b style="font-size:.8rem">${L('Studied in')}</b><br>${groups.map(k=>`<span class="chip" style="background:${GROUPS[k].c}1a;color:${GROUPS[k].c}">${G(k,'n')}</span>`).join('')}</div>`:''}<div class="rich">${f&&f.text?fmt(f.text):(f&&f.files&&f.files.length?'':`<p style="color:var(--mut)">${L('Full details have not been added yet.')}</p>`)}</div>${f?attHtml(f):''}</div></div>`;
+  const body=f&&f.text?fmt(f.text):((f&&f.files&&f.files.length)||ci?'':`<p style="color:var(--mut)">${L('Full details have not been added yet.')}</p>`);
+  d.innerHTML=`<div class="dt"><button class="back" onclick="closeSubject()">${L('← Back to subjects')}</button><div class="det-card"><span class="pill">${esc(L((f&&f.type)||(ci?'Course':'Subject')))}</span><h2 style="margin:4px 0 12px">${esc(f?dn(f):L(n))}</h2>
+  ${ci?`<div style="margin-bottom:16px;background:#f3faf6;border-radius:12px;padding:12px 16px;line-height:1.9;font-size:.9rem"><b>⏱ Duration:</b> ${esc(ci.c.dur)}<br><b>📝 How to get admission:</b> ${esc(ci.c.via)}<br><b>🎯 Plus Two subjects:</b> ${esc(FIELDS[ci.k].need)}</div>`:''}
+  ${groups.length?`<div style="margin-bottom:16px"><b style="font-size:.8rem">${L('Studied in')}</b><br>${groups.map(k=>`<span class="chip" style="background:${GROUPS[k].c}1a;color:${GROUPS[k].c}">${G(k,'n')}</span>`).join('')}</div>`:''}
+  ${flds.length?`<div style="margin-bottom:16px"><b style="font-size:.8rem">Career field</b><br>${flds.map(k=>`<span class="chip" style="background:${FIELDS[k].c}1a;color:${FIELDS[k].c}">${FIELDS[k].n} · ${PATHL[FIELDS[k].path]} pathway</span>`).join('')}</div>`:''}
+  <div class="rich">${body}</div>${f?attHtml(f):''}${ci?`<p class="hint" style="margin-top:14px">Admission rules, exams and dates change every year. Check the official website (CEE Kerala, NTA, LBS Centre or the university) before applying.</p>`:''}</div></div>`;
   if(!keep)window.scrollTo(0,0)}
 function closeSubject(q){CUR_S=null;const d=$('sub-det');d.classList.add('hid');d.innerHTML='';$('sub-main').classList.remove('hid');if(!q)window.scrollTo(0,0)}
 
@@ -307,16 +431,18 @@ document.addEventListener('click',e=>{
 
 /* ===================== TEST ===================== */
 let RES=null,me=null,sel=[],ans=[],cur=0,lastTop=null;
+function togStream(){const r=$('r-stream-row');if(r)r.classList.toggle('hid',$('r-type').value!=='plus2')}
 function startTest(){
   const v=id=>$(id).value.trim();
-  const m={name:v('r-name'),mobile:v('r-mobile'),email:v('r-email'),place:v('r-place'),district:$('r-dist').value,type:$('r-type').value,school:v('r-school')};
+  const m={name:v('r-name'),mobile:v('r-mobile'),email:v('r-email'),place:v('r-place'),district:$('r-dist').value,type:$('r-type').value,school:v('r-school'),stream:$('r-stream').value};
   const err=$('r-err');
   if(!m.name||!m.place||!m.district)return err.textContent=L('Please fill name, place and district.');
   if(!/^[6-9]\d{9}$/.test(m.mobile))return err.textContent=L('Enter a valid 10-digit mobile number.');
-  const pool=QS.filter(q=>q.t==='both'||q.t===m.type);
+  if(m.type==='plus2'&&!m.stream)return err.textContent='Please select the Plus Two stream you studied.';
+  const pool=QS.filter(q=>qOK(q,m.type));
   if(pool.length<5)return err.textContent=L('Not enough questions for this test yet. Please check back soon.');
   err.textContent='';me=m;
-  sel=[...pool].sort(()=>Math.random()-.5).slice(0,TEST_LENGTH);ans=sel.map(()=>null);cur=0;
+  sel=[...pool].sort(()=>Math.random()-.5).slice(0,TEST_LENGTH).map(q=>({...q,o:[...q.o].sort(()=>Math.random()-.5)}));ans=sel.map(()=>null);cur=0;
   $('t-reg').classList.add('hid');$('t-q').classList.remove('hid');drawQ();
 }
 function drawQ(){
@@ -329,11 +455,11 @@ function drawQ(){
 function pick(i){ans[cur]=i;drawQ()}
 function step(d){if(d>0&&cur===sel.length-1)return finish();cur+=d;drawQ()}
 async function finish(){
-  const sc={},tr={};GKEYS.forEach(k=>sc[k]=0);
-  sel.forEach((q,i)=>{const o=q.o[ans[i]];const g=normG(o.g);if(g in sc)sc[g]++;if(o.r)tr[o.r]=(tr[o.r]||0)+1});
+  const KEYS=me.type==='plus2'?FKEYS:GKEYS,sc={},tr={};KEYS.forEach(k=>sc[k]=0);
+  sel.forEach((q,i)=>{const o=q.o[ans[i]];const g=me.type==='plus2'?o.g:normG(o.g);if(g in sc)sc[g]++;if(o.r)tr[o.r]=(tr[o.r]||0)+1});
   // percentage = share of answers leaning to each group, scaled so the top group reads as its raw share
-  const n=sel.length,pct={};GKEYS.forEach(k=>pct[k]=Math.round(sc[k]/n*100));
-  const rank=GKEYS.filter(k=>sc[k]>0||true).sort((a,b)=>sc[b]-sc[a]);
+  const n=sel.length,pct={};KEYS.forEach(k=>pct[k]=Math.round(sc[k]/n*100));
+  const rank=[...KEYS].sort((a,b)=>sc[b]-sc[a]);
   const top=rank[0],sec=rank[1];lastTop=top;
   const rec={id:Date.now(),date:new Date().toISOString(),...me,lang:LANG,top,pct,answers:ans.length};
   STU.push(rec);sv('pf_stu',STU);LASTID=rec.id;RVR=0;drawCount();
@@ -342,31 +468,61 @@ async function finish(){
   if(AI_ENDPOINT){try{const r=await fetch(AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({student:me,pct,traits:tr,answers:sel.map((q,i)=>({q:q.q,a:q.o[ans[i]].t}))})});const j=await r.json();if(j.text)$('w-ai').textContent=j.text}catch(e){}}
   window.scrollTo(0,0);
 }
+function feasInfo(top,pct){
+  const st=me&&me.stream,ok=k=>!st||!FEAS[k]||FEAS[k].includes(st);
+  if(!me||me.type!=='plus2'||ok(top))return {eff:top,alt:[],bad:false};
+  const alt=FKEYS.filter(k=>k!==top&&ok(k)).sort((x,y)=>pct[y]-pct[x]).slice(0,2);
+  return {eff:alt[0]||top,alt,bad:true}}
+const chipX=s=>`<span class="chip" style="background:#fff4e0;color:#a06b00">${esc(s)}</span>`;
 function renderResult(){
-  const {top,sec,pct,rank,trt}=RES,g=GROUPS[top];
-  $('w-name').textContent=G(top,'n')+' Group';$('w-pct').textContent=L('Match')+': '+pct[top]+'%';$('w-desc').textContent=G(top,'d');
-  $('w-bars').innerHTML=rank.map(k=>`<div class="sr"><div class="t"><span>${G(k,'n')}${k===top?' ⭐':''}</span><span style="color:${GROUPS[k].c}">${pct[k]}%</span></div><div class="b"><i style="background:${GROUPS[k].c}" data-w="${pct[k]}"></i></div></div>`).join('');
-  setTimeout(()=>document.querySelectorAll('#w-bars i').forEach(i=>i.style.width=i.dataset.w+'%'),150);
-  $('w-sub').innerHTML=g.s.map(s=>`<button class="chip k" data-sn="${esc(s)}">📗 ${L(s)}</button>`).join('');
-  $('w-car').innerHTML=g.car.map(s=>`<span class="chip" style="background:#fff4e0;color:#a06b00">${L(s)}</span>`).join('');
-  $('w-ai').textContent=localAnalysis(me,top,sec,pct,trt);drawSug(top,sec);drawRev()}
+  const {top,sec,pct,rank,trt}=RES,p2=me.type==='plus2',DB=p2?FIELDS:GROUPS,g=DB[top],fi=feasInfo(top,pct);
+  $('w-name').textContent=p2?G(top,'n'):G(top,'n')+' Group';
+  $('w-pct').textContent='Match: '+pct[top]+'%'+(p2?' · '+PATHL[g.path]+' pathway':'');
+  $('w-desc').textContent=G(top,'d');
+  $('w-barh').textContent=p2?'Compatibility with each field':'Compatibility with each group';
+  $('w-bars').innerHTML=rank.map(k=>`<div class="sr"><div class="t"><span>${G(k,'n')}${k===top?' ⭐':''}</span><span style="color:${DB[k].c}">${pct[k]}%</span></div><div class="b"><i style="background:${DB[k].c}" data-w="${pct[k]}"></i></div></div>`).join('');
+  const pw=$('w-path');pw.style.display=p2?'':'none';
+  if(p2)pw.innerHTML='<h3>Which pathway suits you?</h3><p class="hint" style="margin:4px 0 8px">Your field scores added up by pathway.</p>'+Object.keys(PATHK).map(p=>{const v=PATHK[p].reduce((s,k)=>s+pct[k],0);return `<div class="sr"><div class="t"><span>${PATHL[p]}${p===g.path?' ⭐':''}</span><span>${v}%</span></div><div class="b"><i style="background:var(--green)" data-w="${v}"></i></div></div>`}).join('');
+  setTimeout(()=>document.querySelectorAll('#w-bars i,#w-path i').forEach(i=>i.style.width=i.dataset.w+'%'),150);
+  const el=$('w-elig');el.style.display='none';
+  if(p2&&me.stream){
+    const sn=(STREAMS.find(s=>s[0]===me.stream)||[0,''])[1];
+    if(fi.bad){el.style.display='';el.innerHTML=`<h3>⚠️ Check your Plus Two stream</h3><p style="margin-top:8px;line-height:1.7;font-size:.92rem">Your strongest interest is <b>${esc(g.n.replace(/^\S+\s/,''))}</b>, but ${esc(g.need.charAt(0).toLowerCase()+g.need.slice(1))} You studied <b>${esc(sn)}</b>, so you may not be eligible for the main courses in this field.</p>${fi.alt.length?`<p style="margin-top:8px;font-size:.92rem"><b>Closest options open to you:</b> ${fi.alt.map(k=>`${esc(FIELDS[k].n)} (${pct[k]}%)`).join(' and ')}. Suggestions below use ${esc(FIELDS[fi.eff].n.replace(/^\S+\s/,''))}.</p>`:''}`}
+    else{el.style.display='';el.innerHTML=`<h3>✅ Your Plus Two stream fits</h3><p style="margin-top:8px;line-height:1.7;font-size:.92rem">${esc(sn)}. ${esc(g.need)}</p>`}}
+  const sf=fi.eff===top?g:FIELDS[fi.eff];
+  $('w-subh').textContent=p2?'Courses to consider':"Subjects you'll study";
+  if(p2)$('w-sub').innerHTML=sf.courses.map(c=>{const h=findSubj(c.n);return `<div class="crs ${h?'has':''}" data-sn="${esc(c.n)}"><b>${esc(c.n)}</b><small>⏱ ${esc(c.dur)}<br>📝 ${esc(c.via)}</small></div>`}).join('');
+  else $('w-sub').innerHTML=g.s.map(s=>`<button class="chip k" data-sn="${esc(s)}">📗 ${L(s)}</button>`).join('');
+  $('w-car').innerHTML=sf.car.map(s=>chipX(s)).join('');
+  $('w-p2x').innerHTML=p2?`<h3 style="margin-top:16px">Industries you can work in</h3><div>${sf.ind.map(s=>`<span class="chip" style="background:#e8f0fe;color:#1a4fa0">${esc(s)}</span>`).join('')}</div><h3 style="margin-top:16px">Entrance exams to prepare for</h3><div>${sf.exams.map(chipX).join('')}</div><p class="hint" style="margin-top:12px">Admission rules, exams and dates change every year. Please check the official websites (CEE Kerala, NTA, LBS Centre or the university) before applying. Tap a course for details.</p>`:'';
+  $('w-ai').textContent=localAnalysis(me,top,sec,pct,trt);drawSug(fi.eff,sec);drawRev()}
 function localAnalysis(m,top,sec,pct,tr){
+  const nm=x=>x.n.replace(/^\S+\s/,''),first=m.name.split(' ')[0];
+  if(m.type==='plus2'){
+    const F=FIELDS[top],F2=FIELDS[sec],gap=pct[top]-pct[sec];
+    let t=`${first}, your answers lean most strongly towards ${nm(F)} (${pct[top]}%), a ${F.path.toLowerCase()} pathway.`;
+    t+=gap<=6?`\nYour second choice, ${nm(F2)} (${pct[sec]}%), is very close, so compare both before deciding.`:`\n${nm(F2)} (${pct[sec]}%) is your next best field, ${gap} points behind.`;
+    t+=`\nCourses to look at first: ${F.courses.slice(0,3).map(c=>c.n).join('; ')}.`;
+    t+=`\nPlus Two subjects: ${F.need}`;
+    return t+'\nThis is guidance based on your interests, not a final decision. Entrance exams and seat rules change every year, so check the official websites and also consider your marks and your family\'s advice.'}
   const g=GROUPS[top],g2=GROUPS[sec],gap=pct[top]-pct[sec];
   const tt=Object.entries(tr).sort((a,b)=>b[1]-a[1]).slice(0,2).map(e=>TRAIT[e[0]]||e[0]);
-  let t=`${m.name.split(' ')[0]}, your answers lean most strongly towards the ${g.n.replace(/^\S+\s/,'')} group (${pct[top]}%).`;
+  let t=`${first}, your answers lean most strongly towards the ${nm(g)} group (${pct[top]}%).`;
   if(tt.length)t+=`\nYour strongest tendencies are ${tt.join(' and ')}, which fit the way this group is taught.`;
-  t+=gap<=8?`\nYour second choice, ${g2.n.replace(/^\S+\s/,'')} (${pct[sec]}%), is very close, so you have a mixed profile. Compare both groups, check the subjects, and talk to a teacher or counsellor before deciding.`:`\nThere is a clear gap of ${gap} points over ${g2.n.replace(/^\S+\s/,'')} (${pct[sec]}%), so this is a confident match.`;
-  t+=m.type==='plus2'?`\nCareer directions to explore: ${g.car.slice(0,3).join(', ')}.`:`\nSubjects to expect: ${g.s.slice(0,4).join(', ')}.`;
-  return t+'\nThis is guidance based on your interests, not a final decision. Also consider your marks and your family\'s advice.';
-}
+  t+=gap<=8?`\nYour second choice, ${nm(g2)} (${pct[sec]}%), is very close, so you have a mixed profile. Compare both groups, check the subjects, and talk to a teacher or counsellor before deciding.`:`\nThere is a clear gap of ${gap} points over ${nm(g2)} (${pct[sec]}%), so this is a confident match.`;
+  t+=`\nSubjects to expect: ${g.s.slice(0,4).join(', ')}.`;
+  return t+'\nThis is guidance based on your interests, not a final decision. Also consider your marks and your family\'s advice.'}
 
 /* ---- result page: suggested schools / institutes ---- */
 const GCOURSE={
- science:{cats:['Engineering','Medical / MBBS','Nursing','Paramedical','Pharmacy','Agriculture'],kw:['b.tech','mbbs','bds','nursing','pharm','b.sc','agri','physio','mlt','biotech']},
- commerce:{cats:['Arts & Science'],kw:['b.com','bba','commerce','m.com','accounting','finance','management','bbm','taxation']},
- humanities:{cats:['Arts & Science','Law','Teacher Training'],kw:['b.a','llb','law','b.ed','journalism','psychology','social work','bsw','english','history','economics','political']},
- cs:{cats:['Engineering','Arts & Science','Polytechnic'],kw:['computer','bca','cse','b.tech','information technology','data','artificial','cyber','software','mca']},
- technical:{cats:['Polytechnic','ITI','Engineering'],kw:['diploma','iti','mechanical','electrical','civil','automobile','electronics','trade','b.tech']}};
+ medical:{cats:['Medical / MBBS','Nursing','Paramedical','Pharmacy'],kw:['mbbs','bds','bams','bhms','nursing','pharm','physio','mlt','optometry','paramedical','veterinary']},
+ engineering:{cats:['Engineering','Polytechnic'],kw:['b.tech','engineering','civil','mechanical','electrical','electronics','aerospace','automobile']},
+ computing:{cats:['Engineering'],kw:['computer','bca','cse','information technology','data','artificial','cyber','software','mca']},
+ pure_sci:{cats:['Agriculture'],kw:['b.sc','physics','chemistry','mathematics','biology','agri','forestry','fisheries','statistics','biotech','environment']},
+ business:{cats:[],kw:['b.com','bba','commerce','management','finance','accounting','bbm','hotel','economics']},
+ law:{cats:['Law'],kw:['llb','law']},
+ arts:{cats:['Teacher Training'],kw:['b.a','b.ed','journalism','psychology','social work','english','history','political','sociology','mass communication']},
+ creative:{cats:['Design & Architecture'],kw:['b.arch','b.des','design','architecture','animation','fashion','fine arts','bfa','multimedia']}};
 function locScore(o,m){
   const p=sk(m.place);let s=0;
   if(sk(o.district)===sk(m.district))s+=2;
@@ -375,8 +531,8 @@ function locScore(o,m){
   return s}
 function relScore(o,g,sec){
   if(o.kind==='school'){const gs=(o.groups||[]).map(normG);return gs.includes(g)?3:gs.includes(sec)?1:0}
-  const c=GCOURSE[g]||{cats:[],kw:[]},txt=((o.groups||[]).join(' ')+' '+o.name).toLowerCase();
-  return (c.cats.includes(o.cat)?2:0)+Math.min(2,c.kw.filter(k=>txt.includes(k)).length)}
+  const c=GCOURSE[g]||{cats:[],kw:[]},txt=((o.groups||[]).join(' ')+' '+o.name).toLowerCase(),hits=c.kw.filter(k=>txt.includes(k)).length;
+  return (c.cats.includes(o.cat)?2:0)+Math.min(2,hits)+(o.cat==='Arts & Science'&&hits?1:0)}
 function drawSug(top,sec){
   const box=$('w-sug');if(!box||!me)return;const sch=me.type!=='plus2',kd=sch?'school':'institute';
   const btn=$('w-find');if(btn){btn.textContent=sch?'🏫 Find schools offering this group':'🎓 Find institutes for this course';btn.onclick=sch?goSchools:()=>go('institutes')}
@@ -408,7 +564,7 @@ function drawTesti(){
   const all=REV.filter(r=>!r.hidden);
   const sm=$('testi-sum');
   if(sm)sm.textContent=all.length?`⭐ ${(all.reduce((s,r)=>s+r.rating,0)/all.length).toFixed(1)} average from ${all.length} student review${all.length>1?'s':''}`:'Finished the test? Share your experience on your result page and it will appear here.';
-  g.innerHTML=[...live,...STATIC_TESTI].map(r=>`<div class="card">${r.rating?`<div class="stars">${STARS(r.rating)}</div>`:''}<p class="rvtxt">"${esc(r.text).replace(/\n/g,'<br>')}"</p><br><b>${esc(r.name)}</b>${r.place?' · '+esc(r.place):''}${r.top&&GROUPS[r.top]?`<br><span class="chip" style="margin-top:8px">Matched: ${GROUPS[r.top].n}</span>`:''}</div>`).join('')}
+  g.innerHTML=[...live,...STATIC_TESTI].map(r=>`<div class="card">${r.rating?`<div class="stars">${STARS(r.rating)}</div>`:''}<p class="rvtxt">"${esc(r.text).replace(/\n/g,'<br>')}"</p><br><b>${esc(r.name)}</b>${r.place?' · '+esc(r.place):''}${r.top&&G(r.top,'n')?`<br><span class="chip" style="margin-top:8px">Matched: ${G(r.top,'n')}</span>`:''}</div>`).join('')}
 function setRate(n){RVR=n;document.querySelectorAll('#rv-stars button').forEach((b,i)=>b.classList.toggle('on',i<n))}
 function drawRev(){
   const box=$('w-rev');if(!box)return;const ex=REV.find(r=>r.tid===LASTID);if(ex)RVR=ex.rating;
@@ -473,14 +629,7 @@ $('a-tabs').onclick=e=>{if(e.target.dataset.t){EDIT_I=null;EDIT_S=null;PENDF=[];
 function adminTab(t){
   curTab=t;document.querySelectorAll('#a-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   const b=$('a-body');
-  if(t==='q')b.innerHTML=`<div class="card"><h3>Add questions (paste or upload)</h3>
-   <div class="row"><div><label>Use for</label><select id="q-for"><option value="sslc">SSLC test</option><option value="plus2">Plus Two test</option><option value="both">Both tests</option></select></div><div><label>Language of pasted rows</label><select id="q-lang"><option value="en">English only</option><option value="ml">Malayalam only</option><option value="both">English + Malayalam</option></select></div><div><label>Category</label><select id="q-cat"><option value="Daily Routine">Daily Routine</option><option value="Interest">Interest</option><option value="Behaviour">Behaviour</option><option value="Personality">Personality</option></select></div><div><label>Upload .xlsx / .csv</label><input type="file" id="q-file" accept=".xlsx,.xls,.csv,.txt" onchange="fileIn(this,'q')"></div></div>
-   <label>Paste rows (from Excel / Google Sheets, tab or comma separated)</label><textarea id="q-paste" placeholder="question, option1, trait1, group1, option2, trait2, group2, option3, trait3, group3, ..."></textarea>
-   <div class="hint"><b>English only / Malayalam only:</b> question, then repeating option, trait, group (2 to 5 options, same as your xlsx).<br><b>English + Malayalam:</b> question_EN, question_ML, then repeating option_EN, option_ML, trait, group. Students on a language see that language; if a Malayalam text is missing they see English.<br> Groups: science, commerce, humanities, cs, technical (vocational = technical). Trait is optional (logic, business, social, tech, practical).</div>
-   <button class="btn g s" style="margin-top:12px" onclick="importQ()">Import questions</button> <span class="msg" id="q-msg"></span></div>
-   <div class="card" style="margin-top:16px"><h3>Add one question</h3><label>Question (English)</label><input id="o-q"><label>Question (Malayalam)</label><input id="o-qm">${[0,1,2,3,4].map(i=>`<div class="row"><div><label>Option ${'ABCDE'[i]} (English)</label><input id="o-t${i}"></div><div><label>Option ${'ABCDE'[i]} (Malayalam)</label><input id="o-m${i}"></div><div><label>Group</label><select id="o-g${i}"><option value="">—</option>${GKEYS.map(g=>`<option value="${g}">${g}</option>`).join('')}</select></div></div>`).join('')}<button class="btn g s" style="margin-top:12px" onclick="addOneQ()">Add question</button></div>
-   <div style="display:flex;justify-content:space-between;align-items:center;margin:20px 0 8px"><h3>Question bank (${QS.length}) — SSLC: ${QS.filter(q=>q.t!=='plus2').length} · Plus Two: ${QS.filter(q=>q.t!=='sslc').length}</h3><span><button class="btn s r" onclick="if(confirm('Delete ALL questions?')){QS=[];sv('pf_q',QS);adminTab('q')}">Delete all</button> <button class="btn s g" onclick="if(confirm('Restore the original ${DEFAULT_Q.length} questions?')){QS=DEFAULT_Q;sv('pf_q',QS);adminTab('q')}">Restore defaults</button></span></div>
-   <div class="sc"><table><tr><th>#</th><th>For</th><th>Question</th><th>Options → group</th><th></th></tr>${QS.map((q,i)=>`<tr><td>${i+1}</td><td>${q.t}</td><td>${esc(q.q)}${q.m&&q.m!==q.q?'<br><small>'+esc(q.m)+'</small>':''}</td><td>${q.o.map(o=>esc(o.t)+(o.m&&o.m!==o.t?' / '+esc(o.m):'')+' → <b>'+esc(o.g)+'</b>').join('<br>')}</td><td><button class="btn s r" onclick="delQ(${i})">✕</button></td></tr>`).join('')}</table></div>`;
+  if(t==='q')b.innerHTML=qAdmin();
   else if(t==='sc'||t==='in'){const s=t==='sc',kd=s?'school':'institute',list=ORG.filter(o=>o.kind===kd);
    b.innerHTML=`<div class="card"><h3>Add ${kd}</h3><div class="row">
    <div><label>Name *</label><input id="a-name"></div><input id="a-nm" type="hidden"><div><label>${s?'Type':'Category'}</label><select id="a-cat">${(s?SCH_CATS:INST_CATS).map(c=>`<option value="${c}">${c}</option>`).join('')}</select></div>
@@ -498,6 +647,7 @@ function adminTab(t){
   else if(t==='st')b.innerHTML=`<div style="display:flex;justify-content:space-between;margin-bottom:10px"><h3>Students (${STU.length})</h3><span><button class="btn s g" onclick="exportStu()">Download CSV</button> <button class="btn s r" onclick="if(confirm('Delete all student records?')){STU=[];sv('pf_stu',STU);adminTab('st')}">Delete all</button></span></div><div class="hint" style="margin-bottom:10px">Showing results stored in this browser. Set WEBHOOK_URL in the code to collect results from all students in one place.</div><div class="sc"><table><tr><th>Date</th><th>Name</th><th>Mobile</th><th>Place</th><th>District</th><th>Test</th><th>Top group</th><th>Scores %</th></tr>${[...STU].reverse().map(s=>`<tr><td>${s.date.slice(0,10)}</td><td>${esc(s.name)}</td><td>${esc(s.mobile)}</td><td>${esc(s.place)}</td><td>${esc(s.district)}</td><td>${s.type}</td><td><b>${GROUPS[s.top]?.n||s.top}</b></td><td>${GKEYS.map(k=>k.slice(0,3)+' '+s.pct[k]).join(' · ')}</td></tr>`).join('')}</table></div>`;
   if(t==='in'){drawPV();if(EDIT_I)prefillEdit()}
   if(t==='sb')prefillSubj();
+  if(t==='q')qInit();
 }
 function addGRow(){const d=document.createElement('div');d.className='grow row';d.style.alignItems='end';d.style.background='#f3faf6';d.innerHTML=`<div><label>New group name</label><input class="gn" placeholder="e.g. Music, Sports Science"></div><div style="grid-column:span 2"><label>Subject combination</label><input class="gcc" placeholder="e.g. Music, English, Malayalam, History"></div><div><button type="button" class="btn s r" onclick="this.closest('.grow').remove()">✕</button></div>`;$('a-grows').appendChild(d)}
 function collectCombos(){
@@ -523,20 +673,13 @@ function importQ(){
   rows.forEach((r,i)=>{
     if(i===0&&/^question/i.test(r[0]))return;
     const o=[],st=lg==='both'?2:1,sz=lg==='both'?4:3;
-    for(let j=st;j<r.length;j+=sz){if(!r[j])continue;const g=normG(r[j+sz-1]);
+    for(let j=st;j<r.length;j+=sz){if(!r[j])continue;const g=tp==='plus2'?normF(r[j+sz-1]):normG(r[j+sz-1]);
       o.push(lg==='both'?{t:r[j],m:r[j+1]||'',r:(r[j+2]||'').toLowerCase(),g}:{t:r[j],m:lg==='ml'?r[j]:'',r:(r[j+1]||'').toLowerCase(),g})}
-    if(!r[0]||o.length<2||o.some(x=>!GKEYS.includes(x.g)))return bad++;
+    if(!r[0]||o.length<2||o.some(x=>!(tp==='plus2'?FKEYS:GKEYS).includes(x.g)))return bad++;
     QS.push({t:tp,c:cat,q:r[0],m:lg==='both'?(r[1]||''):lg==='ml'?r[0]:'',o});ok++});
   sv('pf_q',QS);adminTab('q');$('q-msg').textContent=`Imported ${ok}${bad?`, skipped ${bad} invalid row(s) (check column order and group names)`:''}`;
 }
-function addOneQ(){
-  const v=id=>$(id).value.trim();
-  const o=[0,1,2,3,4].map(i=>({t:v('o-t'+i)||v('o-m'+i),m:v('o-m'+i),g:$('o-g'+i).value,r:''})).filter(x=>x.t);
-  const q=v('o-q')||v('o-qm');
-  if(!q||o.length<2||o.some(x=>!x.g))return alert('Enter a question (English and/or Malayalam) and at least 2 options, each with a group.');
-  QS.push({t:$('q-for').value,c:$('q-cat').value,q,m:v('o-qm'),o});sv('pf_q',QS);adminTab('q');
-}
-function delQ(i){QS.splice(i,1);sv('pf_q',QS);adminTab('q')}
+function delQ(i){if(!confirm('Delete this question?'))return;QS.splice(i,1);sv('pf_q',QS);adminTab('q')}
 function mkOrg(kd,f){return {id:Date.now()+Math.random(),kind:kd,name:f.name,nm:f.nm||'',combos:f.combos||[],cat:f.cat,groups:f.groups,district:f.district,bt:f.bt||'',body:f.body||'',area:f.area||'',pin:f.pin||'',medium:f.medium||'',phone:f.phone||'',web:f.web||'',wa:f.wa||'',about:f.about||'',logo:f.logo||'',banner:f.banner||'',posters:f.posters||[]}}
 function addOrg(kd){
   const s=kd==='school',v=id=>$(id).value.trim();
@@ -561,7 +704,148 @@ function delOrg(id,t){ORG=ORG.filter(o=>o.id!==id);sv('pf_org',ORG);adminTab(t);
 function resetFinders(){['s','i'].forEach(k=>delete $(k+'-box').dataset.ok)}
 function dl(name,txt,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click()}
 function exportJSON(kd){dl(kd+'s.json',JSON.stringify(ORG.filter(o=>o.kind===kd),null,1),'application/json')}
-function exportStu(){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';dl('students.csv',['date,name,mobile,email,place,district,school,test,top_group,'+GKEYS.join(',')].concat(STU.map(s=>[s.date,s.name,s.mobile,s.email,s.place,s.district,s.school,s.type,s.top,...GKEYS.map(k=>s.pct[k])].map(q).join(','))).join('\n'),'text/csv')}
+function exportStu(){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';dl('students.csv',['date,name,mobile,email,place,district,school,test,top_group,'+'stream,'+[...GKEYS,...FKEYS].join(',')].concat(STU.map(s=>[s.date,s.name,s.mobile,s.email,s.place,s.district,s.school,s.type,s.top,s.stream||'',...[...GKEYS,...FKEYS].map(k=>s.pct[k])].map(q).join(','))).join('\n'),'text/csv')}
+
+
+/* ---- admin: question bank (Word / PDF upload, edit, delete) ---- */
+let QF='all',QSEARCH='',EDIT_Q=null,QPEND={qs:[],errs:[]};
+const MAMMOTH_URL='https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js',PDFJS_URL='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',PDFW_URL='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+const loadScript=u=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;s.onload=res;s.onerror=()=>rej(new Error('Could not load a helper library. Please check your internet connection.'));document.head.appendChild(s)});
+async function ensureMammoth(){if(!window.mammoth)await loadScript(MAMMOTH_URL)}
+async function ensurePdf(){if(!window.pdfjsLib)await loadScript(PDFJS_URL);if(!pdfjsLib.GlobalWorkerOptions.workerSrc){const code=await (await fetch(PDFW_URL)).text();pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob([code],{type:'text/javascript'}))}}
+function htmlToLines(html){
+  const d=new DOMParser().parseFromString(html,'text/html'),out=[],tagged=t=>/\[[^\]]+\]\s*$/.test(t);
+  const own=li=>{const c=li.cloneNode(true);c.querySelectorAll('ol,ul').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+  function walkList(ol,depth){
+    const items=[...ol.children].filter(x=>x.tagName==='LI'),opts=depth>0||(items.length&&items.every(li=>tagged(own(li))));
+    items.forEach((li,i)=>{out.push((opts?String.fromCharCode(65+i)+') ':(i+1)+'. ')+own(li));li.querySelectorAll(':scope > ol, :scope > ul').forEach(s=>walkList(s,depth+1))})}
+  [...d.body.children].forEach(n=>{if(n.tagName==='OL'||n.tagName==='UL')walkList(n,0);else if(n.tagName==='TABLE'){n.querySelectorAll('tr').forEach(r=>out.push([...r.children].map(c=>c.textContent.trim()).join(' ')))}else{const t=n.textContent.replace(/\s+/g,' ').trim();if(t)out.push(t)}});
+  return out.join('\n')}
+async function docxToText(buf){await ensureMammoth();const r=await mammoth.convertToHtml({arrayBuffer:buf});return htmlToLines(r.value)}
+async function pdfToText(buf){
+  await ensurePdf();const pdf=await pdfjsLib.getDocument({data:buf}).promise,out=[];
+  for(let p=1;p<=pdf.numPages;p++){
+    const tc=await (await pdf.getPage(p)).getTextContent(),rows=[];
+    tc.items.forEach(it=>{if(!it.str||!it.str.trim())return;const y=it.transform[5];let r=rows.find(r=>Math.abs(r.y-y)<=3);if(!r){r={y,items:[]};rows.push(r)}r.items.push({x:it.transform[4],w:it.width||0,s:it.str})});
+    rows.sort((a,b)=>b.y-a.y).forEach(r=>{r.items.sort((a,b)=>a.x-b.x);let s='',px=null;r.items.forEach(i=>{if(px!==null&&i.x-px>1.5&&!/\s$/.test(s))s+=' ';s+=i.s;px=i.x+i.w});out.push(s.replace(/\s+/g,' ').trim())})}
+  return out.join('\n')}
+const typeOf=s=>{s=String(s||'').toLowerCase();return s.includes('sslc')||/\b(10th|tenth|plus one|\+1)\b/.test(s)?'sslc':(/plus\s*two|plus2|\+2|\bhse\b|12th|career/.test(s)?'plus2':'')};
+function parseQDoc(text,defT,defC){
+  const lines=String(text||'').replace(/\r/g,'').split('\n').map(l=>l.replace(/[\u00a0\u2022\u25cf\u25aa]/g,' ').replace(/\s+/g,' ').trim());
+  let type=defT,cat=defC,cur=null;const qs=[],errs=[];
+  const qRe=/^(?:q(?:uestion)?\.?\s*)?(\d{1,3})\s*[.):\-]\s*(.+)$/i,oRe=/^\(?([A-Ea-e])\s*[.):]\s*(.+)$/,tRe=/^(?:test|for|type)\s*[:=\-]\s*(.+)$/i,cRe=/^category\s*[:=\-]\s*(.+)$/i;
+  const mkOpt=(l,src)=>{const tg=src.match(/\[([^\]]*)\]\s*$/),o={l,src};if(tg){const p=tg[1].split('|');o.raw=p[0].trim();o.r=(p[1]||'').trim().toLowerCase();o.t=src.slice(0,tg.index).trim()}else{o.raw='';o.r='';o.t=src.trim()}if(o.r&&!TRAIT[o.r])o.r='';return o};
+  const done=()=>{if(!cur)return;const q=cur;cur=null;const keys=q.type==='plus2'?FKEYS:GKEYS;
+    if(q.o.length<2)return errs.push({n:q.n,msg:'needs at least 2 options'});
+    if(q.o.length>5)return errs.push({n:q.n,msg:'has more than 5 options'});
+    for(const o of q.o){if(!o.t)return errs.push({n:q.n,msg:`option ${o.l} is empty`});if(!o.raw)return errs.push({n:q.n,msg:`option ${o.l} has no [Group] at the end`});
+      o.g=q.type==='plus2'?normF(o.raw):normGrp(o.raw);
+      if(!keys.includes(o.g))return errs.push({n:q.n,msg:`option ${o.l}: "${o.raw}" is not a valid ${q.type==='plus2'?'Plus Two field':'SSLC group'}`})}
+    qs.push({n:q.n,t:q.type,c:q.cat,q:q.q.trim(),m:'',o:q.o.map(o=>({t:o.t,m:'',r:o.r,g:o.g}))})};
+  for(const l of lines){
+    if(!l)continue;let m;
+    if((m=l.match(tRe))&&typeOf(m[1])){done();type=typeOf(m[1]);continue}
+    if((m=l.match(cRe))){done();cat=m[1].trim()||cat;continue}
+    if(cur&&(m=l.match(oRe))){cur.o.push(mkOpt(m[1].toUpperCase(),m[2]));continue}
+    if((m=l.match(qRe))){done();cur={n:+m[1],q:m[2],o:[],type,cat};continue}
+    if(cur){if(cur.o.length){const o=cur.o[cur.o.length-1],n=mkOpt(o.l,o.src+' '+l);cur.o[cur.o.length-1]=n}else cur.q+=' '+l}}
+  done();return {qs,errs}}
+const QSAMPLE={
+ sslc:`TEST: SSLC
+CATEGORY: Daily Routine
+
+1. When you have free time at home, what do you enjoy the most?
+A) Reading about science or doing experiments [Science]
+B) Keeping accounts or planning a small business [Commerce]
+C) Reading stories, history or talking about people [Humanities]
+D) Playing with apps, games or computers [CS]
+E) Fixing things or building something with tools [Technical]
+
+2. Which school activity do you like the most?
+A) Science lab practicals [Science | logic]
+B) Quiz or business club [Commerce | business]
+C) Debate, drama or social service [Humanities | social]
+D) Computer lab [CS | tech]
+E) Workshop or craft [Technical | practical]
+`,
+ plus2:`TEST: PLUS TWO
+CATEGORY: Interest
+
+1. On a free weekend, which activity sounds the most exciting?
+A) Volunteering at a health camp or learning first aid [Medical]
+B) Building a model or taking apart a gadget [Engineering]
+C) Building a small app, website or game [Computing]
+D) Doing a science experiment [Science]
+E) Planning a small business [Business]
+
+2. Which news story would you read first?
+A) A landmark court judgement [Law]
+B) An interview about education or culture [Arts]
+C) A new building or fashion design [Design]
+D) A new scientific discovery [Science]
+E) Stock market news [Business]
+`};
+const QHELP=`<b>Format:</b> number each question, letter each option (A to E, 2 to 5 options) and write the group in <b>[square brackets]</b> at the end of every option. Optional header lines: <b>TEST: SSLC</b> or <b>TEST: PLUS TWO</b>, and <b>CATEGORY: …</b>. In Word you may type the numbers and letters yourself or use Word's automatic numbering.<br><b>SSLC groups:</b> Science, Commerce, Humanities, CS, Technical.<br><b>Plus Two fields:</b> Medical, Engineering, Computing, Science, Business, Law, Arts, Design. Optional trait after a bar, for example [Science | logic].`;
+const qKeysOf=tp=>tp==='plus2'?FKEYS:GKEYS,qDB=tp=>tp==='plus2'?FIELDS:GROUPS;
+const qCount=tp=>QS.filter(q=>tp==='plus2'?q.t==='plus2':q.t!=='plus2').length;
+function qTable(){
+  const rows=QS.map((q,i)=>({q,i})).filter(({q})=>(QF==='all'||(QF==='plus2'?q.t==='plus2':q.t!=='plus2'))&&(!QSEARCH||(q.q+' '+q.o.map(o=>o.t).join(' ')).toLowerCase().includes(QSEARCH.toLowerCase())));
+  const tp=q=>q.t==='plus2'?'plus2':'sslc';
+  return `<table><tr><th>#</th><th>For</th><th>Question</th><th>Options → ${'group / field'}</th><th></th></tr>${rows.map(({q,i})=>`<tr><td>${i+1}</td><td>${q.t==='plus2'?'Plus Two':'SSLC'}</td><td>${esc(q.q||q.m)}</td><td>${q.o.map(o=>esc(o.t||o.m)+' → <b>'+esc(((qDB(tp(q))[tp(q)==='plus2'?o.g:normG(o.g)])||{n:o.g}).n.replace(/^\S+\s/,''))+'</b>').join('<br>')}</td><td style="white-space:nowrap"><button class="btn s g" onclick="editQ(${i})">✎</button> <button class="btn s r" onclick="delQ(${i})">✕</button></td></tr>`).join('')||'<tr><td colspan="5">No questions match.</td></tr>'}</table>`}
+function qAdmin(){
+  const cats=['Daily Routine','Interest','Behaviour','Personality','Work Style'];
+  return `<div class="card"><h3>📄 Add questions from a Word or PDF file</h3>
+  <div class="row"><div><label>Questions are for</label><select id="qd-for"><option value="sslc">SSLC test (Plus One group finder)</option><option value="plus2">Plus Two test (career finder)</option></select></div><div><label>Default category</label><select id="qd-cat">${cats.map(c=>`<option>${c}</option>`).join('')}</select></div><div><label>Upload .docx or .pdf</label><input type="file" id="qd-file" accept=".docx,.pdf,.txt" onchange="qdFile(this)"></div></div>
+  <label>Or paste the questions here (the text from a file also appears here, so you can correct it)</label><textarea id="qd-text" style="min-height:150px;font-family:inherit;font-size:.88rem" placeholder="1. Question text&#10;A) Option [Group]&#10;B) Option [Group]"></textarea>
+  <div class="hint">${QHELP}</div>
+  <div style="margin-top:12px"><button class="btn g s" onclick="qdParse()">Read questions</button> <button class="btn s" style="background:#e6f5ee" onclick="dl('sample-sslc-questions.txt',QSAMPLE.sslc,'text/plain')">⬇ Sample (SSLC)</button> <button class="btn s" style="background:#e6f5ee" onclick="dl('sample-plus-two-questions.txt',QSAMPLE.plus2,'text/plain')">⬇ Sample (Plus Two)</button> <span class="msg" id="qd-msg"></span></div>
+  <div id="qd-prev"></div></div>
+  <div class="card" id="q-form" style="margin-top:16px"><h3 id="q-form-h">Add one question</h3>
+  <div class="row"><div><label>For</label><select id="o-for" onchange="fillQG()"><option value="sslc">SSLC test</option><option value="plus2">Plus Two test</option></select></div><div><label>Category</label><select id="o-cat">${cats.map(c=>`<option>${c}</option>`).join('')}</select></div></div>
+  <label>Question</label><input id="o-q">${[0,1,2,3,4].map(i=>`<div class="row"><div style="grid-column:span 2"><label>Option ${'ABCDE'[i]}</label><input id="o-t${i}"></div><div><label>Group / field</label><select id="o-g${i}"></select></div></div>`).join('')}
+  <button class="btn g s" style="margin-top:12px" id="q-save" onclick="saveQ()">Add question</button> <button class="btn s hid" id="q-cancel" style="margin-top:12px;background:#e6f5ee" onclick="cancelQ()">Cancel</button></div>
+  <details class="card" style="margin-top:16px"><summary style="cursor:pointer;font-weight:700">Advanced: import from a spreadsheet (Excel / CSV / paste)</summary>
+   <div class="row" style="margin-top:10px"><div><label>Use for</label><select id="q-for"><option value="sslc">SSLC test</option><option value="plus2">Plus Two test</option></select></div><input type="hidden" id="q-lang" value="en"><div><label>Category</label><select id="q-cat">${cats.map(c=>`<option>${c}</option>`).join('')}</select></div><div><label>Upload .xlsx / .csv</label><input type="file" id="q-file" accept=".xlsx,.xls,.csv,.txt" onchange="fileIn(this,'q')"></div></div>
+   <label>Paste rows (tab or comma separated)</label><textarea id="q-paste" placeholder="question, option1, trait1, group1, option2, trait2, group2, ..."></textarea>
+   <div class="hint">Each row: question, then repeating option, trait (optional), group (2 to 5 options). SSLC groups: science, commerce, humanities, cs, technical. Plus Two fields: medical, engineering, computing, science, business, law, arts, design.</div>
+   <button class="btn g s" style="margin-top:12px" onclick="importQ()">Import questions</button> <span class="msg" id="q-msg"></span></details>
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:20px 0 8px"><h3>Question bank (${QS.length}) · SSLC: ${qCount('sslc')} · Plus Two: ${qCount('plus2')}</h3><span><button class="btn s r" onclick="if(confirm('Delete ALL questions?')){QS=[];sv('pf_q',QS);adminTab('q')}">Delete all</button> <button class="btn s g" onclick="if(confirm('Restore the original questions? Your own questions will be removed.')){QS=[...DEFAULT_Q,...DEFAULT_PLUS2];sv('pf_q',QS);adminTab('q')}">Restore defaults</button></span></div>
+  <div class="row"><div><label>Show</label><select id="qf" onchange="QF=this.value;$('q-table').innerHTML=qTable()"><option value="all">All questions</option><option value="sslc">SSLC only</option><option value="plus2">Plus Two only</option></select></div><div><label>Search</label><input id="qs" placeholder="Search question or option text" oninput="QSEARCH=this.value;$('q-table').innerHTML=qTable()"></div></div>
+  <div class="sc" id="q-table">${qTable()}</div>`}
+function qInit(){$('qf').value=QF;$('qs').value=QSEARCH;fillQG();if(EDIT_Q!==null)loadQEdit()}
+function fillQG(keep){const tp=$('o-for').value,ks=qKeysOf(tp),db=qDB(tp);[0,1,2,3,4].forEach(i=>{const s=$('o-g'+i),v=s.value;s.innerHTML='<option value="">—</option>'+ks.map(k=>`<option value="${k}">${db[k].n}</option>`).join('');if(ks.includes(v))s.value=v})}
+async function qdFile(el){
+  const f=el.files[0],m=$('qd-msg');if(!f)return;m.textContent='Reading '+f.name+'…';
+  try{const buf=/\.txt$/i.test(f.name)?null:await readAs(f,'buf');let t;
+    if(/\.docx$/i.test(f.name))t=await docxToText(buf);else if(/\.pdf$/i.test(f.name))t=await pdfToText(buf);else if(/\.txt$/i.test(f.name))t=await readAs(f,'text');else throw new Error('Please upload a .docx, .pdf or .txt file (older .doc files: save as .docx first).');
+    $('qd-text').value=t;m.textContent='';qdParse()}
+  catch(e){m.textContent='⚠ '+(e.message||'Could not read the file')}
+  el.value=''}
+function qdParse(){
+  const tp=$('qd-for').value,res=QPEND=parseQDoc($('qd-text').value,tp,$('qd-cat').value),box=$('qd-prev'),db=t=>qDB(t);
+  if(!res.qs.length&&!res.errs.length){box.innerHTML=`<p class="hint" style="margin-top:12px;color:#c0392b">No questions found. Check that each question starts with a number (1.) and each option with a letter (A)) and ends with [Group].</p>`;return}
+  box.innerHTML=`<h4 style="margin:16px 0 6px">${res.qs.length} valid question(s)${res.errs.length?` · <span style="color:#c0392b">${res.errs.length} with problems (not added)</span>`:''}</h4>
+  ${res.errs.length?`<div class="hint" style="color:#c0392b;line-height:1.7">${res.errs.map(e=>`Question ${e.n}: ${esc(e.msg)}`).join('<br>')}</div>`:''}
+  ${res.qs.length?`<div class="sc" style="max-height:320px;overflow:auto"><table><tr><th>#</th><th>For</th><th>Question and options</th></tr>${res.qs.map(q=>`<tr><td>${q.n}</td><td>${q.t==='plus2'?'Plus Two':'SSLC'}</td><td><b>${esc(q.q)}</b><br>${q.o.map(o=>esc(o.t)+' → <b>'+esc(db(q.t)[o.g].n.replace(/^\S+\s/,''))+'</b>').join('<br>')}</td></tr>`).join('')}</table></div>
+  <label class="ck" style="margin-top:10px!important"><input type="checkbox" id="qd-replace"> Delete the existing questions for the same test first</label>
+  <button class="btn g s" style="margin-top:10px" onclick="addQDoc()">Add ${res.qs.length} question(s) to the bank</button>`:''}`}
+function addQDoc(){
+  const qs=QPEND.qs;if(!qs.length)return;
+  if($('qd-replace').checked){const tps=new Set(qs.map(q=>q.t));if(!confirm('Delete all existing questions for '+[...tps].map(t=>t==='plus2'?'Plus Two':'SSLC').join(' and ')+' before adding?'))return;QS=QS.filter(q=>!(tps.has('plus2')&&q.t==='plus2')&&!(tps.has('sslc')&&q.t!=='plus2'))}
+  QS=[...QS,...qs.map(({n,...q})=>q)];sv('pf_q',QS);QPEND={qs:[],errs:[]};adminTab('q');alert(qs.length+' question(s) added.')}
+function saveQ(){
+  const v=id=>$(id).value.trim(),tp=v('o-for'),o=[0,1,2,3,4].map(i=>({t:v('o-t'+i),m:'',g:$('o-g'+i).value,r:''})).filter(x=>x.t);
+  if(!v('o-q'))return alert('Enter the question.');
+  if(o.length<2||o.some(x=>!x.g))return alert('Enter at least 2 options, and choose a group / field for each one.');
+  const rec={t:tp,c:v('o-cat'),q:v('o-q'),m:'',o};
+  if(EDIT_Q!==null)QS[EDIT_Q]=rec;else QS.push(rec);
+  sv('pf_q',QS);EDIT_Q=null;adminTab('q')}
+function editQ(i){EDIT_Q=i;loadQEdit();$('q-form').scrollIntoView({behavior:'smooth'})}
+function loadQEdit(){
+  const q=QS[EDIT_Q];if(!q)return;$('o-for').value=q.t==='plus2'?'plus2':'sslc';fillQG();$('o-cat').value=q.c||'Interest';$('o-q').value=q.q||q.m||'';
+  [0,1,2,3,4].forEach(i=>{const o=q.o[i];$('o-t'+i).value=o?(o.t||o.m||''):'';$('o-g'+i).value=o?(q.t==='plus2'?o.g:normG(o.g)):''});
+  $('q-form-h').textContent='Edit question '+(EDIT_Q+1);$('q-save').textContent='Save changes';$('q-cancel').classList.remove('hid')}
+function cancelQ(){EDIT_Q=null;adminTab('q')}
 
 /* ---- admin: images, files, subjects ---- */
 const readAs=(f,m)=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;m==='buf'?r.readAsArrayBuffer(f):m==='url'?r.readAsDataURL(f):r.readAsText(f)});
@@ -594,14 +878,14 @@ function prefillEdit(){
 const SB_MAX=819200;
 function subjAdmin(){
   return `<div class="card"><h3>Add subject / course details</h3>
-  <div class="row"><div><label>Name *</label><input id="sb-n" placeholder="e.g. Physics, B.Sc Nursing"></div><input id="sb-nm" type="hidden"><div><label>Type</label><select id="sb-t"><option>Subject</option><option>Course</option></select></div><div><label>Show under group (optional)</label><select id="sb-g"><option value="">None (list under “Other”)</option>${GKEYS.map(g=>`<option value="${g}">${GROUPS[g].n}</option>`).join('')}</select></div></div>
+  <div class="row"><div><label>Name *</label><input id="sb-n" placeholder="e.g. Physics, B.Sc Nursing"></div><input id="sb-nm" type="hidden"><div><label>Type</label><select id="sb-t"><option>Subject</option><option>Course</option></select></div><div><label>Show under group (optional)</label><select id="sb-g"><option value="">None (list under “Other”)</option><optgroup label="Plus One groups (SSLC)">${GKEYS.map(g=>`<option value="${g}">${GROUPS[g].n}</option>`).join('')}</optgroup><optgroup label="Plus Two career fields">${FKEYS.map(g=>`<option value="${g}">${FIELDS[g].n}</option>`).join('')}</optgroup></select></div></div>
   <label>Full details (paste here)</label><textarea id="sb-x" style="min-height:220px;font-family:inherit;font-size:.9rem" placeholder="Syllabus, duration, eligibility, scope, career options...&#10;&#10;Leave a blank line between paragraphs. Start lines with - for bullet points. A short line on its own becomes a heading."></textarea>
   <label>Or upload file(s)</label><input type="file" id="sb-f" multiple accept=".txt,.md,.csv,.xlsx,.xls,.pdf,.doc,.docx,.ppt,.pptx,image/*" onchange="subjFiles(this)">
   <div class="hint">.txt / .md / .csv / Excel files are read into the box above (you can edit them). PDF, Word, PowerPoint and images are attached so students can open or download them (documents up to 800 KB each, 4 attachments).</div>
   <div id="sb-att"></div>
   <button class="btn g s" style="margin-top:12px" onclick="saveSubj()">${EDIT_S?'Save changes':'Add'}</button> ${EDIT_S?`<button class="btn s" style="margin-top:12px;background:#e6f5ee" onclick="EDIT_S=null;PENDF=[];adminTab('sb')">Cancel</button>`:''}</div>
   <div style="margin:20px 0 8px"><h3>Subjects &amp; courses (${SUBJ.length})</h3></div>
-  <div class="sc"><table><tr><th>Name</th><th>Type</th><th>Group</th><th>Details</th><th></th></tr>${SUBJ.map(s=>`<tr><td>${esc(s.name)}${s.nm?'<br><small>'+esc(s.nm)+'</small>':''}</td><td>${esc(s.type||'Subject')}</td><td>${s.group&&GROUPS[s.group]?GROUPS[s.group].n:'—'}</td><td>${(s.text||'').length} chars${s.files&&s.files.length?' · '+s.files.length+' file(s)':''}</td><td style="white-space:nowrap"><button class="btn s g" onclick="editSubj('${s.id}')">✎</button> <button class="btn s r" onclick="delSubj('${s.id}')">✕</button></td></tr>`).join('')}</table></div>`}
+  <div class="sc"><table><tr><th>Name</th><th>Type</th><th>Group</th><th>Details</th><th></th></tr>${SUBJ.map(s=>`<tr><td>${esc(s.name)}${s.nm?'<br><small>'+esc(s.nm)+'</small>':''}</td><td>${esc(s.type||'Subject')}</td><td>${(GROUPS[s.group]||FIELDS[s.group]||{n:'—'}).n}</td><td>${(s.text||'').length} chars${s.files&&s.files.length?' · '+s.files.length+' file(s)':''}</td><td style="white-space:nowrap"><button class="btn s g" onclick="editSubj('${s.id}')">✎</button> <button class="btn s r" onclick="delSubj('${s.id}')">✕</button></td></tr>`).join('')}</table></div>`}
 function prefillSubj(){
   const e=EDIT_S?SUBJ.find(x=>x.id===EDIT_S):null;
   if(e){$('sb-n').value=e.name;$('sb-nm').value=e.nm||'';$('sb-t').value=e.type||'Subject';$('sb-g').value=e.group||'';$('sb-x').value=e.text||'';$('a-body').querySelector('h3').textContent='Edit: '+e.name}
